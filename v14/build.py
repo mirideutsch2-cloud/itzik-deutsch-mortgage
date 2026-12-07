@@ -8,7 +8,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
-WA_NUMBER = "972500000000"  # TODO: Itzik's real WhatsApp number
+WA_NUMBER = "972536380004"  # Itzik: 053-638-0004 (WhatsApp + phone)
 WA_TEXT = "היי איציק, אשמח לבדוק איתך את נושא המשכנתא"
 WA_URL = f"https://wa.me/{WA_NUMBER}?text={WA_TEXT.replace(' ', '%20')}"
 WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.4Z"/></svg>'
@@ -38,7 +38,7 @@ def form(fid, v, title="בדיקת החזר לפני החתימה"):
     </div>
   </div>
   <button class="btn btn--block" type="submit">איציק, אשמח שתחזור אליי</button>
-  <p class="lead__note">אחזור אליכם תוך 24 שעות. השיחה הראשונה עליי.</p>
+  <p class="lead__note">אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים). השיחה הראשונה עליי.</p>
   <p class="lead__err" role="alert" hidden></p>
 </form>'''
 
@@ -59,7 +59,7 @@ TRUST = f'''<section class="sec sec--pearl trust" id="trust">
       <p data-reveal>אני עובד בשיתוף פעולה עם חברה ותיקה שפועלת בתחום כבר 25 שנה. כך אתם מקבלים ליווי אישי ממני, ולצידו ניסיון של 25 שנה בהשגת ההצעות הטובות ביותר בשוק.</p>
       <div class="facts" data-reveal>
         <div class="fact"><b>כל הבנקים</b><span>אני בודק את התיק שלכם מול כל הבנקים, ולא רק מול אחד.</span></div>
-        <div class="fact"><b>שני אנשי מקצוע</b><span>בפגישת הייעוץ יושבת איתנו גם נציגה מהחברה.</span></div>
+        <div class="fact"><b>שני אנשי מקצוע</b><span>לפי הצורך, מצטרפת לתהליך גם נציגה מהחברה.</span></div>
       </div>
     </div>
   </div>
@@ -266,7 +266,7 @@ def thanks():
   <div class="hero__in">
     <div class="hero__copy">
       <h1 class="display" data-split>תודה,<br><em>הפרטים אצלי</em></h1>
-      <p class="lede" data-reveal>אחזור אליכם תוך 24 שעות.</p>
+      <p class="lede" data-reveal>אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים).</p>
       <div class="card prep" data-reveal>
         <p class="card__title">כדי שנוכל להתחיל לבדוק כבר בשיחה, כדאי שיהיו לידכם:</p>
         <ul><li><b>1.</b> מחיר הדירה</li><li><b>2.</b> גובה ההון העצמי</li></ul>
