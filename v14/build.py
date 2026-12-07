@@ -8,6 +8,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
+LEAD_ENDPOINT = ""  # paste the Google Apps Script web-app URL here (see integrations/README.md)
 WA_NUMBER = "972536380004"  # Itzik: 053-638-0004 (WhatsApp + phone)
 WA_TEXT = "היי איציק, אשמח לבדוק איתך את נושא המשכנתא"
 WA_URL = f"https://wa.me/{WA_NUMBER}?text={WA_TEXT.replace(' ', '%20')}"
@@ -104,6 +105,7 @@ def head(title, desc, robots="index,follow"):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
+<meta name="lead-endpoint" content="{LEAD_ENDPOINT}">
 <meta name="theme-color" content="#140F38">
 <link rel="icon" href="../favicon.ico">
 <link rel="preload" as="image" href="img/hero-scene.webp">

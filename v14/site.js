@@ -89,10 +89,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof fbq === "function") fbq("track", "Lead", data);
   }
 
+  /* remember where the visitor came from (ad UTMs / fbclid), for the A/B report */
+  const SRC_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+  try {
+    const q = new URLSearchParams(location.search);
+    if (SRC_KEYS.some(k => q.get(k))) sessionStorage.setItem("lead_src", JSON.stringify(Object.fromEntries(SRC_KEYS.map(k => [k, q.get(k) || ""]))));
+  } catch (e) {}
+  const source = () => { try { return JSON.parse(sessionStorage.getItem("lead_src") || "{}"); } catch (e) { return {}; } };
+
+  /* send the lead to the Google Sheet (Apps Script web app), then go to the thank-you page.
+     Never blocks the visitor: after 2.5s we move on even if the network is slow. */
+  const ENDPOINT = (document.querySelector('meta[name="lead-endpoint"]') || {}).content || "";
+  const sendLead = lead => {
+    if (!ENDPOINT) return Promise.resolve();
+    const body = new URLSearchParams({ ...lead, ...source(), page: location.pathname, ts: new Date().toISOString() });
+    const req = fetch(ENDPOINT, { method: "POST", mode: "no-cors", body, keepalive: true }).catch(() => {});
+    return Promise.race([req, new Promise(r => setTimeout(r, 2500))]);
+  };
+
   /* lead forms */
   document.querySelectorAll("form.lead").forEach(f => {
     const err = f.querySelector(".lead__err");
-    f.addEventListener("submit", ev => {
+    const btn = f.querySelector('button[type="submit"]');
+    f.addEventListener("submit", async ev => {
       ev.preventDefault();
       const name = f.elements.name.value.trim();
       const phone = f.elements.phone.value.replace(/[^\d+]/g, "");
@@ -104,9 +123,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!/^(\+?972|0)5\d{8}$/.test(phone) && !/^0\d{8,9}$/.test(phone)) { bad.push("טלפון תקין"); f.elements.phone.closest(".field").classList.add("is-bad"); }
       if (bad.length) { err.textContent = "חסר: " + bad.join(", "); err.hidden = false; return; }
       err.hidden = true;
-      const lead = { variant: f.dataset.variant, form: f.id, name, phone, income };
-      (window.dataLayer = window.dataLayer || []).push({ event: "lead", ...lead });
-      /* TODO: send `lead` to the CRM / Make / Sheets webhook here before redirecting */
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = "שולח...";
+      const lead = { variant: f.dataset.variant, form: f.id, name, phone, income: income === "yes" ? "כן" : "לא" };
+      (window.dataLayer = window.dataLayer || []).push({ event: "lead", variant: lead.variant, form: lead.form, income });
+      await sendLead(lead);
       location.href = "thanks.html?v=" + lead.variant + "&income=" + income;
     });
   });
