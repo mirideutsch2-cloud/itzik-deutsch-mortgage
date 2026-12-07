@@ -37,7 +37,7 @@ def form(fid, v, title="בדיקת החזר לפני החתימה"):
       <label class="field"><span class="sr">טלפון</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="טלפון"></label>
     </div>
   </div>
-  <button class="btn btn--block" type="submit" data-magnet>איציק, אשמח שתחזור אליי</button>
+  <button class="btn btn--block" type="submit">איציק, אשמח שתחזור אליי</button>
   <p class="lead__note">אחזור אליכם תוך 24 שעות. השיחה הראשונה עליי.</p>
   <p class="lead__err" role="alert" hidden></p>
 </form>'''
@@ -118,6 +118,7 @@ def head(title, desc, robots="index,follow"):
 <script defer src="./gsap-boot.js"></script>
 <script defer src="./site.js"></script>
 <link rel="stylesheet" href="site.css">
+<!-- TRACKING (canon: install a pixel before the campaign): paste the Meta Pixel base code + GA4/GTM here. site.js already pushes event "lead" with variant and income to dataLayer and calls fbq("track","Lead") on the thank-you page. -->
 </head>
 <body id="top">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -133,7 +134,7 @@ def hero(v):
       <p class="lede" data-reveal>לפני שחותמים על החוזה, כדאי לדעת בוודאות איזה החזר חודשי תוכלו לעמוד בו לאורך זמן.</p>
       {form("lead-hero", v)}
       <p class="hero__p" data-reveal>אני איציק דייטש, יועץ משכנתאות. את הבדיקה הזאת אני עושה איתכם, ולאחר מכן משווה עבורכם בין הצעות כל הבנקים עד שנגיע למסלול המתאים לכם ביותר. <b>ואם זה לא העיתוי הנכון, אמליץ לכם לחכות.</b></p>
-      <ul class="chips-u" data-reveal><li>כל הבנקים</li><li>25 שנות ניסיון</li><li>השיחה הראשונה עליי</li></ul>
+      <ul class="chips-u" data-reveal><li>מול כל הבנקים</li><li>גב של 25 שנות ניסיון</li><li>השיחה הראשונה עליי</li></ul>
     </div>
   </div>
 </section>'''
@@ -161,6 +162,7 @@ def landing(v):
       </div>
     </div>
     <blockquote class="pull" data-split>הדירה החדשה אמורה להביא לכם שקט, <em>גם בתחילת כל חודש.</em></blockquote>
+    <a class="btn sec__cta" href="#final" data-magnet>איציק, אשמח שתחזור אליי</a>
   </div>
 </section>
 
@@ -175,6 +177,7 @@ def landing(v):
         <article class="case"><span class="case__tag">ירושלים · מחיר למשתכן</span><p>לקוח אחד שלי חשש לקחת משכנתא על דירה במחיר למשתכן בירושלים. ישבנו יחד על המספרים, עד שהיה לו ברור איך ההחזר מסתדר.</p></article>
         <article class="case"><span class="case__tag">חיכה שנה-שנתיים</span><p>לקוח אחר הגיע אליי בטוח שהוא מוכן לקנות, והמלצתי לו לחכות שנה-שנתיים. לאחרונה הוא חזר, ועכשיו אנחנו עושים יחד את המשכנתא שלו.</p></article>
       </div>
+      <a class="btn sec__cta" href="#final" data-magnet>איציק, אשמח שתחזור אליי</a>
     </div>
     <figure class="guide__photo" data-reveal><span class="guide__dia" aria-hidden="true"></span><img src="img/itzik-cut.webp" alt="איציק דייטש, יועץ משכנתאות" width="520" height="640" loading="lazy"><figcaption class="tag"><i class="tag__dia"></i><b>איציק דייטש</b><span>יועץ משכנתאות · 4 שנים בתחום</span></figcaption></figure>
   </div>
@@ -235,6 +238,7 @@ def landing(v):
         </article>
       </div>
     </div>
+    <a class="btn sec__cta" href="#final" data-magnet>איציק, אשמח שתחזור אליי</a>
   </div>
 </section>
 

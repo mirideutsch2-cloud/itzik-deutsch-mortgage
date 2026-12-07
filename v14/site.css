@@ -120,6 +120,8 @@ em.red,.sec--grad em.red{color:var(--red)}
 .lead__note{margin-top:10px;font-size:var(--fs-small);color:var(--ink-dim);text-align:center}
 .lead__err{margin-top:6px;font-size:var(--fs-small);font-weight:700;color:var(--red-d);text-align:center}
 
+.sec__cta{margin-top:clamp(28px,4vw,40px)}
+.guide .sec__cta{order:6}
 /* ---------- 2 · problem (pearl) ---------- */
 .problem .h2{max-width:15ch}
 .problem__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:clamp(28px,4vw,48px);align-items:start}
@@ -281,6 +283,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .ledger p{justify-content:center}
   .guide__grid{display:flex;flex-direction:column;row-gap:0;align-items:stretch}
   .guide__copy{display:contents}
+  .guide .sec__cta{order:6;margin-inline:auto}
   .guide .ch{order:1}.guide .h2{order:2}.guide__photo{order:3;max-width:360px;width:100%;margin:28px auto 28px}.guide__copy>p{order:4}.cases{order:5}
   .tag{inset-inline:0;margin-inline:auto;bottom:3%;width:max-content;max-width:92%;text-align:start}
   .trust__grid{display:flex;flex-direction:column;align-items:stretch}

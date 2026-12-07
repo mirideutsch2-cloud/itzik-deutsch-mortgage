@@ -82,6 +82,13 @@ document.addEventListener("DOMContentLoaded", () => {
     else show();
   }
 
+  /* thank-you page: report the lead (variant + steady income) to the pixel / GTM */
+  if (/thanks\.html/.test(location.pathname)) {
+    const q = new URLSearchParams(location.search), data = { variant: q.get("v") || "", income: q.get("income") || "" };
+    (window.dataLayer = window.dataLayer || []).push({ event: "lead_thankyou", ...data });
+    if (typeof fbq === "function") fbq("track", "Lead", data);
+  }
+
   /* lead forms */
   document.querySelectorAll("form.lead").forEach(f => {
     const err = f.querySelector(".lead__err");
