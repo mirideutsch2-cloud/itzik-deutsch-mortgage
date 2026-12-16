@@ -20,6 +20,9 @@ export default function Guide() {
       mm.add(MOTION_OK, () => {
         gsap.fromTo(".giant", { xPercent: 5 }, { xPercent: -5, ease: "none", scrollTrigger: { trigger: ".stage", start: "top bottom", end: "bottom top", scrub: true } });
         gsap.fromTo(".giant", { color: "rgba(229,33,32,0)" }, { color: "rgba(229,33,32,1)", ease: "none", scrollTrigger: { trigger: ".stage", start: "top 70%", end: "center 55%", scrub: true } });
+        // השיחה: קודם הזוג שואל, ואז איציק עונה
+        const tl = gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top 60%" } });
+        tl.from(".bub1", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }).from(".bub2", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, "+=0.7");
         gsap.fromTo(
           ".w",
           { opacity: 0.18, filter: "blur(3px)" },
@@ -67,8 +70,16 @@ export default function Guide() {
             width={900}
             height={1200}
             sizes="(min-width: 768px) 40vw, 80vw"
-            className="absolute bottom-0 left-[30%] z-[1] h-[92%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
+            className="absolute bottom-0 left-[44%] z-[1] h-[92%] max-md:left-[60%] max-md:h-[84%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
           />
+          {/* הזוג המאויר מדבר עם איציק */}
+          <Image src="/img/doodles/dati-couple-key.webp" alt="" width={600} height={1140} className="absolute bottom-0 left-0 z-[2] h-[58%] max-md:h-[46%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
+          <p className="bub1 absolute bottom-[60%] max-md:bottom-[48%] left-[2%] z-[3] max-w-[15ch] origin-bottom-left rounded-[18px] border-2 border-ink bg-paper px-4 py-2.5 text-[0.9375rem] font-bold leading-snug text-ink after:absolute after:-bottom-[9px] after:left-6 after:size-4 after:rotate-45 after:border-b-2 after:border-r-2 after:border-ink after:bg-paper">
+            מצאנו דירה! אפשר לחתום?
+          </p>
+          <p className="bub2 absolute left-[48%] top-[6%] z-[3] max-w-[17ch] origin-bottom-right rounded-[18px] bg-ink px-4 py-2.5 text-[0.9375rem] font-bold leading-snug text-wall after:absolute after:-bottom-[7px] after:right-8 after:size-4 after:rotate-45 after:bg-ink max-md:left-[40%]">
+            עוד לא. קודם בודקים איזה החזר באמת מתאים לכם.
+          </p>
         </div>
       </div>
 

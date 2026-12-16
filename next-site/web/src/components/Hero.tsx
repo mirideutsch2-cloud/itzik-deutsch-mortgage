@@ -1,185 +1,80 @@
 "use client";
-// הירו: פוסטר "בלגן מול סדר" (פריים 12 שאושר). משמאל ההצעות מתפזרות, באמצע הכותרת עם מפתח כרום מאחוריה
-// ולוח זכוכית לפניה, ומימין הסדר: איציק והטופס. מסך אחד בדיוק, הטופס כבר כאן, בלי pin.
-import { useEffect, useRef } from "react";
+// הירו לפי המבנה שמירי הביאה: כותרת ענקית בשתי שורות מדורגות, לידה תווית והמשך המשפט, טור מספרים בצד,
+// ומתחת פס צילום רחב ומעוגל. הטופס יושב על הצילום, כי בדף לידים הטופס חייב להיות במסך הראשון.
 import Image from "next/image";
 import LeadForm from "./LeadForm";
-import { HEADLINES, LEDE, PHONE, type Variant } from "@/lib/content";
-
-const MESS = [
-  { z: 0, k: "ריבית פריים", v: "+0.4%", q: true, r: -9, d: 10, top: 14, left: 5 },
-  { z: 1, k: "הצעה מבנק א׳", v: "₪6,240", q: true, r: 7, d: -18, top: 30, left: 25 },
-  { z: 2, k: "קל״צ · 25 שנה", r: -4, d: 40, top: 50, left: 3 },
-  { z: 2, k: "הצעה מבנק ב׳", v: "₪5,980", q: true, r: 12, d: -44, top: 64, left: 20 },
-  { z: 2, k: "משתנה כל 5", q: true, r: -14, d: 36, top: 80, left: 5 },
-  { z: 0, k: "ביטוח חיים + נכס", r: 5, d: -8, top: 44, left: 36 },
-  { z: 1, k: "דמי פתיחת תיק", q: true, r: -6, d: 16, top: 84, left: 33 },
-];
-
-export function ChromeKey() {
-  return (
-    <svg viewBox="0 0 900 300" className="h-auto w-full" aria-hidden>
-      <defs>
-        <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FDFDFE" />
-          <stop offset=".22" stopColor="#B9BCCB" />
-          <stop offset=".45" stopColor="#5D6079" />
-          <stop offset=".5" stopColor="#E8E9F0" />
-          <stop offset=".7" stopColor="#9DA0B3" />
-          <stop offset="1" stopColor="#F4F4F8" />
-        </linearGradient>
-        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".5" stopColor="#fff" stopOpacity=".7" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <g fill="url(#cr)" stroke="#6E7188" strokeWidth="2">
-        <path fillRule="evenodd" d="M150 30a120 120 0 1 1 0 240a120 120 0 1 1 0-240zm0 75a45 45 0 1 0 0 90a45 45 0 1 0 0-90z" />
-        <path d="M262 122h600a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14H262z" />
-        <path d="M700 178h44v56h-44zM780 178h34v80h-34z" />
-      </g>
-      <rect x="290" y="126" width="560" height="8" rx="4" fill="url(#sh)" />
-    </svg>
-  );
-}
-
-const DEPTH = [
-  { s: 0.84, blur: "blur(1.6px)", o: 0.72, sh: "0 6px 14px -10px rgba(37,28,89,.3)" },
-  { s: 0.96, blur: "none", o: 1, sh: "0 14px 28px -16px rgba(37,28,89,.38)" },
-  { s: 1.1, blur: "none", o: 1, sh: "0 30px 50px -22px rgba(37,28,89,.5), 0 6px 12px -6px rgba(37,28,89,.18)" },
-];
-
-function Mess({ layer }: { layer: "back" | "front" }) {
-  const list = MESS.map((m, i) => ({ ...m, i })).filter((m) => (layer === "front" ? m.z === 2 : m.z < 2));
-  return (
-    <div className={`mess pointer-events-none absolute inset-y-0 left-0 right-1/2 max-md:inset-x-0 max-md:top-[34%] max-md:bottom-[44%] ${layer === "front" ? "z-[1]" : "z-0"}`} aria-hidden>
-      {list.map((m) => {
-        const d = DEPTH[m.z];
-        return (
-          <span
-            key={m.k}
-            className={`absolute whitespace-nowrap rounded-[10px] border border-hair bg-paper px-3.5 py-2.5 text-[0.875rem] leading-tight max-md:px-2.5 max-md:py-1.5 max-md:text-[0.75rem] ${m.i > 3 ? "max-md:hidden" : ""}`}
-            style={{
-              top: `${m.top}%`,
-              left: `${m.left}%`,
-              rotate: `${m.r}deg`,
-              scale: d.s,
-              opacity: d.o,
-              filter: d.blur,
-              boxShadow: d.sh,
-              translate: `calc(var(--mx) * ${m.d}px) calc(var(--my) * ${m.d}px)`,
-              animation: `float ${6 + m.z}s ease-in-out ${-m.i * 0.7}s infinite alternate`,
-            }}
-          >
-            {m.k}
-            {m.v && <b className="shout block text-[1.6rem] max-md:text-[1.25rem]">{m.v}</b>}
-            {m.q && <b className="ms-1 font-bold text-tag">?</b>}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
+import { HEADLINES, PHONE, type Variant } from "@/lib/content";
 
 export function Logo({ className = "" }: { className?: string }) {
   return <Image src="/img/logo.svg" alt="" width={50} height={30} className={className} priority />;
 }
 
-export default function Hero({ variant = "a" }: { variant?: Variant }) {
-  const ref = useRef<HTMLElement>(null);
-  const h = HEADLINES[variant];
+const STATS = [
+  { n: "24", l: "שעות עד שאחזור אליכם" },
+  { n: "4", l: "שנים בליווי משכנתאות" },
+  { n: "25", l: "שנות ניסיון של החברה השותפה" },
+];
 
-  useEffect(() => {
-    const el = ref.current!;
-    if (!matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").matches) return;
-    let raf = 0;
-    const move = (e: PointerEvent) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
-        el.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
-      });
-    };
-    el.addEventListener("pointermove", move);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+export default function Hero({ variant = "a" }: { variant?: Variant }) {
+  const h = HEADLINES[variant];
+  const words = h.big.split(" ");
+  const first = words.slice(0, -1).join(" ");
+  const last = words[words.length - 1];
 
   return (
-    <section ref={ref} id="top" className="hero relative isolate grid h-svh grid-rows-[56px_minmax(0,1fr)_auto] md:grid-rows-[68px_minmax(0,1fr)_auto] overflow-hidden px-4 pb-4 md:min-h-[560px] md:px-8 md:pb-7" style={{ ["--mx" as string]: 0, ["--my" as string]: 0 }}>
-      <header className="relative z-[6] flex items-center justify-between">
+    <section
+      id="top"
+      className="hero relative grid h-svh grid-rows-[56px_auto_minmax(0,1fr)] gap-y-3 overflow-hidden px-4 pb-4 md:min-h-[580px] md:grid-rows-[76px_auto_minmax(0,1fr)] md:gap-y-[clamp(1rem,2.5svh,2rem)] md:px-[clamp(1.25rem,3vw,3rem)] md:pb-[clamp(1rem,3svh,2rem)]"
+    >
+      <header className="flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5 font-bold text-ink no-underline">
           <Logo className="h-[30px] w-auto" />
           <span className="hidden sm:inline">איציק דייטש · יועץ משכנתאות</span>
           <span className="sr-only sm:hidden">איציק דייטש, יועץ משכנתאות</span>
         </a>
-        <a href={`tel:${PHONE.replace(/-/g, "")}`} className="flex items-center gap-2 font-bold text-ink no-underline" aria-label={`התקשרו לאיציק: ${PHONE}`}>
-          <i className="size-2 rounded-full bg-[var(--ok)] [animation:ping_2s_infinite]" aria-hidden />
+        <a href={`tel:${PHONE.replace(/-/g, "")}`} className="flex items-center gap-2 rounded-full border border-hair px-4 py-2 font-bold text-ink no-underline" aria-label={`התקשרו לאיציק: ${PHONE}`}>
+          <i className="size-2 rounded-full bg-[var(--ok)]" aria-hidden />
           <bdi dir="ltr">{PHONE}</bdi>
         </a>
       </header>
 
-      {/* עומק: חדר אמיתי באור שמש, מטושטש כמו רקע של עדשה. מעליו וילון בצבע הקיר כדי שהכותרת והטופס יישארו נקיים */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <Image src="/img/f2.webp" alt="" fill priority sizes="100vw" className="scale-110 object-cover blur-[7px]" style={{ transform: "translate(calc(var(--mx) * 10px), calc(var(--my) * 6px))" }} />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(246,242,234,.2)_0%,rgba(246,242,234,.55)_34%,rgba(246,242,234,.8)_62%,rgba(246,242,234,.92)_100%)] max-md:bg-[linear-gradient(180deg,rgba(246,242,234,.7),rgba(246,242,234,.92)_45%)]" />
-        <div className="absolute -left-[10%] -top-[20%] h-[90%] w-[70%] rotate-[18deg] bg-[radial-gradient(closest-side,rgba(255,226,170,.55),transparent)] mix-blend-soft-light" />
-      </div>
-
-      {/* הבלגן, בשלוש שכבות עומק: רחוק מטושטש וקטן, קרוב חד וגדול ונע יותר */}
-      <Mess layer="back" />
-      {/* הכרום: מפתח ענק מאחורי הכותרת */}
-      <div className="chrome pointer-events-none absolute left-1/2 top-[22%] z-[1] w-[min(82vw,1180px)] -translate-x-1/2 -rotate-[8deg] max-md:top-[9%] max-md:w-[130vw] max-md:-rotate-[10deg]" aria-hidden>
-        <div style={{ transform: "translateX(calc(var(--mx) * -20px))", filter: "drop-shadow(0 48px 28px rgba(37,28,89,.22)) drop-shadow(0 8px 6px rgba(37,28,89,.12))" }}>
-          <ChromeKey />
-        </div>
-      </div>
-
-      <Mess layer="front" />
-
-      {/* הכותרת */}
-      <div className="relative z-[2] self-center text-center max-md:self-start max-md:pt-[2svh] md:-mt-[4svh]">
-        <p className="kick max-md:!hidden">
-          <s />
-          בדיקת החזר לפני החתימה
-          <s />
-        </p>
-        <h1 className="mt-2.5">
-          <span className="shout -mt-[0.12em] block overflow-hidden pb-[0.06em] pt-[0.16em] text-[clamp(4.6rem,1rem+10svh,6.4rem)] md:text-[clamp(5.5rem,1rem+19svh,15rem)] leading-[0.8]">
-            <span className="block [animation:rise_.9s_var(--e-breath)_both]">
-              {h.big.split(" ").slice(0, -1).join(" ")} <em className="not-italic text-tag">{h.big.split(" ").slice(-1)}</em>
+      {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
+      <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
+        <h1 className="grid gap-y-[0.08em]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+          <span className="shout block text-[clamp(4rem,1rem+8svh,4.75rem)] leading-[1.1] md:text-[clamp(4.5rem,1rem+13svh,14rem)]">{first}</span>
+          <span className="flex flex-wrap items-end gap-x-[clamp(1rem,3vw,3rem)] gap-y-2">
+            <span className="hidden max-w-[30ch] pb-[0.7em] md:block">
+              <span className="inline-block rounded-full border border-ink px-3 py-1 text-[0.8125rem] font-bold">בדיקת החזר לפני החתימה</span>
+              <span className="shout mt-3 block text-[clamp(1.4rem,0.6rem+2svh,2.1rem)] leading-tight">{h.rest}</span>
             </span>
+            <span className="shout block text-[clamp(4rem,1rem+8svh,4.75rem)] leading-[1.1] text-tag md:me-auto md:text-[clamp(4.5rem,1rem+13svh,14rem)] md:ps-[6%]">{last}</span>
           </span>
-          <span className="shout mt-3 block text-[1.7rem] md:text-[clamp(1.6rem,1rem+2.2svh,2.6rem)]">{h.rest}</span>
+          <span className="shout mt-1 block text-[1.5rem] leading-tight md:hidden">{h.rest}</span>
         </h1>
+
+        <dl className="hidden gap-[clamp(0.75rem,2svh,1.5rem)] pt-2 text-start lg:grid">
+          {STATS.map((s) => (
+            <div key={s.l}>
+              <dt className="sr-only">{s.l}</dt>
+              <dd className="shout text-[clamp(2rem,1rem+3svh,3.25rem)] leading-none text-ink">{s.n}</dd>
+              <dd className="mt-1 max-w-[16ch] text-[0.75rem] font-bold text-ink-soft">{s.l}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      {/* הזכוכית: לפני הכותרת, בגבול בין הבלגן לסדר. אין טקסט מתחתיה שצריך לקרוא */}
-      <div
-        className="glass pointer-events-none absolute z-[3] rounded-[28px] border border-white/80 max-lg:hidden lg:left-[calc(50%-21vw)] lg:top-[46%] lg:h-[24%] lg:w-[clamp(130px,14vw,210px)]"
-        style={{
-          backdropFilter: "blur(5px) saturate(1.3)",
-          WebkitBackdropFilter: "blur(5px) saturate(1.3)",
-          background: "linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.22))",
-          boxShadow: "inset 1px 1px 0 rgba(255,255,255,.9),inset -1px -1px 0 rgba(37,28,89,.08),0 30px 60px -30px rgba(37,28,89,.4)",
-          transform: "translateX(calc(var(--mx) * 24px))",
-          animation: "slide-in 1.2s .3s var(--e-breath) both",
-        }}
-        aria-hidden
-      />
-
-      {/* הסדר */}
-      <div className="relative z-[4] grid w-full gap-2 justify-self-start md:w-[440px] md:gap-3">
-        <div className="flex items-center gap-3.5 rounded-[var(--r-card)] border border-hair bg-paper shadow-[0_24px_48px_-28px_rgba(37,28,89,.35)] px-3.5 py-3 max-md:px-2.5 max-md:py-2 md:[@media(max-height:680px)]:hidden">
-          <Image src="/img/itzik-head.webp" alt="איציק דייטש" width={104} height={104} className="size-[52px] shrink-0 rounded-full object-cover max-md:size-10" priority />
-          <p className="text-[0.875rem] leading-snug text-ink-soft">
-            <b className="text-[1rem] text-ink">איציק דייטש</b> · יועץ משכנתאות. {LEDE}
-          </p>
+      {/* פס הצילום: המפתח עובר מיד ליד. במחשב הטופס יושב עליו, בנייד מתחתיו */}
+      <div className="relative grid min-h-0 content-start gap-3 md:block">
+        <div className="relative h-[25svh] overflow-hidden rounded-[18px] md:absolute md:inset-0 md:h-auto md:rounded-[28px] [@media(max-height:700px)]:max-md:h-[15svh]">
+          <Image src="/img/f5.webp" alt="" fill priority sizes="100vw" className="object-cover object-[50%_58%] md:hidden" /><Image src="/img/f2.webp" alt="" fill sizes="100vw" className="hidden object-cover object-[50%_40%] grayscale contrast-[1.05] md:block" />
+          <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(37,28,89,.28),transparent_45%)] max-md:hidden" />
+          <Image src="/img/doodles/l-couple-key.webp" alt="" width={600} height={1140} className="pointer-events-none absolute -bottom-[4%] left-[6%] h-[100%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] md:hidden" aria-hidden />
         </div>
-        <div className="rounded-[var(--r-card)] border border-hair bg-paper shadow-[0_40px_80px_-36px_rgba(37,28,89,.45),0_8px_16px_-10px_rgba(37,28,89,.15)] p-4 max-md:p-3">
+        {/* אנשי הקו: מאוירים בשחור-לבן עם פריט אחד בצבע המותג, עומדים ליד איציק. כל אחד זז בקצב משלו */}
+        <Image src="/img/doodles/l-couple-key.webp" alt="" width={600} height={1140} className="pointer-events-none absolute bottom-0 left-[5%] z-[1] h-[80%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] max-md:hidden" aria-hidden />
+        <Image src="/img/doodles/l-phone.webp" alt="" width={480} height={1150} className="pointer-events-none absolute bottom-0 left-[27%] z-[1] hidden h-[72%] w-auto origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block" aria-hidden />
+        <Image src="/img/doodles/h-reading.webp" alt="" width={470} height={1152} className="pointer-events-none absolute bottom-0 left-[44%] z-[1] hidden h-[76%] w-auto origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block" aria-hidden />
+        <div className="relative z-[2] rounded-[var(--r-card)] border border-hair bg-paper p-4 shadow-[0_40px_80px_-40px_rgba(37,28,89,.45)] md:absolute md:right-[clamp(1rem,2.5vw,2.5rem)] md:top-1/2 md:w-[440px] md:-translate-y-1/2 md:p-5">
           <LeadForm form="hero" id="hero-form" />
         </div>
       </div>
