@@ -48,7 +48,7 @@ export default function Trust() {
             <br />
             <span className="text-[var(--tag-on-ink)]">{TRUST.title[1]}</span>
           </h2>
-          <p data-rise className="mt-5 max-w-[52ch] text-[1.125rem] leading-[1.5] text-wall/85">{TRUST.p}</p>
+          <p data-rise className="mt-5 max-w-[52ch] text-[1.125rem] leading-[1.6] text-wall/85">{TRUST.p}</p>
           <ul className="mt-8 grid gap-6 border-t border-wall/20 pt-6 sm:grid-cols-2">
             {TRUST.points.map((p) => (
               <li key={p.t} data-rise>

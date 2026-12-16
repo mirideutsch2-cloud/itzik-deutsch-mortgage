@@ -63,14 +63,14 @@ body {
   color: var(--ink);
   font-family: var(--f-talk), Arial, sans-serif;
   font-size: var(--t-body);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 ::selection { background: var(--ink); color: var(--wall); }
 :focus-visible { outline: 2.5px solid var(--bank); outline-offset: 3px; border-radius: 4px; }
 
-.shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.88; letter-spacing: 0; }
+.shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.96; letter-spacing: 0; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
 @media (min-width: 768px) { .wrap { width: min(1280px, 100% - 64px); } }
 .zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
@@ -140,7 +140,7 @@ body {
 
 /* דף התודה (port) */
 .meta { font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
-.t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.9; font-size: var(--t-title); }
+.t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.96; font-size: var(--t-title); }
 .t3 { font-size: var(--t-sub); font-weight: 700; }
 .t4 { font-size: 1.125rem; font-weight: 700; }
 

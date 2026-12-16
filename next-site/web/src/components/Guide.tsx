@@ -39,7 +39,7 @@ export default function Guide() {
             <s />
             {GUIDE.kick}
           </p>
-          <h2 id="guide-t" className="shout mt-4 text-[clamp(2rem,1.2rem+2.6vw,3.4rem)] leading-[0.9]">
+          <h2 id="guide-t" className="shout mt-4 text-[clamp(2rem,1.2rem+2.6vw,3.4rem)]">
             {GUIDE.title}
           </h2>
           <p className="mt-5 text-[1.375rem] font-bold md:text-[1.625rem]">

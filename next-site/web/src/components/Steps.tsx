@@ -71,8 +71,8 @@ export default function Steps() {
                   <span aria-hidden className="ghost shout num pointer-events-none absolute -top-[0.45em] start-[-0.06em] -z-[1] select-none text-[clamp(6rem,4rem+8vw,12rem)] leading-none text-ink/[0.06]">
                     0{i + 1}
                   </span>
-                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)] leading-[0.9]">{it.t}</h3>
-                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.5] text-ink-soft md:text-[1.25rem]">{it.d}</p>
+                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)]">{it.t}</h3>
+                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.6] text-ink-soft md:text-[1.25rem]">{it.d}</p>
                 </div>
                 <div className={`art flex justify-center ${flip ? "md:order-1 md:justify-end" : "md:justify-start"}`} aria-hidden>
                   <Image
@@ -95,14 +95,14 @@ export default function Steps() {
             <div key={g.t} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-paper p-6">
               {g === STEPS.cost && (
                 /* הדמות עם הקבלה הארוכה מציצה מעל הכרטיס: המחירים כתובים בגלוי */
-                <Image src="/img/doodles/receipt.webp" alt="" aria-hidden width={614} height={1300} sizes="(min-width: 768px) 120px, 90px" className="pointer-events-none absolute -top-[128px] left-4 h-[170px] w-auto md:-top-[196px] md:left-6 md:h-[230px] origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+                <Image src="/img/doodles/receipt-woman.webp" alt="" aria-hidden width={542} height={1138} sizes="(min-width: 768px) 120px, 90px" className="pointer-events-none absolute -top-[128px] left-4 h-[170px] w-auto md:-top-[196px] md:left-6 md:h-[230px] origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
               )}
               <h3 className="shout text-[1.75rem] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">
                 {g.items.map((x) => {
                   const [k, ...v] = x.split(": ");
                   return (
-                    <li key={x} className="border-t border-hair pt-3 leading-[1.5]">
+                    <li key={x} className="border-t border-hair pt-3 leading-[1.6]">
                       <b className="block">{k}</b>
                       <span className="text-ink-soft">{v.join(": ")}</span>
                     </li>
@@ -113,7 +113,7 @@ export default function Steps() {
           ))}
           <div data-rise className="rounded-[var(--r-card)] bg-ink p-6 text-wall">
             <h3 className="shout text-[1.75rem] leading-none">{STEPS.where.t}</h3>
-            <p className="mt-4 leading-[1.5] text-wall/85">{STEPS.where.d}</p>
+            <p className="mt-4 leading-[1.6] text-wall/85">{STEPS.where.d}</p>
           </div>
         </div>
 

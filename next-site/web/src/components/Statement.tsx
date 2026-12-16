@@ -12,7 +12,7 @@ const LINES = [
 export default function Statement() {
   return (
     <section aria-label={LEDE} className="wrap overflow-x-clip py-[clamp(4rem,12vw,9rem)]">
-      <p aria-hidden className="shout grid gap-1 text-[clamp(2.2rem,1rem+4.6vw,5.5rem)] leading-[0.9]">
+      <p aria-hidden className="shout grid gap-1 text-[clamp(2.2rem,1rem+4.6vw,5.5rem)]">
         {LINES.map((l) => (
           <span key={l.t} data-line className={`block ${l.pad} ${l.dim ? "text-ink/35" : "text-ink"}`}>
             {l.t}

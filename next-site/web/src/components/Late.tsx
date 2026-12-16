@@ -110,7 +110,7 @@ export default function Late() {
               <span className="text-tag">{LATE.title[1]}</span>
             </h2>
           </div>
-          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.5]">{LATE.p}</p>
+          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.6]">{LATE.p}</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -119,13 +119,13 @@ export default function Late() {
         </div>
 
         <div data-rise className="mt-14 grid gap-5 border-t border-hair pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)] leading-[0.9]">
+          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)]">
             {LATE.signed.t[0]}
             <br />
             <span className="text-tag">{LATE.signed.t[1]}</span>
           </h3>
           <div>
-            <p className="max-w-[54ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
+            <p className="max-w-[54ch] text-[1.125rem] leading-[1.6]">{LATE.signed.p}</p>
             <CtaLink className="mt-6" cta="late" />
           </div>
         </div>

@@ -41,7 +41,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
         <div>
           <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem]">{h.kicker}</p>
-          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] leading-[0.9] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
             <span className="block">{HEADLINE[0]}</span>
             <span className="block text-tag">{HEADLINE[1]}</span>
           </h1>
