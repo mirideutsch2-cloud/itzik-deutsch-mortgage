@@ -57,6 +57,13 @@ export default function Trust() {
               </li>
             ))}
           </ul>
+          <ul aria-label="הבנקים שהתיק מוגש אליהם" className="mt-8 flex flex-wrap gap-2">
+            {TRUST.banks.map((b) => (
+              <li key={b} data-rise className="rounded-full border border-wall/30 px-4 py-1.5 text-[0.9375rem] font-bold text-wall/90">
+                {b}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

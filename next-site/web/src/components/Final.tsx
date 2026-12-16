@@ -1,5 +1,5 @@
 "use client";
-// סוף טוב: הדירה באור בוקר, והמפתח עם התגית האדומה תלוי מלמעלה ומתנדנד לפי הסמן (פיזיקה של מטוטלת).
+// סוף טוב: הדירה באור בוקר, והמפתח המאויר עם התגית האדומה תלוי מלמעלה ומתנדנד לפי הסמן (פיזיקה של מטוטלת).
 // זה הרגע שלא קיים בשום ספרייה. הטופס מונח על השולחן.
 import { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -47,16 +47,9 @@ function HangingKey() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="absolute right-[10%] top-0 z-[4] w-[56px] origin-top md:left-[46%] md:right-auto md:w-[84px]">
-      <svg viewBox="0 0 70 280" className="h-auto w-full overflow-visible">
-        <line x1="35" y1="0" x2="35" y2="160" stroke="#9A7B2E" strokeWidth="1.5" />
-        <circle cx="35" cy="172" r="12" fill="none" stroke="#B8954A" strokeWidth="4" />
-        <rect x="16" y="180" width="22" height="48" rx="6" fill="#E52120" transform="rotate(-10 27 204)" />
-        <circle cx="45" cy="196" r="11" fill="#C9A24E" />
-        <circle cx="45" cy="196" r="4" fill="#F7F4EE" />
-        <rect x="42" y="205" width="6" height="56" rx="2" fill="#C9A24E" />
-        <path d="M48 236h6v5h-6zM48 247h8v5h-8z" fill="#C9A24E" />
-      </svg>
+    <div ref={ref} aria-hidden className="absolute right-[8%] top-0 z-[4] w-[78px] origin-[29%_0] md:left-[44%] md:right-auto md:w-[clamp(110px,9vw,140px)]">
+      {/* המפתח בשפת האיורים: קו שחור, מילוי לבן, והתגית האדומה כפרט הצבע היחיד */}
+      <Image src="/img/doodles/key-hang.webp" alt="" width={562} height={1953} sizes="140px" className="h-auto w-full [filter:drop-shadow(0_12px_8px_rgba(37,28,89,.18))]" />
     </div>
   );
 }
@@ -80,6 +73,7 @@ export default function Final() {
             <div className="mt-6 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_30px_60px_-36px_rgba(37,28,89,.45)] md:p-6">
               <LeadForm form="final" id="final-form" title="בואו נבדוק ביחד" />
             </div>
+            <p data-rise className="mt-4 font-bold">{FINAL.refi}</p>
           </div>
         </div>
       </div>

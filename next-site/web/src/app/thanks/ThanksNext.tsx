@@ -9,7 +9,6 @@ import { waLink } from "@/lib/lead";
 const OWNER = "איציק";
 const REPLY = "תוך 24 שעות (לא כולל שבתות וחגים)";
 const WHATSAPP = "053-638-0004";
-const PREPARE = ["פרטי הדירה שמצאתם: מחיר ומועד חתימה משוער", "ההכנסות החודשיות שלכם, בערך", "כמה הון עצמי יש לכם"]; // what to have ready for the call
 const NEXT = { href: "/#calc", label: "בינתיים: המחשבון של ההחזר החודשי" }; // one secondary step, never back to the form
 // ----------------------------------------------------------
 
@@ -17,7 +16,7 @@ type Src = "form" | "quiz" | "wa";
 const SOURCES: Src[] = ["form", "quiz", "wa"];
 
 const TITLE: Record<Src, string> = {
-  form: `תודה. הפרטים אצלי.`,
+  form: `הפרטים אצלי.`,
   quiz: `תודה. התשובות שלכם אצל ${OWNER}.`,
   wa: "כמעט סיימנו: נשאר לשלוח בוואטסאפ.",
 };
@@ -57,16 +56,11 @@ export function ThanksBody({ src, refId = "" }: { src: Src; refId?: string }) {
           פתיחת וואטסאפ עם ההודעה
         </a>
       ) : (
-        <section aria-labelledby="prep" className="w-full border-t border-[var(--line)] pt-6">
-          <h2 id="prep" className="t4">מה כדאי שיהיה לידכם בשיחה</h2>
-          <ul className="mt-4 grid gap-2">
-            {PREPARE.map((p) => (
-              <li key={p} className="flex gap-3">
-                <span aria-hidden className="text-[var(--accent)]">·</span>
-                {p}
-              </li>
-            ))}
-          </ul>
+        <section className="grid w-full justify-items-start gap-4 border-t border-[var(--line)] pt-6">
+          <p className="t4">לא צריך להכין כלום לשיחה.</p>
+          <a href={waLink(WHATSAPP, waMsg)} target="_blank" rel="noopener noreferrer" className="btn" data-cta="thanks-wa">
+            לא רוצים לחכות? כתבו לי בוואטסאפ
+          </a>
         </section>
       )}
 

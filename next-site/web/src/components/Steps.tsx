@@ -89,7 +89,31 @@ export default function Steps() {
           })}
         </ol>
 
-        <div className="mt-[clamp(3rem,7vw,6rem)] flex flex-wrap items-center gap-4">
+        {/* זמנים ומחירים בגלוי: שלושה כרטיסים קצרים, כל שורה עובדה אחת */}
+        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 md:grid-cols-3">
+          {[STEPS.time, STEPS.cost].map((g) => (
+            <div key={g.t} data-rise className="rounded-[var(--r-card)] border border-hair bg-paper p-6">
+              <h3 className="shout text-[1.75rem] leading-none">{g.t}</h3>
+              <ul className="mt-4 grid gap-3">
+                {g.items.map((x) => {
+                  const [k, ...v] = x.split(": ");
+                  return (
+                    <li key={x} className="border-t border-hair pt-3 leading-[1.6]">
+                      <b className="block">{k}</b>
+                      <span className="text-ink-soft">{v.join(": ")}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          <div data-rise className="rounded-[var(--r-card)] bg-ink p-6 text-wall">
+            <h3 className="shout text-[1.75rem] leading-none">{STEPS.where.t}</h3>
+            <p className="mt-4 leading-[1.7] text-wall/85">{STEPS.where.d}</p>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
           <CtaLink label={STEPS.cta} cta="steps" />
           <p className="text-[0.9375rem] text-ink-soft">השיחה הראשונה עליי.</p>
         </div>

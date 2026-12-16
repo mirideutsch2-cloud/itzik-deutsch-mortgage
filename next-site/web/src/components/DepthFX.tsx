@@ -23,7 +23,7 @@ export default function DepthFX() {
       const hero = document.querySelector(".hero");
       if (hero) {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-        tl.from(q(".hero h1 .shout", hero), { yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, stagger: 0.12 })
+        tl.from(q(".hero h1 > span", hero), { yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, stagger: 0.12 })
           .from(q("[data-band]", hero), { clipPath: "inset(18% 10% 0% 10% round 28px)", duration: 1.4, ease: "power4.out" }, 0.15)
           .from(q("[data-band] [data-plate]", hero), { scale: 1.25, duration: 1.8, ease: "power3.out" }, 0.15)
           .from(q("[data-pop]", hero), { y: 120, scale: 0.7, opacity: 0, duration: 1, stagger: 0.12, ease: "back.out(1.6)" }, 0.55)

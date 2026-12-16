@@ -39,9 +39,12 @@ export default function Guide() {
             <s />
             {GUIDE.kick}
           </p>
-          <h2 id="guide-t" className="shout mt-4 text-[length:var(--t-title)]">
-            {GUIDE.title} <span className="text-tag">״{GUIDE.word}״</span>
+          <h2 id="guide-t" className="shout mt-4 text-[clamp(2rem,1.2rem+2.6vw,3.4rem)] leading-[1.08]">
+            {GUIDE.title}
           </h2>
+          <p className="mt-5 text-[1.375rem] font-bold md:text-[1.625rem]">
+            {GUIDE.quote} <span className="text-tag">״{GUIDE.word}״</span>
+          </p>
           <p className="para mt-6 max-w-[46ch] text-[1.125rem] md:text-[1.25rem]">
             {GUIDE.p.split(" ").map((w, i) => (
               <span key={i} className="w">

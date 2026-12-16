@@ -3,7 +3,7 @@
 // ומתחת פס צילום רחב ומעוגל. הטופס יושב על הצילום, כי בדף לידים הטופס חייב להיות במסך הראשון.
 import Image from "next/image";
 import LeadForm from "./LeadForm";
-import { HEADLINES, PHONE, type Variant } from "@/lib/content";
+import { HEADLINE, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
 
 export function Logo({ className = "" }: { className?: string }) {
   return <Image src="/img/logo.svg" alt="" width={50} height={30} className={className} priority />;
@@ -11,15 +11,12 @@ export function Logo({ className = "" }: { className?: string }) {
 
 const STATS = [
   { n: "24", l: "שעות עד שאחזור אליכם" },
-  { n: "4", l: "שנים בליווי משכנתאות" },
-  { n: "25", l: "שנות ניסיון של החברה השותפה" },
+  { n: "4", l: "שנים בתחום" },
+  { n: "25", l: "שנות ניסיון של המשרד השותף" },
 ];
 
 export default function Hero({ variant = "a" }: { variant?: Variant }) {
   const h = HEADLINES[variant];
-  const words = h.big.split(" ");
-  const first = words.slice(0, -1).join(" ");
-  const last = words[words.length - 1];
 
   return (
     <section
@@ -29,28 +26,26 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       <header className="flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5 font-bold text-ink no-underline">
           <Logo className="h-[30px] w-auto" />
-          <span className="hidden sm:inline">איציק דייטש · יועץ משכנתאות</span>
-          <span className="sr-only sm:hidden">איציק דייטש, יועץ משכנתאות</span>
+          <span className="grid leading-tight">
+            <span>איציק דייטש</span>
+            <span className="hidden text-[0.8125rem] font-normal text-ink-soft sm:block">{SLOGAN}</span>
+          </span>
         </a>
-        <a href={`tel:${PHONE.replace(/-/g, "")}`} className="flex items-center gap-2 rounded-full border border-hair px-4 py-2 font-bold text-ink no-underline" aria-label={`התקשרו לאיציק: ${PHONE}`}>
-          <i className="size-2 rounded-full bg-[var(--ok)]" aria-hidden />
-          <bdi dir="ltr">{PHONE}</bdi>
+        <a href="#hero-form" className="flex items-center gap-2 rounded-full border border-ink px-4 py-2 font-bold text-ink no-underline">
+          <i className="size-2 rounded-full bg-tag" aria-hidden />
+          בדיקת החזר
         </a>
       </header>
 
       {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
       <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
-        <h1 className="grid gap-y-[0.08em]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
-          <span className="shout block text-[clamp(4rem,1rem+8svh,4.75rem)] leading-[1.1] md:text-[clamp(4.5rem,1rem+13svh,14rem)]">{first}</span>
-          <span className="flex flex-wrap items-end gap-x-[clamp(1rem,3vw,3rem)] gap-y-2">
-            <span className="hidden max-w-[30ch] pb-[0.7em] md:block">
-              <span className="inline-block rounded-full border border-ink px-3 py-1 text-[0.8125rem] font-bold">בדיקת החזר לפני החתימה</span>
-              <span className="shout mt-3 block text-[clamp(1.4rem,0.6rem+2svh,2.1rem)] leading-tight">{h.rest}</span>
-            </span>
-            <span className="shout block text-[clamp(4rem,1rem+8svh,4.75rem)] leading-[1.1] text-tag md:me-auto md:text-[clamp(4.5rem,1rem+13svh,14rem)] md:ps-[6%]">{last}</span>
-          </span>
-          <span className="shout mt-1 block text-[1.5rem] leading-tight md:hidden">{h.rest}</span>
-        </h1>
+        <div>
+          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem]">{h.kicker}</p>
+          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] leading-[1.02] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+            <span className="block">{HEADLINE[0]}</span>
+            <span className="block text-tag">{HEADLINE[1]}</span>
+          </h1>
+        </div>
 
         <dl className="hidden gap-[clamp(0.75rem,2svh,1.5rem)] pt-2 text-start lg:grid">
           {STATS.map((s) => (

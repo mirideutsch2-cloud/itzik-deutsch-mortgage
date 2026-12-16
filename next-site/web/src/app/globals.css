@@ -118,6 +118,8 @@ body {
 .seg label { position: relative; cursor: pointer; }
 .seg input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
 .seg span { display: block; padding: 7px 22px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }
+.seg-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.seg-3 span { padding: 8px 6px; white-space: nowrap; font-size: 0.9375rem; }
 .seg input:checked + span { background: var(--ink); color: var(--wall); }
 .seg input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
 

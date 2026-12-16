@@ -1,6 +1,7 @@
 "use client";
-// מאוחר מדי: שני מסלולים על ציר. בגלילה שניהם מתמלאים יחד, אבל המסלול "אחרי החתימה" נשבר בתחנה השלישית,
-// ו"לפני החתימה" מגיע עד המפתח.
+// מאוחר מדי: שני כרטיסים זה מול זה. בכל אחד ציר קצר: דירה, חתימה, מפתח. ההבדל היחיד הוא איפה יושבת "בדיקת ההחזר":
+// אחרי החתימה (הקטע שאחרי החתימה נצבע אדום, והתוצאה רועדת) או לפניה (הקו כולו כחול, והתוצאה נחתמת בשקט).
+// כך רואים במבט אחד למה הסדר חשוב. מתחת: מי שכבר חתם.
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,34 +12,63 @@ import { CtaLink } from "./CtaLink";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-function Track({ kind, t, items }: { kind: "after" | "before"; t: string; items: string[] }) {
+const X = () => (
+  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+const V = () => (
+  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 12.5l4.5 4.5L19 7" />
+  </svg>
+);
+
+function Path({ kind, t, items }: { kind: "after" | "before"; t: string; items: string[] }) {
   const bad = kind === "after";
+  const chip = (
+    <span className={`chip relative z-[2] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.8125rem] font-bold shadow-[0_10px_20px_-10px_rgba(37,28,89,.5)] ${bad ? "bg-tag text-white" : "bg-ink text-wall"}`}>
+      בדיקת החזר
+    </span>
+  );
+  const node = (label: string, strong = false) => (
+    <span className="relative z-[1] grid justify-items-center gap-2 text-center">
+      <span className={`size-4 rounded-full border-[3px] bg-paper ${strong ? "border-ink" : "border-ink/40"}`} />
+      <span className={`text-[0.8125rem] leading-tight ${strong ? "font-bold" : "text-ink-soft"}`}>{label}</span>
+    </span>
+  );
   return (
-    <div className={`track track-${kind} relative rounded-[var(--r-card)] border p-6 md:p-8 ${bad ? "border-hair bg-paper/60" : "border-ink bg-paper"}`}>
-      <p className={`text-[0.9375rem] font-bold ${bad ? "text-ink-soft" : "text-ink"}`}>{t}</p>
-      <ol className="relative mt-6 grid gap-8 md:grid-cols-3 md:gap-6">
-        {/* הקו */}
-        <span aria-hidden className="absolute right-[11px] top-3 bottom-3 w-[2px] bg-hair md:inset-x-3 md:top-[11px] md:bottom-auto md:h-[2px] md:w-auto">
-          <span className={`fill absolute inset-0 origin-top md:origin-right ${bad ? "bg-tag" : "bg-ink"}`} />
+    <article className={`path path-${kind} relative flex flex-col rounded-[var(--r-card)] border p-6 md:p-8 ${bad ? "border-hair bg-paper/70" : "border-ink bg-paper shadow-[0_40px_80px_-50px_rgba(37,28,89,.55)]"}`}>
+      <p className="flex items-center gap-2 text-[1.0625rem] font-bold">
+        <span className={`grid size-7 place-items-center rounded-full ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>{bad ? <X /> : <V />}</span>
+        {t}
+      </p>
+
+      {/* הציר: הקו, שלוש תחנות, והבדיקה במקום שלה */}
+      <div className="relative mt-8 grid grid-cols-[auto_1fr_auto_1fr_auto] items-start">
+        <span aria-hidden className="absolute inset-x-2 top-[7px] h-[3px] rounded-full bg-hair">
+          <span className={`line absolute inset-y-0 right-0 w-1/2 origin-right ${bad ? "bg-ink/40" : "bg-ink"}`} />
+          <span className={`line absolute inset-y-0 left-0 w-1/2 origin-right ${bad ? "bg-tag" : "bg-ink"}`} />
         </span>
-        {items.map((it, i) => (
-          <li key={it} className={`st relative flex gap-4 md:block ${bad && i === 2 ? "broken" : ""}`}>
-            <span
-              aria-hidden
-              className={`dot relative z-[1] grid size-6 shrink-0 place-items-center rounded-full border-2 bg-paper text-[0.75rem] font-bold ${bad ? "border-tag text-tag" : "border-ink text-ink"}`}
-            >
-              {bad && i === 2 ? "!" : i + 1}
-            </span>
-            <span className={`block md:mt-4 ${bad && i === 2 ? "font-bold text-tag" : ""}`}>{it}</span>
+        {node("מצאתם דירה")}
+        <span className="flex justify-center -mt-[9px]">{bad ? null : chip}</span>
+        {node("חתימה על החוזה", true)}
+        <span className="flex justify-center -mt-[9px]">{bad ? chip : null}</span>
+        {node("מפתח")}
+      </div>
+
+      <ol className="mt-8 grid gap-3">
+        {items.slice(0, 2).map((it, i) => (
+          <li key={it} className="flex items-center gap-3 text-[1.0625rem]">
+            <span className="shout num grid size-8 shrink-0 place-items-center rounded-full border border-hair text-[1rem]">{i + 1}</span>
+            {it}
           </li>
         ))}
       </ol>
-      {bad ? (
-        <svg aria-hidden className="crack pointer-events-none absolute left-[12%] top-[46%] hidden h-16 w-10 md:block" viewBox="0 0 40 64">
-          <path d="M20 0 10 18l14 8-12 14 10 8-6 16" fill="none" stroke="var(--tag)" strokeWidth="2" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-        </svg>
-      ) : null}
-    </div>
+      <p className={`result mt-5 flex items-center gap-3 rounded-[14px] p-4 text-[1.125rem] font-bold md:mt-auto md:translate-y-0 ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>
+        <span className={`grid size-8 shrink-0 place-items-center rounded-full ${bad ? "bg-tag text-white" : "bg-wall text-ink"}`}>{bad ? <X /> : <V />}</span>
+        {items[2]}
+      </p>
+    </article>
   );
 }
 
@@ -48,15 +78,17 @@ export default function Late() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const desk = matchMedia("(min-width: 768px)").matches;
-        const st = { trigger: ".tracks", start: "top 75%", end: "bottom 55%", scrub: 0.5 };
-        const prop = desk ? "scaleX" : "scaleY";
-        gsap.fromTo(".track-before .fill", { [prop]: 0 }, { [prop]: 1, ease: "none", scrollTrigger: st });
-        const tl = gsap.timeline({ scrollTrigger: st });
-        tl.fromTo(".track-after .fill", { [prop]: 0 }, { [prop]: 0.78, ease: "none", duration: 0.8 })
-          .to(".crack path", { strokeDashoffset: 0, duration: 0.15 })
-          .to(".track-after", { x: 6, duration: 0.03, yoyo: true, repeat: 3 }, "<")
-          .to(".track-after", { rotate: -0.6, duration: 0.05 });
+        gsap.utils.toArray<HTMLElement>(".path").forEach((card) => {
+          const bad = card.classList.contains("path-after");
+          const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: "top 70%", toggleActions: "play none none reverse" } });
+          tl.from(card, { y: 60, opacity: 0, duration: 0.7, ease: "expo.out" })
+            .from(card.querySelectorAll(".line"), { scaleX: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.35 }, 0.2)
+            .from(card.querySelector(".chip"), { y: -46, opacity: 0, rotate: bad ? -12 : 10, duration: 0.7, ease: "back.out(2.6)" }, bad ? 0.95 : 0.55)
+            .from(card.querySelectorAll("ol li"), { x: 30, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 0.4)
+            .from(card.querySelector(".result"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+          if (bad) tl.to(card.querySelector(".result"), { keyframes: { x: [0, -8, 7, -5, 3, 0] }, duration: 0.45, ease: "none" });
+          else tl.fromTo(card.querySelector(".result"), { scale: 0.96 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, "<0.2");
+        });
       });
     },
     { scope: ref }
@@ -65,7 +97,7 @@ export default function Late() {
   return (
     <section ref={ref} id="late" aria-labelledby="late-t" className="zone">
       <div className="wrap">
-        <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] md:gap-14">
           <div>
             <p className="kick">
               <i>07</i>
@@ -80,11 +112,23 @@ export default function Late() {
           </div>
           <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.75]">{LATE.p}</p>
         </div>
-        <div className="tracks mt-12 grid gap-8">
-          <Track kind="after" t={LATE.after.t} items={LATE.after.items} />
-          <Track kind="before" t={LATE.before.t} items={LATE.before.items} />
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Path kind="after" t={LATE.after.t} items={LATE.after.items} />
+          <Path kind="before" t={LATE.before.t} items={LATE.before.items} />
         </div>
-        <CtaLink className="mt-10" cta="late" />
+
+        <div data-rise className="mt-14 grid gap-5 border-t border-hair pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)] leading-[1.08]">
+            {LATE.signed.t[0]}
+            <br />
+            <span className="text-tag">{LATE.signed.t[1]}</span>
+          </h3>
+          <div>
+            <p className="max-w-[54ch] text-[1.125rem] leading-[1.75]">{LATE.signed.p}</p>
+            <CtaLink className="mt-6" cta="late" />
+          </div>
+        </div>
       </div>
     </section>
   );

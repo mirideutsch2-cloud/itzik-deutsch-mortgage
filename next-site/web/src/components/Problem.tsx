@@ -95,12 +95,12 @@ export default function Problem() {
           <p className="mt-8 border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">הבנק לא בודק</p>
           <ul className="relative mt-5 grid gap-3">
             {PROBLEM.misses.map((c) => (
-              <li key={c} className="flex items-center gap-3 font-bold text-tag">
+              <li key={c} className="flex max-w-[64%] items-start gap-3 font-bold leading-snug text-tag">
                 <Miss />
                 <span>{c}</span>
               </li>
             ))}
-            <svg className="pen pointer-events-none absolute -bottom-4 right-0 h-6 w-[88%]" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden>
+            <svg className="pen pointer-events-none absolute -bottom-4 right-0 h-6 w-[64%]" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden>
               <path d="M298 10C220 4 140 18 60 9 40 7 18 12 2 16" fill="none" stroke="var(--tag)" strokeWidth="2.4" strokeLinecap="round" pathLength={1} strokeDasharray="1" />
             </svg>
           </ul>

@@ -6,6 +6,7 @@ import Trust from "./Trust";
 import Steps from "./Steps";
 import Calc from "./Calc";
 import Late from "./Late";
+import Faq from "./Faq";
 import Final from "./Final";
 import Footer from "./Footer";
 import MobileCtaBar from "./MobileCtaBar";
@@ -28,6 +29,7 @@ export default function Landing({ variant }: { variant: Variant }) {
         <Steps />
         <Calc />
         <Late />
+        <Faq />
         <Final />
       </main>
       <Footer />

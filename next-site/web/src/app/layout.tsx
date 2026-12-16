@@ -8,10 +8,10 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: `${HEADLINES.a.full} · איציק דייטש`, template: "%s · איציק דייטש, יועץ משכנתאות" },
+  title: { default: `${HEADLINES.a.kicker} · איציק דייטש`, template: "%s · איציק דייטש, יועץ משכנתאות" },
   description: LEDE,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "he_IL", siteName: "איציק דייטש · יועץ משכנתאות", title: HEADLINES.a.full, description: LEDE, images: [{ url: "/img/f6.webp", width: 1200, height: 671 }] },
+  openGraph: { type: "website", locale: "he_IL", siteName: "איציק דייטש · יועץ משכנתאות", title: HEADLINES.a.kicker, description: LEDE, images: [{ url: "/img/f6.webp", width: 1200, height: 671 }] },
   icons: { icon: "/favicon.ico" },
 };
 
