@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פוסטר בלגן מול סדר</title>
+<style>
+@font-face{font-family:"Karantina";font-weight:700;src:url(../design-system/fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:700;src:url(../design-system/fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";font-weight:400;src:url(../design-system/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:400;src:url(../design-system/fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";font-weight:700;src:url(../design-system/fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:700;src:url(../design-system/fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+:root{--wall:#F7F4EE;--ink:#251C59;--tag:#E52120;--paper:#fff;--ink-soft:#5A5677;--hair:#DDD5C6;
+  --f-shout:"Karantina","Plex",sans-serif;--f-talk:"Plex",sans-serif;--r-pill:999px;--mx:0;--my:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font:400 1.0625rem/1.55 var(--f-talk)}
+img{display:block;max-width:100%}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:68px minmax(0,1fr) auto;padding:0 32px 28px}
+.hd{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700}
+.brand img{height:30px;width:auto}
+.call{font-weight:700;color:inherit;text-decoration:none;display:flex;gap:8px;align-items:center}
+.call i{width:8px;height:8px;border-radius:50%;background:#2FA36B}
+
+/* הבלגן: הצעות, ריביות ומסמכים מפוזרים בצד שמאל */
+.mess{position:absolute;z-index:0;inset:0 50% 0 0}
+.mess span{position:absolute;background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:10px 14px;font-size:.875rem;line-height:1.3;white-space:nowrap;
+  box-shadow:0 10px 24px -14px rgba(37,28,89,.35);rotate:var(--r);translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px);animation:fl 6s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.mess span b{display:block;font:700 1.6rem/1 var(--f-shout)}
+.mess span u{text-decoration:none;color:var(--tag);font-weight:700}
+@keyframes fl{to{transform:translateY(-10px)}}
+/* הכרום: מפתח מתכת ענק מאחורי הכותרת */
+.chrome{position:absolute;z-index:1;top:22%;left:50%;width:min(82vw,1180px);translate:-50% 0;rotate:-8deg;transform:translateX(calc(var(--mx)*-20px));pointer-events:none}
+.chrome svg{width:100%;height:auto}
+/* הכותרת */
+.title{position:relative;z-index:2;text-align:center;align-self:center;margin-top:-4svh}
+.kick{font-size:.875rem;font-weight:700;color:var(--ink-soft);display:inline-flex;gap:10px;align-items:center}
+.kick i{width:24px;height:1px;background:currentColor}
+h1{font:700 clamp(5.5rem,1rem + 19svh,15rem)/.8 var(--f-shout);margin-top:10px;letter-spacing:-.005em}
+h1 em{font-style:normal;color:var(--tag)}
+.sub{font:700 clamp(1.6rem,1rem + 2.2svh,2.6rem)/1 var(--f-shout);margin-top:12px}
+/* הזכוכית: לוח לפני הכותרת, בגבול בין הבלגן לסדר */
+.glass{position:absolute;z-index:3;top:12%;bottom:22%;left:calc(50% - 24vw);width:clamp(130px,14vw,210px);border-radius:28px;
+  backdrop-filter:blur(5px) saturate(1.3);-webkit-backdrop-filter:blur(5px) saturate(1.3);
+  background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.22));
+  border:1px solid rgba(255,255,255,.8);box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),inset -1px -1px 0 rgba(37,28,89,.08),0 30px 60px -30px rgba(37,28,89,.4);
+  transform:translateX(calc(var(--mx)*24px));animation:gl 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gl{from{translate:-60px 0;opacity:0}}
+/* הסדר: הטופס וההחזר הברור בצד ימין */
+.order{position:relative;z-index:4;justify-self:start;width:min(440px,100%);display:grid;gap:12px}
+.clear{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:16px;padding:12px 14px;border:1px solid var(--hair)}
+.clear img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.clear p{font-size:.875rem;line-height:1.35;color:var(--ink-soft)}
+.clear p b{color:var(--ink);font-size:1rem}
+.form{background:var(--paper);border-radius:16px;padding:16px;border:1px solid var(--hair)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9375rem;font-weight:700}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:#ECE6DA;border-radius:var(--r-pill);padding:3px}
+.seg span{padding:4px 18px;border-radius:var(--r-pill);text-align:center}
+.seg .on{background:var(--ink);color:var(--wall)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+.fields span{border-bottom:1.5px solid var(--hair);padding:8px 0;color:#8D89A3}
+.btn{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 22px 0 7px;border-radius:var(--r-pill);background:var(--tag);color:#fff;font-weight:700}
+.btn i{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--tag);display:grid;place-items:center;font-style:normal}
+.note{font-size:.8125rem;color:var(--ink-soft);margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.chrome,.glass{transform:none}.mess span{translate:none}}
+
+@media (max-width:820px){
+  .hero{min-height:0;padding:0 16px 16px;grid-template-rows:56px minmax(0,1fr) auto}
+  .brand span{display:none}
+  .mess{inset:34% 0 40% 0}
+  .mess span:nth-child(n+5){display:none}
+  .mess span{font-size:.75rem;padding:7px 10px}.mess span b{font-size:1.25rem}
+  .chrome{width:130vw;top:9%;rotate:-10deg}
+  .glass{top:30%;bottom:auto;height:30%;left:auto;right:12%;width:34vw;border-radius:20px}
+  .title{align-self:start;margin-top:2svh}
+  .kick{display:none}
+  h1{font-size:clamp(4.6rem,1rem + 10svh,6.4rem)}
+  .sub{font-size:1.7rem}
+  .order{width:100%;justify-self:stretch;gap:8px}
+  .clear{padding:8px 10px}.clear img{width:40px;height:40px}
+  .form{padding:12px}
+  .fields{margin-bottom:10px}
+  .btn{height:50px}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <header class="hd">
+    <a class="brand" href="#"><img src="../design-system/img/logo.svg" alt="" width="50" height="30"><span>איציק דייטש · יועץ משכנתאות</span></a>
+    <a class="call" href="#"><i></i><span dir="ltr">053-638-0004</span></a>
+  </header>
+
+  <div class="mess" aria-hidden="true">
+    <span style="--r:-9deg;--d:14;--dl:0s;top:16%;left:6%">ריבית פריים<b>+0.4%?</b></span>
+    <span style="--r:7deg;--d:-10;--dl:-1s;top:30%;left:28%">הצעה מבנק א׳<b>₪6,240 <u>?</u></b></span>
+    <span style="--r:-4deg;--d:18;--dl:-2s;top:52%;left:4%">קל״צ · 25 שנה</span>
+    <span style="--r:12deg;--d:-16;--dl:-3s;top:66%;left:22%">הצעה מבנק ב׳<b>₪5,980 <u>?</u></b></span>
+    <span style="--r:-14deg;--d:8;--dl:-1.5s;top:80%;left:6%">משתנה כל 5 <u>?</u></span>
+    <span style="--r:5deg;--d:-12;--dl:-2.5s;top:44%;left:40%">ביטוח חיים + נכס</span>
+    <span style="--r:-6deg;--d:10;--dl:-.5s;top:84%;left:36%">דמי פתיחת תיק <u>?</u></span>
+  </div>
+
+  <div class="chrome" aria-hidden="true">
+    <svg viewBox="0 0 900 300">
+      <defs>
+        <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FDFDFE"/><stop offset=".22" stop-color="#B9BCCB"/><stop offset=".45" stop-color="#5D6079"/>
+          <stop offset=".5" stop-color="#E8E9F0"/><stop offset=".7" stop-color="#9DA0B3"/><stop offset="1" stop-color="#F4F4F8"/>
+        </linearGradient>
+        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#cr)" stroke="#6E7188" stroke-width="2">
+        <path fill-rule="evenodd" d="M150 30a120 120 0 1 1 0 240a120 120 0 1 1 0-240zm0 75a45 45 0 1 0 0 90a45 45 0 1 0 0-90z"/>
+        <path d="M262 122h600a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14H262z"/>
+        <path d="M700 178h44v56h-44zM780 178h34v80h-34z"/>
+      </g>
+      <rect x="290" y="126" width="560" height="8" rx="4" fill="url(#sh)"/>
+    </svg>
+  </div>
+
+  <div class="title">
+    <p class="kick"><i></i>בדיקת החזר לפני החתימה<i></i></p>
+    <h1>מצאתם <em>דירה?</em></h1>
+    <p class="sub">מכל ההצעות, להחזר אחד שתעמדו בו.</p>
+  </div>
+
+  <div class="glass" aria-hidden="true"></div>
+
+  <div class="order">
+    <div class="clear"><img src="../design-system/img/itzik-front.webp" alt="איציק דייטש"><p><b>איציק דייטש</b> · 25 שנה מול כל הבנקים. אני עושה סדר, ואתם מקבלים החזר אחד ברור.</p></div>
+    <div class="form">
+      <div class="row">יש לכם הכנסה קבועה?<span class="seg"><span class="on">כן</span><span>לא</span></span></div>
+      <div class="fields"><span>שם</span><span>טלפון</span></div>
+      <div class="btn">איציק, אשמח שתחזור אליי <i>←</i></div>
+      <p class="note">אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים)</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var h=document.getElementById('hero');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+h.addEventListener('pointermove',function(e){h.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));h.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))})})();
+</script>
+</body>
+</html>
