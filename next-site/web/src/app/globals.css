@@ -119,10 +119,10 @@ body {
 .seg input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
 .seg span { display: block; padding: 7px 22px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }
 /* באיזה שלב אתם: שלוש קפסולות נפרדות, בוחרים אחת */
-.pills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
-.pills label { position: relative; cursor: pointer; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; cursor: pointer; flex: 1 1 auto; }
 .pills input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
-.pills span { display: block; padding: 9px 4px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: clamp(0.8125rem, 0.6rem + 0.9vw, 0.9375rem); text-align: center; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
+.pills span { display: block; padding: 9px 16px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: clamp(0.8125rem, 0.6rem + 0.9vw, 0.9375rem); text-align: center; white-space: nowrap; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
 .pills input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--wall); }
 .pills input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
 .pills [aria-invalid="true"] span, .pills[aria-invalid="true"] span { border-color: var(--tag); }
