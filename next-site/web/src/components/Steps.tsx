@@ -1,24 +1,49 @@
 "use client";
-// איך זה עובד: השיא של הדף. הסרט (25 שניות, 5 שוטים) מתנגן עם הגלילה, וכל שוט הוא שלב.
-// מעליו כרטיס השלב שמתחלף ופסי ההתקדמות. כל חמשת השלבים כתובים גם כרשימה רגילה (לקוראי מסך ובלי תנועה).
-import { useCallback, useState } from "react";
-import FilmScroll from "./FilmScroll";
+// איך זה עובד: דרך אחת שמתמלאת באדום עם הגלילה. בכל תחנה שלב, ולידו דמות מאוירת שעושה בדיוק את השלב הזה.
+// במחשב התחנות מתחלפות צדדים סביב הקו, בנייד הקו בצד והכל בטור אחד. המספר הגדול מאחור זז לאט (עומק).
+import { useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { CtaLink } from "./CtaLink";
 import { STEPS } from "@/lib/content";
+import { MOTION_OK } from "@/lib/motion";
 
-const COUNT = 303;
-const pad = (i: number) => String(i + 1).padStart(3, "0");
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const ART = [
+  { src: "/img/doodles/phone.webp", w: 484, h: 1151, anim: "[animation:bob_3.8s_ease-in-out_infinite]" },
+  { src: "/img/doodles/reading.webp", w: 437, h: 1132, anim: "[animation:sway_5.4s_ease-in-out_infinite_alternate]" },
+  { src: "/img/doodles/couple-seated.webp", w: 722, h: 850, anim: "[animation:sway_5s_ease-in-out_infinite_alternate]" },
+  { src: "/img/doodles/calculator.webp", w: 432, h: 1139, anim: "[animation:bob_4.2s_ease-in-out_infinite]" },
+  { src: "/img/doodles/couple-key.webp", w: 615, h: 1142, anim: "[animation:sway_4.6s_ease-in-out_infinite_alternate]" },
+];
 
 export default function Steps() {
-  const [p, setP] = useState(0);
-  const path = useCallback((i: number, small: boolean) => `/film/${small ? "m" : "d"}/${pad(i)}.webp`, []);
-  const step = Math.min(4, Math.floor(p * 5));
-  const local = p * 5 - step;
-  const s = STEPS.items[step];
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(".road-fill", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".road", start: "top 62%", end: "bottom 62%", scrub: 0.4 } });
+        gsap.utils.toArray<HTMLElement>(".stop").forEach((li, i) => {
+          const side = i % 2 ? 1 : -1;
+          const tl = gsap.timeline({ scrollTrigger: { trigger: li, start: "top 70%", toggleActions: "play none none reverse" } });
+          tl.from(li.querySelector(".node"), { scale: 0, duration: 0.5, ease: "back.out(3)" })
+            .from(li.querySelector(".txt"), { x: 70 * side, opacity: 0, duration: 0.8, ease: "expo.out" }, 0.05)
+            .from(li.querySelector(".art"), { y: 90, scale: 0.75, opacity: 0, duration: 0.9, ease: "back.out(1.5)" }, 0.15);
+          gsap.fromTo(li.querySelector(".ghost"), { yPercent: 35 }, { yPercent: -35, ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: true } });
+          ScrollTrigger.create({ trigger: li, start: "top 62%", onEnter: () => li.classList.add("on"), onLeaveBack: () => li.classList.remove("on") });
+        });
+      });
+    },
+    { scope: ref }
+  );
 
   return (
-    <section id="steps" aria-labelledby="steps-t">
-      <div className="wrap zone !pb-10">
+    <section ref={ref} id="steps" aria-labelledby="steps-t" className="zone overflow-x-clip">
+      <div className="wrap">
         <p className="kick">
           <i>05</i>
           <s />
@@ -29,40 +54,45 @@ export default function Steps() {
           <br />
           {STEPS.title[1]}
         </h2>
-        <ol className="sr-only">
-          {STEPS.items.map((it, i) => (
-            <li key={it.t}>
-              {i + 1}. {it.t}: {it.d}
-            </li>
-          ))}
-        </ol>
-      </div>
 
-      <FilmScroll count={COUNT} path={path} heightVh={620} onProgress={setP} className="bg-oak">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(21,15,58,.62),transparent_45%)]" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 z-[2] pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-[max(24px,4svh)]" aria-hidden>
-          <div className="wrap">
-            <div className="flex gap-1.5">
-              {STEPS.items.map((it, i) => (
-                <span key={it.t} className="h-[3px] flex-1 overflow-hidden rounded-sm bg-white/35">
-                  <span className="block h-full bg-white" style={{ width: `${i < step ? 100 : i > step ? 0 : local * 100}%` }} />
+        <ol className="road relative mt-[clamp(3rem,7vw,6rem)] grid gap-[clamp(3.5rem,9vw,8rem)]">
+          <span aria-hidden className="absolute inset-y-0 start-[21px] w-[2px] bg-hair md:start-1/2 md:translate-x-1/2">
+            <span className="road-fill absolute inset-0 origin-top bg-tag" />
+          </span>
+          {STEPS.items.map((it, i) => {
+            const a = ART[i];
+            const flip = i % 2 === 1;
+            return (
+              <li key={it.t} className="stop group relative grid grid-cols-[minmax(0,1fr)_88px] items-center gap-4 ps-16 md:grid-cols-2 md:gap-[clamp(4rem,10vw,9rem)] md:ps-0">
+                <span className="node shout num absolute start-0 top-0 z-[1] grid size-11 place-items-center rounded-full border-2 border-hair bg-paper text-[1.1rem] text-ink-soft transition-colors duration-300 group-[.on]:border-tag group-[.on]:bg-tag group-[.on]:text-white md:start-1/2 md:top-1/2 md:size-14 md:-translate-y-1/2 md:translate-x-1/2 md:text-[1.4rem]">
+                  {i + 1}
                 </span>
-              ))}
-            </div>
-            <div className="mt-5 grid items-end gap-4 text-white md:grid-cols-[auto_minmax(0,1fr)] md:gap-10">
-              <p className="shout num text-[clamp(5rem,3rem+6vw,9rem)] leading-[0.75]">0{step + 1}</p>
-              <div key={step} className="[animation:rise_.6s_var(--e-breath)_both]">
-                <p className="shout text-[clamp(2.2rem,1.4rem+2.4vw,3.6rem)]">{s.t}</p>
-                <p className="mt-2 max-w-[44ch] text-white/90">{s.d}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </FilmScroll>
+                <div className={`txt relative ${flip ? "md:order-2" : ""}`}>
+                  <span aria-hidden className="ghost shout num pointer-events-none absolute -top-[0.45em] start-[-0.06em] -z-[1] select-none text-[clamp(6rem,4rem+8vw,12rem)] leading-none text-ink/[0.06]">
+                    0{i + 1}
+                  </span>
+                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)] leading-[1.05]">{it.t}</h3>
+                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.7] text-ink-soft md:text-[1.25rem]">{it.d}</p>
+                </div>
+                <div className={`art flex justify-center ${flip ? "md:order-1 md:justify-end" : "md:justify-start"}`} aria-hidden>
+                  <Image
+                    src={a.src}
+                    alt=""
+                    width={a.w}
+                    height={a.h}
+                    sizes="240px"
+                    className={`h-[150px] w-auto max-w-none md:h-[clamp(200px,22vw,290px)] origin-bottom [filter:drop-shadow(0_14px_10px_rgba(37,28,89,.16))] ${a.anim}`}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
 
-      <div className="wrap flex flex-wrap items-center gap-4 py-10">
-        <CtaLink label={STEPS.cta} cta="steps" />
-        <p className="text-[0.9375rem] text-ink-soft">השיחה הראשונה עליי.</p>
+        <div className="mt-[clamp(3rem,7vw,6rem)] flex flex-wrap items-center gap-4">
+          <CtaLink label={STEPS.cta} cta="steps" />
+          <p className="text-[0.9375rem] text-ink-soft">השיחה הראשונה עליי.</p>
+        </div>
       </div>
     </section>
   );

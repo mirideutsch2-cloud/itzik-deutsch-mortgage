@@ -67,7 +67,7 @@ export default function Calc() {
           <h2 id="calc-t" className="shout mt-4 text-[length:var(--t-title)]">
             {CALC.title}
           </h2>
-          <div className="mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
+          <div data-rise className="mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
             <p className="text-[0.9375rem] font-bold text-ink-soft">{CALC.result}</p>
             <p className="shout num mt-2 flex items-baseline gap-2 text-[clamp(4.5rem,3rem+5vw,8rem)] leading-none text-ink">
               <Odometer value={pay} />

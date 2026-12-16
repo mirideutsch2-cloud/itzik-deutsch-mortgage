@@ -64,6 +64,24 @@ export default function DepthFX() {
       });
     });
 
+    // 5. כל שאר הדף: כותרות עולות מתוך מסכה, תוויות נכנסות מהצד, בלוקים מסומנים עולים מדורגים,
+    //    ו-[data-para] זז בגלילה לפי העומק שלו
+    mm.add(MOTION_OK, () => {
+      const q = <T extends Element>(s: string) => Array.from(document.querySelectorAll<T>(s));
+      q<HTMLElement>("main section:not(.hero) h2").forEach((h) =>
+        gsap.from(h, { yPercent: 35, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.out", clearProps: "clipPath", scrollTrigger: { trigger: h, start: "top 88%" } })
+      );
+      q<HTMLElement>("main section:not(.hero) .kick").forEach((k) =>
+        gsap.from(k, { x: 40, opacity: 0, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: k, start: "top 92%" } })
+      );
+      gsap.set("[data-rise]", { y: 50, opacity: 0 });
+      ScrollTrigger.batch("[data-rise]", { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "expo.out" }) });
+      q<HTMLElement>("[data-para]").forEach((el) => {
+        const d = Number(el.dataset.para) || 1;
+        gsap.fromTo(el, { y: 60 * d }, { y: -60 * d, ease: "none", scrollTrigger: { trigger: el.closest("section") ?? el, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+    });
+
     // 4. העכבר: כל שכבה זזה לפי העומק שלה, כמו מבט דרך חלון
     mm.add(`${MOTION_OK} and ${DESKTOP} and (pointer: fine)`, () => {
       const scenes = Array.from(document.querySelectorAll<HTMLElement>(".hero [data-band-wrap], [data-scene]"));

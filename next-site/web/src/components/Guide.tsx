@@ -78,7 +78,7 @@ export default function Guide() {
       <div className="border-t-[1.5px] border-ink bg-paper">
         <div className="wrap grid gap-4 py-10 md:grid-cols-[1fr_1fr_auto] md:items-start md:gap-8 md:py-14">
           {GUIDE.stories.map((s, i) => (
-            <article key={s.tab} className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
+            <article key={s.tab} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
               <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[0.8125rem] font-bold text-wall">
                 תיק {i + 1} · {s.tab}
               </span>

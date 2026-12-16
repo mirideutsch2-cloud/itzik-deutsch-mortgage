@@ -78,7 +78,7 @@ export default function Late() {
               <span className="text-tag">{LATE.title[1]}</span>
             </h2>
           </div>
-          <p className="max-w-[56ch] self-end">{LATE.p}</p>
+          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.75]">{LATE.p}</p>
         </div>
         <div className="tracks mt-12 grid gap-8">
           <Track kind="after" t={LATE.after.t} items={LATE.after.items} />

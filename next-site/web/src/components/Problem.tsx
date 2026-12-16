@@ -5,7 +5,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Stamp from "./Stamp";
+import Image from "next/image";
 import { CtaLink } from "./CtaLink";
 import { PROBLEM } from "@/lib/content";
 import { MOTION_OK } from "@/lib/motion";
@@ -35,10 +35,14 @@ export default function Problem() {
         tl.fromTo(".pen path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", duration: 1 });
         gsap.fromTo(
           ".stamp",
-          { scale: 2.4, autoAlpha: 0, rotate: 8 },
-          { scale: 1, autoAlpha: 1, rotate: -14, duration: 0.5, ease: "power3.out", scrollTrigger: { trigger: ".sheet", start: "top 40%", toggleActions: "play none none reverse" } }
+          { scale: 2.6, autoAlpha: 0, rotate: 17 },
+          { scale: 1, autoAlpha: 1, rotate: 0, duration: 0.5, ease: "power3.out", scrollTrigger: { trigger: ".sheet", start: "top 40%", toggleActions: "play none none reverse" } }
         );
-        gsap.from(".sheet", { rotate: 0, y: 40, scrollTrigger: { trigger: ".sheet", start: "top bottom", end: "top 40%", scrub: true } });
+        // הדף נוחת על השולחן מזווית, השורות נכתבות אחת אחרי השנייה, והחותמת מזיזה אותו קצת כשהיא נוחתת
+        gsap.from(".sheet", { rotate: -6, rotateX: 28, y: 90, transformPerspective: 1100, scrollTrigger: { trigger: ".sheet", start: "top bottom", end: "top 45%", scrub: true } });
+        gsap.from(".sheet li", { x: -24, opacity: 0, stagger: 0.12, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: ".sheet", start: "top 65%" } });
+        gsap.fromTo(".sheet", { x: 0 }, { keyframes: { x: [0, -5, 4, -2, 0] }, duration: 0.35, delay: 0.32, scrollTrigger: { trigger: ".sheet", start: "top 40%", toggleActions: "play none none none" } });
+        gsap.from(".note", { y: 40, opacity: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".note", start: "top 85%" } });
       });
     },
     { scope: ref }
@@ -58,18 +62,23 @@ export default function Problem() {
             <br />
             {PROBLEM.title[1]}
           </h2>
-          <p className="mt-6 max-w-[52ch]">{PROBLEM.p1}</p>
-          <p className="mt-4 max-w-[52ch] font-bold">{PROBLEM.p2}</p>
-          <p className="mt-4 max-w-[52ch] text-ink-soft">{PROBLEM.p3}</p>
+          <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.75] md:text-[1.3125rem]">{PROBLEM.p1}</p>
           <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight md:text-[2rem]">
             {PROBLEM.quote[0]}
             <br />
             {PROBLEM.quote[1]}
           </blockquote>
+          {/* איציק מציג את עצמו: כרטיס נפרד עם התמונה שלו, כדי שהפסקה לא תיבלע בטקסט */}
+          <div className="note mt-10 flex max-w-[54ch] items-start gap-4 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
+            <Image src="/img/itzik-head.webp" alt="איציק דייטש" width={600} height={600} sizes="64px" className="size-16 shrink-0 rounded-full object-cover" />
+            <p className="text-[1rem] leading-[1.7] text-ink-soft">{PROBLEM.p3}</p>
+          </div>
           <CtaLink className="mt-8" cta="problem" />
         </div>
 
         {/* הדף על השולחן */}
+        <div>
+        <p className="mx-auto mb-8 max-w-[40ch] text-center text-[1.0625rem] font-bold leading-[1.7]">{PROBLEM.p2}</p>
         <figure className="sheet relative mx-auto w-full max-w-[460px] rotate-[2.5deg] rounded-[6px] bg-paper p-7 shadow-[0_2px_4px_rgba(37,28,89,.06),0_40px_70px_-30px_rgba(37,28,89,.45)] md:p-9">
           <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">
             <span>מה הבנק בודק</span>
@@ -99,10 +108,17 @@ export default function Problem() {
             <span>חתימה: ____________</span>
             <span className="num">תאריך: __ / __</span>
           </div>
-          <div className="stamp absolute -bottom-10 left-2 text-tag md:-bottom-8 md:-left-10">
-            <Stamp text="לא נבדק · לפני החתימה · " center={<b className="shout text-[1.6rem] leading-none">לא נבדק</b>} size={132} rotate={0} fontSize={12} />
+          {/* החותמת: מלבן כפול בדיו אדומה, יושבת בשטח הריק ליד "הבנק לא בודק" ולא מסתירה טקסט */}
+          <div className="stamp absolute bottom-[19%] left-[6%] -rotate-[11deg] text-tag mix-blend-multiply" aria-hidden>
+            <div className="rounded-[10px] border-[3px] border-current p-[3px]">
+              <div className="rounded-[6px] border border-current px-4 pb-1.5 pt-2 text-center">
+                <b className="shout block text-[clamp(1.7rem,1.2rem+1.4vw,2.3rem)] leading-none">לא נבדק</b>
+                <span className="mt-1 block text-[0.6875rem] font-bold">לפני החתימה</span>
+              </div>
+            </div>
           </div>
         </figure>
+        </div>
       </div>
     </section>
   );

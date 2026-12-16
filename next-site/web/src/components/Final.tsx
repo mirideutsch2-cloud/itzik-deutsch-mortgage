@@ -65,7 +65,7 @@ export default function Final() {
   return (
     <section id="final" aria-labelledby="final-t" className="relative overflow-hidden">
       <div className="relative min-h-[100svh]">
-        <Image src="/img/f6.webp" alt="" fill sizes="100vw" className="object-cover object-[70%_50%] max-md:object-[62%_50%]" />
+        <Image src="/img/f6.webp" alt="" fill sizes="100vw" data-para="0.8" className="scale-[1.14] object-cover object-[70%_50%] max-md:object-[62%_50%]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(253,253,252,0)_20%,rgba(253,253,252,.92)_62%)] max-md:bg-[linear-gradient(180deg,rgba(253,253,252,.2),rgba(253,253,252,.95)_45%)]" aria-hidden />
         <HangingKey />
         <div className="wrap relative z-[3] grid min-h-[100svh] items-center py-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] max-md:pt-[34svh]">
@@ -75,8 +75,8 @@ export default function Final() {
               <br />
               <span className="text-tag">{FINAL.title[1]}</span>
             </h2>
-            <p className="mt-5 max-w-[46ch]">{FINAL.p1}</p>
-            <p className="mt-3 max-w-[46ch] font-bold">{FINAL.p2}</p>
+            <p data-rise className="mt-5 max-w-[46ch] text-[1.125rem] leading-[1.75]">{FINAL.p1}</p>
+            <p data-rise className="mt-3 max-w-[46ch] font-bold leading-[1.7]">{FINAL.p2}</p>
             <div className="mt-6 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_30px_60px_-36px_rgba(37,28,89,.45)] md:p-6">
               <LeadForm form="final" id="final-form" title="בואו נבדוק ביחד" />
             </div>
