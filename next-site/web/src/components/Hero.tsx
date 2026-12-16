@@ -66,14 +66,14 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       {/* פס הצילום: המפתח עובר מיד ליד. במחשב הטופס יושב עליו, בנייד מתחתיו */}
       <div className="relative grid min-h-0 content-start gap-3 md:block">
         <div className="relative h-[25svh] overflow-hidden rounded-[18px] md:absolute md:inset-0 md:h-auto md:rounded-[28px] [@media(max-height:700px)]:max-md:h-[15svh]">
-          <Image src="/img/f2.webp" alt="" fill sizes="100vw" priority className="object-cover object-[50%_40%] grayscale contrast-[1.05]" />
+          <Image src="/img/room.webp" alt="" fill sizes="100vw" priority className="object-cover object-[30%_50%] grayscale contrast-[1.05] brightness-[1.03]" />
           <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(37,28,89,.28),transparent_45%)] max-md:hidden" />
-          <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} className="pointer-events-none absolute -bottom-[2%] left-[4%] h-[92%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] md:hidden" aria-hidden />
+          <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} className="pointer-events-none absolute bottom-[4%] left-[22%] h-[72%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] md:hidden" aria-hidden />
         </div>
         {/* אנשי הקו: מאוירים בשחור-לבן עם פריט אחד בצבע המותג, עומדים ליד איציק. כל אחד זז בקצב משלו */}
-        <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} className="pointer-events-none absolute bottom-0 left-[2%] z-[1] h-[66%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] max-md:hidden" aria-hidden />
-        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} className="pointer-events-none absolute bottom-0 left-[32%] z-[1] hidden h-[74%] w-auto origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block" aria-hidden />
-        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} className="pointer-events-none absolute bottom-0 left-[47%] z-[1] hidden h-[74%] w-auto origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block" aria-hidden />
+        <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} className="pointer-events-none absolute bottom-[5%] left-[3%] z-[1] h-[68%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] max-md:hidden" aria-hidden />
+        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} className="pointer-events-none absolute bottom-[14%] left-[30%] z-[1] hidden h-[60%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block" aria-hidden />
+        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} className="pointer-events-none absolute bottom-[22%] left-[44%] z-[1] hidden h-[52%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block" aria-hidden />
         <div className="relative z-[2] rounded-[var(--r-card)] border border-hair bg-paper p-4 shadow-[0_40px_80px_-40px_rgba(37,28,89,.45)] md:absolute md:right-[clamp(1rem,2.5vw,2.5rem)] md:top-1/2 md:w-[440px] md:-translate-y-1/2 md:p-5">
           <LeadForm form="hero" id="hero-form" />
         </div>
