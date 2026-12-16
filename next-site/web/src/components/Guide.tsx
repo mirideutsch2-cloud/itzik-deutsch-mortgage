@@ -115,8 +115,10 @@ export default function Guide() {
               width={676}
               height={810}
               sizes="(min-width: 768px) 14vw, 30vw"
-              className="absolute bottom-[47.9%] left-[63%] h-[26%] w-auto max-w-none -translate-x-1/2"
+              className="absolute bottom-[47.9%] left-[63%] h-[27.5%] w-auto max-w-none -translate-x-1/2 grayscale contrast-[1.08] brightness-[0.9] [filter:grayscale(1)_contrast(1.08)_brightness(.9)_drop-shadow(-14px_6px_10px_rgba(0,0,0,.35))]"
             />
+            {/* צל מגע על השולחן מתחת לאיציק, כדי שישב בתוך החדר ולא מעליו */}
+            <span aria-hidden className="absolute bottom-[45.6%] left-[63%] h-[3%] w-[15%] -translate-x-1/2 rounded-[50%] bg-black/35 blur-[6px]" />
             <Image
               src="/img/doodles/couple-seated.webp"
               alt=""
