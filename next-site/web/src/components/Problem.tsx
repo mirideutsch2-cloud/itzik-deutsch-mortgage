@@ -62,7 +62,7 @@ export default function Problem() {
             <br />
             {PROBLEM.title[1]}
           </h2>
-          <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.75] md:text-[1.3125rem]">{PROBLEM.p1}</p>
+          <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{PROBLEM.p1}</p>
           <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight md:text-[2rem]">
             {PROBLEM.quote[0]}
             <br />
@@ -71,14 +71,14 @@ export default function Problem() {
           {/* איציק מציג את עצמו: כרטיס נפרד עם התמונה שלו, כדי שהפסקה לא תיבלע בטקסט */}
           <div className="note mt-10 flex max-w-[54ch] items-start gap-4 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
             <Image src="/img/itzik-head.webp" alt="איציק דייטש" width={600} height={600} sizes="64px" className="size-16 shrink-0 rounded-full object-cover" />
-            <p className="text-[1rem] leading-[1.7] text-ink-soft">{PROBLEM.p3}</p>
+            <p className="text-[1rem] leading-[1.5] text-ink-soft">{PROBLEM.p3}</p>
           </div>
           <CtaLink className="mt-8" cta="problem" />
         </div>
 
         {/* הדף על השולחן */}
         <div>
-        <p className="mx-auto mb-8 max-w-[40ch] text-center text-[1.0625rem] font-bold leading-[1.7]">{PROBLEM.p2}</p>
+        <p className="mx-auto mb-8 max-w-[40ch] text-center text-[1.0625rem] font-bold leading-[1.5]">{PROBLEM.p2}</p>
         <figure className="sheet relative mx-auto w-full max-w-[460px] rotate-[2.5deg] rounded-[6px] bg-paper p-7 shadow-[0_2px_4px_rgba(37,28,89,.06),0_40px_70px_-30px_rgba(37,28,89,.45)] md:p-9">
           <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">
             <span>מה הבנק בודק</span>

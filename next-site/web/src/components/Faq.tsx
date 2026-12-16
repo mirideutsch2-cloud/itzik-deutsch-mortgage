@@ -20,7 +20,7 @@ export default function Faq() {
                 {f.q}
                 <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-ink text-[1.25rem] leading-none transition-transform duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-wall">+</span>
               </summary>
-              <p className="max-w-[60ch] pb-6 text-[1.0625rem] leading-[1.75] text-ink-soft">{f.a}</p>
+              <p className="max-w-[60ch] pb-6 text-[1.0625rem] leading-[1.5] text-ink-soft">{f.a}</p>
             </details>
           ))}
         </div>
