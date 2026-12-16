@@ -1,0 +1,128 @@
+"use client";
+// מחשבון: הגולש עושה משהו. שלושה ערכים עם מחוון ו-+/-, וההחזר מתחלף כמו מונה. ליד: הטופס להחזר המדויק.
+import { useEffect, useMemo, useRef, useState } from "react";
+import LeadForm from "./LeadForm";
+import { CALC } from "@/lib/content";
+
+type Knob = { key: "amount" | "years" | "rate"; label: string; min: number; max: number; step: number; fmt: (v: number) => string };
+const KNOBS: Knob[] = [
+  { key: "amount", label: "סכום המשכנתא", min: 200000, max: 3000000, step: 50000, fmt: (v) => `₪${v.toLocaleString("he-IL")}` },
+  { key: "years", label: "מספר שנים", min: 5, max: 30, step: 1, fmt: (v) => `${v} שנים` },
+  { key: "rate", label: "ריבית משוערת", min: 1, max: 8, step: 0.1, fmt: (v) => `${v.toFixed(1)}%` },
+];
+
+function pmt(amount: number, years: number, rate: number) {
+  const r = rate / 100 / 12;
+  const n = years * 12;
+  return r === 0 ? amount / n : (amount * r) / (1 - Math.pow(1 + r, -n));
+}
+
+/** מונה: כל ספרה גוללת לערך החדש */
+function Odometer({ value }: { value: number }) {
+  const s = Math.round(value).toLocaleString("he-IL");
+  return (
+    <span className="inline-flex" dir="ltr" aria-hidden>
+      {s.split("").map((ch, i) =>
+        /\d/.test(ch) ? (
+          <span key={i} className="relative inline-block h-[1em] w-[0.52em] overflow-hidden">
+            <span className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[700ms] ease-[var(--e-breath)] motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch)}em)` }}>
+              {Array.from({ length: 10 }, (_, d) => (
+                <span key={d} className="block h-[1em] text-center leading-none">
+                  {d}
+                </span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={i} className="inline-block leading-none">
+            {ch}
+          </span>
+        )
+      )}
+    </span>
+  );
+}
+
+export default function Calc() {
+  const [v, setV] = useState({ amount: 1200000, years: 25, rate: 4.5 });
+  const pay = useMemo(() => pmt(v.amount, v.years, v.rate), [v]);
+  const [said, setSaid] = useState(Math.round(pay));
+  const t = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => {
+    clearTimeout(t.current);
+    t.current = setTimeout(() => setSaid(Math.round(pay)), 500); // קורא מסך: רק אחרי שהערך נרגע
+  }, [pay]);
+
+  const set = (k: Knob, val: number) => setV((o) => ({ ...o, [k.key]: Math.min(k.max, Math.max(k.min, Math.round(val / k.step) * k.step)) }));
+
+  return (
+    <section id="calc" aria-labelledby="calc-t" className="zone bg-[linear-gradient(180deg,var(--wall),var(--calm))]">
+      <div className="wrap grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14">
+        <div>
+          <p className="kick">
+            <i>06</i>
+            <s />
+            {CALC.kick}
+          </p>
+          <h2 id="calc-t" className="shout mt-4 text-[length:var(--t-title)]">
+            {CALC.title}
+          </h2>
+          <div className="mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
+            <p className="text-[0.9375rem] font-bold text-ink-soft">{CALC.result}</p>
+            <p className="shout num mt-2 flex items-baseline gap-2 text-[clamp(4.5rem,3rem+5vw,8rem)] leading-none text-ink">
+              <Odometer value={pay} />
+              <span className="text-[0.45em]">₪</span>
+            </p>
+            <p className="sr-only" aria-live="polite">
+              ההחזר החודשי המשוער: {said.toLocaleString("he-IL")} שקלים
+            </p>
+            <div className="mt-8 grid gap-7">
+              {KNOBS.map((k) => (
+                <div key={k.key}>
+                  <div className="flex items-center justify-between gap-3">
+                    <label htmlFor={`k-${k.key}`} className="font-bold">
+                      {k.label}
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[1.25rem] hover:border-ink" onClick={() => set(k, v[k.key] - k.step)} aria-label={`פחות ${k.label}`}>
+                        −
+                      </button>
+                      <output htmlFor={`k-${k.key}`} className="num min-w-[9ch] text-center font-bold" dir="ltr">
+                        {k.fmt(v[k.key])}
+                      </output>
+                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[1.25rem] hover:border-ink" onClick={() => set(k, v[k.key] + k.step)} aria-label={`יותר ${k.label}`}>
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    id={`k-${k.key}`}
+                    type="range"
+                    min={k.min}
+                    max={k.max}
+                    step={k.step}
+                    value={v[k.key]}
+                    onChange={(e) => set(k, Number(e.target.value))}
+                    aria-valuetext={k.fmt(v[k.key])}
+                    className="mt-3 w-full accent-[var(--ink)]"
+                  />
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-[0.8125rem] text-ink-soft">{CALC.note}</p>
+          </div>
+        </div>
+        <div className="md:pt-24">
+          <div className="rounded-[var(--r-card)] border-t-[3px] border-tag bg-paper p-6 shadow-[0_30px_60px_-36px_rgba(37,28,89,.4)] md:sticky md:top-8">
+            <h3 className="shout text-[2rem] leading-tight">
+              {CALC.formTitle[0]}
+              <br />
+              <span className="text-tag">{CALC.formTitle[1]}</span>
+            </h3>
+            <LeadForm form="calc" className="mt-5" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

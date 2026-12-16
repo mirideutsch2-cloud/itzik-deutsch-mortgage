@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* מערכת העיצוב המאושרת (design-system/index.html, 2026-12-16). הפונטים זמניים עד שיגיעו הקבצים מפונטשוק:
+   מחליפים רק ב-src/app/fonts.ts. */
+:root {
+  --wall: #f7f4ee; /* קיר לבן 60% */
+  --ink: #251c59; /* דיו חוזה 30% */
+  --tag: #e52120; /* התגית 10%: רק הכפתור הראשי והדגשות */
+  --tag-d: #c4161a;
+  --paper: #ffffff;
+  --ink-soft: #5a5677;
+  --bank: #2453a6;
+  --oak: #e9dfcf;
+  --brass: #9a7b2e;
+  --night: #150f3a;
+  --hair: #ddd5c6;
+  --line: #ddd5c6;
+  --f-shout: var(--f-shout-he), var(--f-shout-la);
+  --f-talk: var(--f-talk-he), var(--f-talk-la);
+  --field-line: #cfc8de; /* מסגרת שדה במנוחה */
+  --calm: #efe8dc; /* רקע המחשבון */
+  --ok: #2fa36b; /* נקודת "זמין" ליד הטלפון */
+  --tag-on-ink: #ff6a5f; /* האדום על רקע הדיו, לניגודיות */
+  --accent: var(--tag);
+  --muted: var(--ink-soft);
+  --surface: var(--paper);
+  --bg: var(--wall);
+  --fg: var(--ink);
+
+  --t-giant: clamp(4.5rem, 2rem + 9vw, 9rem);
+  --t-title: clamp(2.5rem, 1.4rem + 3.6vw, 4rem);
+  --t-sub: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --t-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --t-tiny: 0.875rem;
+
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px;
+  --r-pill: 999px; --r-card: 16px; --r-img: 12px; --r-field: 4px;
+  --e-breath: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --e-hand: cubic-bezier(0.3, 0, 0.2, 1);
+  --d-breath: 640ms;
+  --d-hand: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-breath: 0ms; --d-hand: 0ms; }
+}
+
+@theme inline {
+  --color-wall: var(--wall);
+  --color-ink: var(--ink);
+  --color-tag: var(--tag);
+  --color-paper: var(--paper);
+  --color-ink-soft: var(--ink-soft);
+  --color-bank: var(--bank);
+  --color-oak: var(--oak);
+  --color-night: var(--night);
+  --color-hair: var(--hair);
+  --font-shout: var(--f-shout), "Arial", sans-serif;
+  --font-talk: var(--f-talk), "Arial", sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-bottom: 5rem; -webkit-tap-highlight-color: transparent; accent-color: var(--ink); caret-color: var(--tag); scrollbar-color: var(--ink-soft) var(--wall); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--f-talk), Arial, sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--ink); color: var(--wall); }
+:focus-visible { outline: 2.5px solid var(--bank); outline-offset: 3px; border-radius: 4px; }
+
+.shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.88; letter-spacing: 0; }
+.wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
+@media (min-width: 768px) { .wrap { width: min(1280px, 100% - 64px); } }
+.zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
+.kick { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
+.kick i { font-style: normal; color: var(--tag); }
+.kick s { width: 32px; height: 1px; background: currentColor; opacity: 0.45; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* הכפתור הראשי: גלולה אדומה, מילוי כהה שגדל מהסמן, החץ זז */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 56px; padding: 0 24px 0 7px; border-radius: var(--r-pill);
+  background: var(--tag); color: #fff; font-weight: 700; font-size: 1.0625rem; text-decoration: none; cursor: pointer; border: 0;
+  transition: transform var(--d-hand) var(--e-hand);
+}
+.btn::before {
+  content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
+  width: 0; height: 0; border-radius: 50%; background: var(--tag-d); translate: -50% -50%;
+  transition: width 420ms var(--e-breath), height 420ms var(--e-breath);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::before { width: 260%; height: 600%; }
+  .btn:hover .arr { translate: -4px 0; }
+}
+.btn:active { transform: scale(0.98); }
+.btn .arr { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--tag); display: grid; place-items: center; transition: translate var(--d-hand) var(--e-hand); flex: none; }
+.btn[aria-busy="true"] { opacity: 0.85; cursor: progress; }
+.btn.solo { padding: 0 28px; justify-content: center; }
+
+.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* שדות */
+.field label { display: block; font-size: var(--t-tiny); font-weight: 700; margin-bottom: 6px; }
+.field input {
+  width: 100%; min-width: 0; min-height: 50px; border: 1.5px solid var(--field-line); border-radius: var(--r-field);
+  background: var(--paper); padding: 0 14px; font: inherit; color: var(--ink);
+  transition: border-color var(--d-hand) var(--e-hand);
+}
+.field input::placeholder { color: #8d89a3; }
+.field input:focus { outline: none; border-color: var(--bank); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bank) 18%, transparent); }
+.field input[aria-invalid="true"] { border-color: var(--tag); }
+.err { color: var(--tag-d); font-size: var(--t-tiny); margin-top: 6px; font-weight: 700; }
+.seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: #ece6da; border-radius: var(--r-pill); padding: 3px; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
+.seg span { display: block; padding: 7px 22px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }
+.seg input:checked + span { background: var(--ink); color: var(--wall); }
+.seg input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
+
+@keyframes stamp-spin { to { rotate: 360deg; } }
+.stamp-spin { animation: stamp-spin 40s linear infinite; transform-origin: 50% 50%; }
+@keyframes float { to { transform: translateY(-10px); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 163, 107, 0.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(47, 163, 107, 0); } }
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes slide-in { from { translate: -60px 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--wall); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* דף התודה (port) */
+.meta { font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
+.t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.9; font-size: var(--t-title); }
+.t3 { font-size: var(--t-sub); font-weight: 700; }
+.t4 { font-size: 1.125rem; font-weight: 700; }
+
+/* ריחוף לכל מה שלוחצים עליו */
+@media (hover: hover) and (pointer: fine) {
+  .seg label:hover input:not(:checked) + span { background: color-mix(in oklab, var(--ink) 10%, transparent); }
+  .field input:hover:not(:focus) { border-color: var(--ink-soft); }
+  a.no-underline:hover, .link:hover { opacity: 0.75; }
+  footer a:hover { opacity: 0.75; }
+}

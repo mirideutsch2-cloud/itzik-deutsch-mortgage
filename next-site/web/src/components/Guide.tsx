@@ -1,0 +1,89 @@
+"use client";
+// המדריך: איציק עומד לפני "עוד לא" ענק. המילה עוברת מקו מתאר לאדום מלא וזזה לאט מאחוריו,
+// והפסקה מתבהרת מילה אחרי מילה. איציק נגמר בדיוק על הקו שבו הקיר מתחלף לפס התיקים.
+import { useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { GUIDE } from "@/lib/content";
+import { MOTION_OK } from "@/lib/motion";
+import { CtaLink } from "./CtaLink";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+export default function Guide() {
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(".giant", { xPercent: 5 }, { xPercent: -5, ease: "none", scrollTrigger: { trigger: ".stage", start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.fromTo(".giant", { color: "rgba(229,33,32,0)" }, { color: "rgba(229,33,32,1)", ease: "none", scrollTrigger: { trigger: ".stage", start: "top 70%", end: "center 55%", scrub: true } });
+        gsap.fromTo(
+          ".w",
+          { opacity: 0.18, filter: "blur(3px)" },
+          { opacity: 1, filter: "blur(0px)", stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".para", start: "top 85%", end: "bottom 50%", scrub: true } }
+        );
+      });
+    },
+    { scope: ref }
+  );
+
+  return (
+    <section ref={ref} id="guide" aria-labelledby="guide-t" className="pt-[clamp(64px,4rem+4vw,120px)]">
+      <div className="wrap md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+        <div className="relative z-[3]">
+          <p className="kick">
+            <i>03</i>
+            <s />
+            {GUIDE.kick}
+          </p>
+          <h2 id="guide-t" className="shout mt-4 text-[length:var(--t-title)]">
+            {GUIDE.title} <span className="text-tag">״{GUIDE.word}״</span>
+          </h2>
+          <p className="para mt-6 max-w-[46ch] text-[1.125rem] md:text-[1.25rem]">
+            {GUIDE.p.split(" ").map((w, i) => (
+              <span key={i} className="w">
+                {w}{" "}
+              </span>
+            ))}
+          </p>
+          <CtaLink className="mt-8" cta="guide" />
+        </div>
+
+        <div className="stage relative mt-10 h-[min(64svh,560px)] overflow-hidden md:mt-0 md:h-[min(78svh,720px)]">
+          <p
+            aria-hidden
+            className="giant shout absolute inset-x-0 bottom-[2%] z-0 select-none whitespace-nowrap text-center text-[clamp(7rem,34vw,13rem)] md:text-[clamp(10rem,19vw,22rem)] leading-[0.78] [-webkit-text-stroke:2px_var(--tag)]"
+          >
+            {GUIDE.word}
+          </p>
+          <Image
+            src="/img/itzik-cut.webp"
+            alt="איציק דייטש, יועץ משכנתאות"
+            width={900}
+            height={1200}
+            sizes="(min-width: 768px) 40vw, 80vw"
+            className="absolute bottom-0 left-1/2 z-[1] h-[96%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
+          />
+        </div>
+      </div>
+
+      {/* פס התיקים: הקיר מתחלף כאן, ואיציק נגמר בדיוק על הקו */}
+      <div className="border-t-[1.5px] border-ink bg-paper">
+        <div className="wrap grid gap-4 py-10 md:grid-cols-[1fr_1fr_auto] md:items-start md:gap-8 md:py-14">
+          {GUIDE.stories.map((s, i) => (
+            <article key={s.tab} className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
+              <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[0.8125rem] font-bold text-wall">
+                תיק {i + 1} · {s.tab}
+              </span>
+              <p>{s.text}</p>
+            </article>
+          ))}
+          <p className="text-[0.875rem] text-ink-soft md:max-w-[16ch] md:pt-2">{GUIDE.sign}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
