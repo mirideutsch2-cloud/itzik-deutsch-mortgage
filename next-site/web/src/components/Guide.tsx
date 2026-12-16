@@ -108,7 +108,7 @@ export default function Guide() {
       <div className="bg-paper"><div className="wrap pb-[clamp(3rem,6vw,5rem)]">
         <div className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
           <div className="absolute inset-y-0 left-0 w-[133.3%] md:inset-0 md:w-full">
-            <Image src="/img/office-itzik.webp" alt="איציק דייטש יושב במשרד ומדבר עם זוג" fill sizes="(min-width: 1360px) 1280px, 133vw" className="object-cover" />
+            <Image src="/img/office-itzik.webp" alt="איציק דייטש יושב במשרד ומדבר עם זוג" fill sizes="(min-width: 1360px) 1280px, 133vw" className="object-cover grayscale contrast-[1.05] brightness-[1.03]" />
             <Image
               src="/img/doodles/couple-seated.webp"
               alt=""
