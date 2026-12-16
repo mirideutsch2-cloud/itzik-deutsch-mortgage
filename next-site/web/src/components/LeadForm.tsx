@@ -69,7 +69,7 @@ export default function LeadForm({ form, title, id, className = "" }: Props) {
       {title && <p className="text-[1.1875rem] font-bold leading-tight">{title}</p>}
       <fieldset className="grid gap-2">
         <legend className="mb-2 text-[0.9375rem] font-bold">באיזה שלב אתם?</legend>
-        <span className="seg seg-3" role="radiogroup" aria-invalid={!!errors.stage} aria-describedby={errors.stage ? `${uid}-ei` : undefined}>
+        <span className="pills" role="radiogroup" aria-invalid={!!errors.stage} aria-describedby={errors.stage ? `${uid}-ei` : undefined}>
           {STAGES.map((st, i) => (
             <label key={st}>
               <input id={`${uid}-s${i}`} type="radio" name={`${uid}-stage`} value={st} checked={stage === st} onChange={() => setStage(st)} />
