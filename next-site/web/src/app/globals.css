@@ -15,8 +15,6 @@
   --night: #150f3a;
   --hair: #ddd5c6;
   --line: #ddd5c6;
-  --f-shout: var(--f-shout-he), var(--f-shout-la);
-  --f-talk: var(--f-talk-he), var(--f-talk-la);
   --field-line: #cfc8de; /* מסגרת שדה במנוחה */
   --calm: #efe8dc; /* רקע המחשבון */
   --ok: #2fa36b; /* נקודת "זמין" ליד הטלפון */

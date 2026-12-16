@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# licensed Fontshuk fonts: never commit (public repo)
+/src/fonts/fs/
