@@ -90,9 +90,13 @@ export default function Steps() {
         </ol>
 
         {/* זמנים ומחירים בגלוי: שלושה כרטיסים קצרים, כל שורה עובדה אחת */}
-        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 md:grid-cols-3">
+        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 max-md:gap-y-[150px] md:mt-[260px] md:grid-cols-3">
           {[STEPS.time, STEPS.cost].map((g) => (
-            <div key={g.t} data-rise className="rounded-[var(--r-card)] border border-hair bg-paper p-6">
+            <div key={g.t} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-paper p-6">
+              {g === STEPS.cost && (
+                /* הדמות עם הקבלה הארוכה מציצה מעל הכרטיס: המחירים כתובים בגלוי */
+                <Image src="/img/doodles/receipt.webp" alt="" aria-hidden width={614} height={1300} sizes="(min-width: 768px) 120px, 90px" className="pointer-events-none absolute -top-[128px] left-4 h-[170px] w-auto md:-top-[196px] md:left-6 md:h-[230px] origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+              )}
               <h3 className="shout text-[1.75rem] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">
                 {g.items.map((x) => {
