@@ -71,7 +71,7 @@ export default function Steps() {
                   <span aria-hidden className="ghost shout num pointer-events-none absolute -top-[0.45em] start-[-0.06em] -z-[1] select-none text-[clamp(6rem,4rem+8vw,12rem)] leading-none text-ink/[0.06]">
                     0{i + 1}
                   </span>
-                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)] leading-[1.05]">{it.t}</h3>
+                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)] leading-[0.9]">{it.t}</h3>
                   <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.7] text-ink-soft md:text-[1.25rem]">{it.d}</p>
                 </div>
                 <div className={`art flex justify-center ${flip ? "md:order-1 md:justify-end" : "md:justify-start"}`} aria-hidden>

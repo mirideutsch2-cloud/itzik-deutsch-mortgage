@@ -119,7 +119,7 @@ export default function Late() {
         </div>
 
         <div data-rise className="mt-14 grid gap-5 border-t border-hair pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)] leading-[1.08]">
+          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)] leading-[0.9]">
             {LATE.signed.t[0]}
             <br />
             <span className="text-tag">{LATE.signed.t[1]}</span>
