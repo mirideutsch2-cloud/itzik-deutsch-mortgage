@@ -34,7 +34,7 @@ export default function Trust() {
   return (
     <section ref={ref} id="trust" aria-labelledby="trust-t" className="zone bg-ink text-wall">
       <div className="wrap grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
-        <p data-para="0.9" className="shout num text-[clamp(10rem,6rem+16vw,22rem)] leading-[0.75] text-wall" aria-hidden>
+        <p data-para="0.9" className="shout num text-[clamp(10rem,6rem+16vw,22rem)] leading-[0.75]! text-wall" aria-hidden>
           <span ref={num}>25</span>
         </p>
         <div>
@@ -48,7 +48,7 @@ export default function Trust() {
             <br />
             <span className="text-[var(--tag-on-ink)]">{TRUST.title[1]}</span>
           </h2>
-          <p data-rise className="mt-5 max-w-[52ch] text-[1.125rem] leading-[1.6] text-wall/85">{TRUST.p}</p>
+          <p data-rise className="mt-5 max-w-[52ch] text-[1.125rem] leading-[1.5] text-wall/85">{TRUST.p}</p>
           <ul className="mt-8 grid gap-6 border-t border-wall/20 pt-6 sm:grid-cols-2">
             {TRUST.points.map((p) => (
               <li key={p.t} data-rise>

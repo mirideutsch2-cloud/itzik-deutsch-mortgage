@@ -63,14 +63,14 @@ body {
   color: var(--ink);
   font-family: var(--f-talk), Arial, sans-serif;
   font-size: var(--t-body);
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 ::selection { background: var(--ink); color: var(--wall); }
 :focus-visible { outline: 2.5px solid var(--bank); outline-offset: 3px; border-radius: 4px; }
 
-.shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.96; letter-spacing: 0; }
+.shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: 0; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
 @media (min-width: 768px) { .wrap { width: min(1280px, 100% - 64px); } }
 .zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
@@ -122,7 +122,7 @@ body {
 .pills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
 .pills label { position: relative; cursor: pointer; }
 .pills input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
-.pills span { display: block; padding: 9px 6px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: 0.9375rem; text-align: center; white-space: nowrap; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
+.pills span { display: block; padding: 9px 4px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: clamp(0.8125rem, 0.6rem + 0.9vw, 0.9375rem); text-align: center; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
 .pills input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--wall); }
 .pills input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
 .pills [aria-invalid="true"] span, .pills[aria-invalid="true"] span { border-color: var(--tag); }
@@ -147,7 +147,7 @@ body {
 
 /* דף התודה (port) */
 .meta { font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
-.t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 0.96; font-size: var(--t-title); }
+.t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 1.1; font-size: var(--t-title); }
 .t3 { font-size: var(--t-sub); font-weight: 700; }
 .t4 { font-size: 1.125rem; font-weight: 700; }
 

@@ -110,7 +110,7 @@ export default function Late() {
               <span className="text-tag">{LATE.title[1]}</span>
             </h2>
           </div>
-          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.6]">{LATE.p}</p>
+          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.5]">{LATE.p}</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -125,7 +125,7 @@ export default function Late() {
             <span className="text-tag">{LATE.signed.t[1]}</span>
           </h3>
           <div>
-            <p className="max-w-[54ch] text-[1.125rem] leading-[1.6]">{LATE.signed.p}</p>
+            <p className="max-w-[54ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
             <CtaLink className="mt-6" cta="late" />
           </div>
         </div>

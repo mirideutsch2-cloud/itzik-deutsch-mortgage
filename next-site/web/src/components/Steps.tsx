@@ -72,7 +72,7 @@ export default function Steps() {
                     0{i + 1}
                   </span>
                   <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)]">{it.t}</h3>
-                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.6] text-ink-soft md:text-[1.25rem]">{it.d}</p>
+                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.5] text-ink-soft md:text-[1.25rem]">{it.d}</p>
                 </div>
                 <div className={`art flex justify-center ${flip ? "md:order-1 md:justify-end" : "md:justify-start"}`} aria-hidden>
                   <Image
@@ -102,7 +102,7 @@ export default function Steps() {
                 {g.items.map((x) => {
                   const [k, ...v] = x.split(": ");
                   return (
-                    <li key={x} className="border-t border-hair pt-3 leading-[1.6]">
+                    <li key={x} className="border-t border-hair pt-3 leading-[1.5]">
                       <b className="block">{k}</b>
                       <span className="text-ink-soft">{v.join(": ")}</span>
                     </li>
@@ -113,7 +113,7 @@ export default function Steps() {
           ))}
           <div data-rise className="rounded-[var(--r-card)] bg-ink p-6 text-wall">
             <h3 className="shout text-[1.75rem] leading-none">{STEPS.where.t}</h3>
-            <p className="mt-4 leading-[1.6] text-wall/85">{STEPS.where.d}</p>
+            <p className="mt-4 leading-[1.5] text-wall/85">{STEPS.where.d}</p>
           </div>
         </div>
 

@@ -58,7 +58,7 @@ export default function Guide() {
         <div className="stage relative mt-10 h-[min(64svh,560px)] overflow-hidden md:mt-0 md:h-[min(78svh,720px)]">
           <p
             aria-hidden
-            className="giant shout absolute right-0 top-[4%] z-0 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82] [-webkit-text-stroke:2px_var(--tag)]"
+            className="giant shout absolute right-0 top-[4%] z-0 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82]! [-webkit-text-stroke:2px_var(--tag)]"
           >
             {GUIDE.word.split(" ").map((x) => (
               <span key={x}>{x}</span>
