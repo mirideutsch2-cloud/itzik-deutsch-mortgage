@@ -3,7 +3,7 @@
 /* מערכת העיצוב המאושרת (design-system/index.html, 2026-12-16). הפונטים זמניים עד שיגיעו הקבצים מפונטשוק:
    מחליפים רק ב-src/app/fonts.ts. */
 :root {
-  --wall: #f7f4ee; /* קיר לבן 60% */
+  --wall: #fdfdfc; /* קיר לבן 60% */
   --ink: #251c59; /* דיו חוזה 30% */
   --tag: #e52120; /* התגית 10%: רק הכפתור הראשי והדגשות */
   --tag-d: #c4161a;
@@ -13,10 +13,10 @@
   --oak: #e9dfcf;
   --brass: #9a7b2e;
   --night: #150f3a;
-  --hair: #ddd5c6;
-  --line: #ddd5c6;
+  --hair: #e6e6e3;
+  --line: #e6e6e3;
   --field-line: #cfc8de; /* מסגרת שדה במנוחה */
-  --calm: #efe8dc; /* רקע המחשבון */
+  --calm: #f4f4f2; /* רקע המחשבון */
   --ok: #2fa36b; /* נקודת "זמין" ליד הטלפון */
   --tag-on-ink: #ff6a5f; /* האדום על רקע הדיו, לניגודיות */
   --accent: var(--tag);
@@ -114,7 +114,7 @@ body {
 .field input:focus { outline: none; border-color: var(--bank); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bank) 18%, transparent); }
 .field input[aria-invalid="true"] { border-color: var(--tag); }
 .err { color: var(--tag-d); font-size: var(--t-tiny); margin-top: 6px; font-weight: 700; }
-.seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: #ece6da; border-radius: var(--r-pill); padding: 3px; }
+.seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: #efefec; border-radius: var(--r-pill); padding: 3px; }
 .seg label { position: relative; cursor: pointer; }
 .seg input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
 .seg span { display: block; padding: 7px 22px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }

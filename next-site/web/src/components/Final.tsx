@@ -66,7 +66,7 @@ export default function Final() {
     <section id="final" aria-labelledby="final-t" className="relative overflow-hidden">
       <div className="relative min-h-[100svh]">
         <Image src="/img/f6.webp" alt="" fill sizes="100vw" className="object-cover object-[70%_50%] max-md:object-[62%_50%]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(247,244,238,0)_20%,rgba(247,244,238,.92)_62%)] max-md:bg-[linear-gradient(180deg,rgba(247,244,238,.2),rgba(247,244,238,.95)_45%)]" aria-hidden />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(253,253,252,0)_20%,rgba(253,253,252,.92)_62%)] max-md:bg-[linear-gradient(180deg,rgba(253,253,252,.2),rgba(253,253,252,.95)_45%)]" aria-hidden />
         <HangingKey />
         <div className="wrap relative z-[3] grid min-h-[100svh] items-center py-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] max-md:pt-[34svh]">
           <div>
