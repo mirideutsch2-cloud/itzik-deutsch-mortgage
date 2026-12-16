@@ -23,6 +23,8 @@ export default function Guide() {
         // השיחה: קודם הזוג שואל, ואז איציק עונה
         const tl = gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top 60%" } });
         tl.from(".bub1", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }).from(".bub2", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, "+=0.7");
+        const ot = gsap.timeline({ scrollTrigger: { trigger: ".office", start: "top 60%" } });
+        ot.from(".obub1", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }).from(".obub2", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, "+=0.7");
         gsap.fromTo(
           ".w",
           { opacity: 0.18, filter: "blur(3px)" },
@@ -100,6 +102,39 @@ export default function Guide() {
             ))}
           </p>
         </div>
+      </div>
+      {/* המשרד: איציק יושב מאחורי השולחן מול הזוג. המצלמה בגובה עיניים של יושבים,
+          לכן איציק נחתך בדיוק בקו העליון של השולחן, והזוג (קרוב יותר) גדול יותר. */}
+      <div className="bg-paper"><div className="wrap pb-[clamp(3rem,6vw,5rem)]">
+        <div className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
+          <div className="absolute inset-y-0 left-[-23.3%] w-[133.3%] md:inset-0 md:w-full">
+            <Image src="/img/office.webp" alt="" fill sizes="(min-width: 1360px) 1280px, 133vw" className="object-cover grayscale contrast-[1.05] brightness-[1.03]" />
+            <Image
+              src="/img/itzik-desk.webp"
+              alt="איציק דייטש יושב במשרד מול זוג"
+              width={676}
+              height={810}
+              sizes="(min-width: 768px) 14vw, 30vw"
+              className="absolute bottom-[47.9%] left-[63%] h-[26%] w-auto max-w-none -translate-x-1/2"
+            />
+            <Image
+              src="/img/doodles/couple-seated.webp"
+              alt=""
+              aria-hidden
+              width={722}
+              height={850}
+              sizes="(min-width: 768px) 32vw, 60vw"
+              className="absolute bottom-[2%] left-[24%] h-[64%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
+            />
+            <p className="obub1 absolute left-[30%] max-md:left-[24%] top-[10%] max-w-[16ch] origin-bottom-left rounded-[18px] border-2 border-ink bg-paper px-4 py-2.5 text-[0.9375rem] font-bold leading-snug text-ink after:absolute after:-bottom-[9px] after:left-6 after:size-4 after:rotate-45 after:border-b-2 after:border-r-2 after:border-ink after:bg-paper max-md:text-[0.8125rem]">
+              כמה נוכל לעמוד בו כל חודש?
+            </p>
+            <p className="obub2 absolute left-[66%] max-md:left-[50%] max-md:top-[4%] top-[8%] max-w-[17ch] origin-bottom-left rounded-[18px] bg-ink px-4 py-2.5 text-[0.9375rem] font-bold leading-snug text-wall after:absolute after:-bottom-[7px] after:left-6 after:size-4 after:rotate-45 after:bg-ink max-md:text-[0.8125rem]">
+              בואו נחשב את זה יחד, לפני החתימה.
+            </p>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
   );
