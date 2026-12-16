@@ -7,13 +7,13 @@ import LeadForm from "./LeadForm";
 import { HEADLINES, LEDE, PHONE, type Variant } from "@/lib/content";
 
 const MESS = [
-  { k: "ריבית פריים", v: "+0.4%", q: true, r: -9, d: 14, top: 14, left: 5 },
-  { k: "הצעה מבנק א׳", v: "₪6,240", q: true, r: 7, d: -10, top: 30, left: 25 },
-  { k: "קל״צ · 25 שנה", r: -4, d: 18, top: 50, left: 3 },
-  { k: "הצעה מבנק ב׳", v: "₪5,980", q: true, r: 12, d: -16, top: 64, left: 20 },
-  { k: "משתנה כל 5", q: true, r: -14, d: 8, top: 80, left: 5 },
-  { k: "ביטוח חיים + נכס", r: 5, d: -12, top: 44, left: 36 },
-  { k: "דמי פתיחת תיק", q: true, r: -6, d: 10, top: 84, left: 33 },
+  { z: 0, k: "ריבית פריים", v: "+0.4%", q: true, r: -9, d: 10, top: 14, left: 5 },
+  { z: 1, k: "הצעה מבנק א׳", v: "₪6,240", q: true, r: 7, d: -18, top: 30, left: 25 },
+  { z: 2, k: "קל״צ · 25 שנה", r: -4, d: 40, top: 50, left: 3 },
+  { z: 2, k: "הצעה מבנק ב׳", v: "₪5,980", q: true, r: 12, d: -44, top: 64, left: 20 },
+  { z: 2, k: "משתנה כל 5", q: true, r: -14, d: 36, top: 80, left: 5 },
+  { z: 0, k: "ביטוח חיים + נכס", r: 5, d: -8, top: 44, left: 36 },
+  { z: 1, k: "דמי פתיחת תיק", q: true, r: -6, d: 16, top: 84, left: 33 },
 ];
 
 export function ChromeKey() {
@@ -41,6 +41,44 @@ export function ChromeKey() {
       </g>
       <rect x="290" y="126" width="560" height="8" rx="4" fill="url(#sh)" />
     </svg>
+  );
+}
+
+const DEPTH = [
+  { s: 0.84, blur: "blur(1.6px)", o: 0.72, sh: "0 6px 14px -10px rgba(37,28,89,.3)" },
+  { s: 0.96, blur: "none", o: 1, sh: "0 14px 28px -16px rgba(37,28,89,.38)" },
+  { s: 1.1, blur: "none", o: 1, sh: "0 30px 50px -22px rgba(37,28,89,.5), 0 6px 12px -6px rgba(37,28,89,.18)" },
+];
+
+function Mess({ layer }: { layer: "back" | "front" }) {
+  const list = MESS.map((m, i) => ({ ...m, i })).filter((m) => (layer === "front" ? m.z === 2 : m.z < 2));
+  return (
+    <div className={`mess pointer-events-none absolute inset-y-0 left-0 right-1/2 max-md:inset-x-0 max-md:top-[34%] max-md:bottom-[44%] ${layer === "front" ? "z-[1]" : "z-0"}`} aria-hidden>
+      {list.map((m) => {
+        const d = DEPTH[m.z];
+        return (
+          <span
+            key={m.k}
+            className={`absolute whitespace-nowrap rounded-[10px] border border-hair bg-paper px-3.5 py-2.5 text-[0.875rem] leading-tight max-md:px-2.5 max-md:py-1.5 max-md:text-[0.75rem] ${m.i > 3 ? "max-md:hidden" : ""}`}
+            style={{
+              top: `${m.top}%`,
+              left: `${m.left}%`,
+              rotate: `${m.r}deg`,
+              scale: d.s,
+              opacity: d.o,
+              filter: d.blur,
+              boxShadow: d.sh,
+              translate: `calc(var(--mx) * ${m.d}px) calc(var(--my) * ${m.d}px)`,
+              animation: `float ${6 + m.z}s ease-in-out ${-m.i * 0.7}s infinite alternate`,
+            }}
+          >
+            {m.k}
+            {m.v && <b className="shout block text-[1.6rem] max-md:text-[1.25rem]">{m.v}</b>}
+            {m.q && <b className="ms-1 font-bold text-tag">?</b>}
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -84,33 +122,23 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
         </a>
       </header>
 
-      {/* הבלגן */}
-      <div className="mess pointer-events-none absolute inset-y-0 left-0 right-1/2 z-0 max-md:inset-x-0 max-md:top-[34%] max-md:bottom-[44%]" aria-hidden>
-        {MESS.map((m, i) => (
-          <span
-            key={m.k}
-            className={`absolute whitespace-nowrap rounded-[10px] border border-hair bg-paper px-3.5 py-2.5 text-[0.875rem] leading-tight shadow-[0_10px_24px_-14px_rgba(37,28,89,.35)] max-md:px-2.5 max-md:py-1.5 max-md:text-[0.75rem] ${i > 3 ? "max-md:hidden" : ""}`}
-            style={{
-              top: `${m.top}%`,
-              left: `${m.left}%`,
-              rotate: `${m.r}deg`,
-              translate: `calc(var(--mx) * ${m.d}px) calc(var(--my) * ${m.d}px)`,
-              animation: `float 6s ease-in-out ${-i * 0.7}s infinite alternate`,
-            }}
-          >
-            {m.k}
-            {m.v && <b className="shout block text-[1.6rem] max-md:text-[1.25rem]">{m.v}</b>}
-            {m.q && <b className="ms-1 font-bold text-tag">?</b>}
-          </span>
-        ))}
+      {/* עומק: חדר אמיתי באור שמש, מטושטש כמו רקע של עדשה. מעליו וילון בצבע הקיר כדי שהכותרת והטופס יישארו נקיים */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <Image src="/img/f2.webp" alt="" fill priority sizes="100vw" className="scale-110 object-cover blur-[7px]" style={{ transform: "translate(calc(var(--mx) * 10px), calc(var(--my) * 6px))" }} />
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(246,242,234,.2)_0%,rgba(246,242,234,.55)_34%,rgba(246,242,234,.8)_62%,rgba(246,242,234,.92)_100%)] max-md:bg-[linear-gradient(180deg,rgba(246,242,234,.7),rgba(246,242,234,.92)_45%)]" />
+        <div className="absolute -left-[10%] -top-[20%] h-[90%] w-[70%] rotate-[18deg] bg-[radial-gradient(closest-side,rgba(255,226,170,.55),transparent)] mix-blend-soft-light" />
       </div>
 
+      {/* הבלגן, בשלוש שכבות עומק: רחוק מטושטש וקטן, קרוב חד וגדול ונע יותר */}
+      <Mess layer="back" />
       {/* הכרום: מפתח ענק מאחורי הכותרת */}
       <div className="chrome pointer-events-none absolute left-1/2 top-[22%] z-[1] w-[min(82vw,1180px)] -translate-x-1/2 -rotate-[8deg] max-md:top-[9%] max-md:w-[130vw] max-md:-rotate-[10deg]" aria-hidden>
-        <div style={{ transform: "translateX(calc(var(--mx) * -20px))" }}>
+        <div style={{ transform: "translateX(calc(var(--mx) * -20px))", filter: "drop-shadow(0 48px 28px rgba(37,28,89,.22)) drop-shadow(0 8px 6px rgba(37,28,89,.12))" }}>
           <ChromeKey />
         </div>
       </div>
+
+      <Mess layer="front" />
 
       {/* הכותרת */}
       <div className="relative z-[2] self-center text-center max-md:self-start max-md:pt-[2svh] md:-mt-[4svh]">
@@ -145,13 +173,13 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
 
       {/* הסדר */}
       <div className="relative z-[4] grid w-full gap-2 justify-self-start md:w-[440px] md:gap-3">
-        <div className="flex items-center gap-3.5 rounded-[var(--r-card)] border border-hair bg-paper px-3.5 py-3 max-md:px-2.5 max-md:py-2 md:[@media(max-height:680px)]:hidden">
+        <div className="flex items-center gap-3.5 rounded-[var(--r-card)] border border-hair bg-paper shadow-[0_24px_48px_-28px_rgba(37,28,89,.35)] px-3.5 py-3 max-md:px-2.5 max-md:py-2 md:[@media(max-height:680px)]:hidden">
           <Image src="/img/itzik-head.webp" alt="איציק דייטש" width={104} height={104} className="size-[52px] shrink-0 rounded-full object-cover max-md:size-10" priority />
           <p className="text-[0.875rem] leading-snug text-ink-soft">
             <b className="text-[1rem] text-ink">איציק דייטש</b> · יועץ משכנתאות. {LEDE}
           </p>
         </div>
-        <div className="rounded-[var(--r-card)] border border-hair bg-paper p-4 max-md:p-3">
+        <div className="rounded-[var(--r-card)] border border-hair bg-paper shadow-[0_40px_80px_-36px_rgba(37,28,89,.45),0_8px_16px_-10px_rgba(37,28,89,.15)] p-4 max-md:p-3">
           <LeadForm form="hero" id="hero-form" />
         </div>
       </div>
