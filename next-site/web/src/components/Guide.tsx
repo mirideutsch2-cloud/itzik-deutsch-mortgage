@@ -95,27 +95,18 @@ export default function Guide() {
       {/* המשרד: איציק יושב מאחורי השולחן מול הזוג. המצלמה בגובה עיניים של יושבים,
           לכן איציק נחתך בדיוק בקו העליון של השולחן, והזוג (קרוב יותר) גדול יותר. */}
       <div className="bg-paper"><div className="wrap pb-[clamp(3rem,6vw,5rem)]">
-        <div className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
-          <div className="absolute inset-y-0 left-[-23.3%] w-[133.3%] md:inset-0 md:w-full">
-            <Image src="/img/office.webp" alt="" fill sizes="(min-width: 1360px) 1280px, 133vw" className="object-cover grayscale contrast-[1.05] brightness-[1.03]" />
-            <Image
-              src="/img/itzik-desk.webp"
-              alt="איציק דייטש יושב במשרד מול זוג"
-              width={676}
-              height={810}
-              sizes="(min-width: 768px) 14vw, 30vw"
-              className="absolute bottom-[47.9%] left-[63%] h-[27.5%] w-auto max-w-none -translate-x-1/2 grayscale contrast-[1.08] brightness-[0.9] [filter:grayscale(1)_contrast(1.08)_brightness(.9)_drop-shadow(-14px_6px_10px_rgba(0,0,0,.35))]"
-            />
-            {/* צל מגע על השולחן מתחת לאיציק, כדי שישב בתוך החדר ולא מעליו */}
-            <span aria-hidden className="absolute bottom-[45.6%] left-[63%] h-[3%] w-[15%] -translate-x-1/2 rounded-[50%] bg-black/35 blur-[6px]" />
+        <div data-scene className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
+          <div className="absolute inset-y-0 left-0 w-[133.3%] md:inset-0 md:w-full">
+            <Image src="/img/office-itzik.webp" alt="איציק דייטש יושב במשרד ומדבר עם זוג" fill sizes="(min-width: 1360px) 1280px, 133vw" data-plate className="object-cover" />
             <Image
               src="/img/doodles/couple-seated.webp"
               alt=""
               aria-hidden
               width={722}
               height={850}
+              data-depth="1.4"
               sizes="(min-width: 768px) 32vw, 60vw"
-              className="absolute bottom-[2%] left-[24%] h-[64%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
+              className="absolute -bottom-[12%] -left-[6%] h-[82%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
             />
           </div>
         </div>
