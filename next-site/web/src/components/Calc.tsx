@@ -24,7 +24,7 @@ function Odometer({ value }: { value: number }) {
     <span className="inline-flex" dir="ltr" aria-hidden>
       {s.split("").map((ch, i) =>
         /\d/.test(ch) ? (
-          <span key={i} className="relative inline-block h-[1em] w-[0.52em] overflow-hidden">
+          <span key={i} className="relative inline-block h-[1em] w-[0.42em] overflow-hidden">
             <span className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[700ms] ease-[var(--e-breath)] motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch)}em)` }}>
               {Array.from({ length: 10 }, (_, d) => (
                 <span key={d} className="block h-[1em] text-center leading-none">

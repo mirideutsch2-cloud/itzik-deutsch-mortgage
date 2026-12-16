@@ -8,6 +8,7 @@ import Late from "./Late";
 import Final from "./Final";
 import Footer from "./Footer";
 import MobileCtaBar from "./MobileCtaBar";
+import DeskBar from "./DeskBar";
 import { CTA, PHONE, WA_TEXT, WHATSAPP, type Variant } from "@/lib/content";
 
 export default function Landing({ variant }: { variant: Variant }) {
@@ -27,6 +28,7 @@ export default function Landing({ variant }: { variant: Variant }) {
         <Final />
       </main>
       <Footer />
+      <DeskBar phone={PHONE} label="אשמח שתחזור אליי" />
       <MobileCtaBar phone={PHONE} whatsapp={WHATSAPP} waText={WA_TEXT} primary={{ href: "#final-form", label: CTA }} formId="final-form" />
     </>
   );

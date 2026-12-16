@@ -37,13 +37,7 @@ function Track({ kind, t, items }: { kind: "after" | "before"; t: string; items:
         <svg aria-hidden className="crack pointer-events-none absolute left-[12%] top-[46%] hidden h-16 w-10 md:block" viewBox="0 0 40 64">
           <path d="M20 0 10 18l14 8-12 14 10 8-6 16" fill="none" stroke="var(--tag)" strokeWidth="2" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
         </svg>
-      ) : (
-        <svg aria-hidden className="key absolute -top-5 left-6 h-12 w-12 text-ink" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="16" cy="24" r="8" />
-          <path d="M24 24h18M36 24v6M41 24v4" />
-          <rect x="5" y="30" width="7" height="13" rx="2" transform="rotate(-18 8 36)" fill="var(--tag)" stroke="none" />
-        </svg>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -99,7 +99,7 @@ export default function Problem() {
             <span>חתימה: ____________</span>
             <span className="num">תאריך: __ / __</span>
           </div>
-          <div className="stamp absolute -bottom-8 -left-6 text-tag md:-left-10">
+          <div className="stamp absolute -bottom-10 left-2 text-tag md:-bottom-8 md:-left-10">
             <Stamp text="לא נבדק · לפני החתימה · " center={<b className="shout text-[1.6rem] leading-none">לא נבדק</b>} size={132} rotate={0} fontSize={12} />
           </div>
         </figure>

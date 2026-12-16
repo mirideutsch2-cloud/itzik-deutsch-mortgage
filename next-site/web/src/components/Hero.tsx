@@ -131,7 +131,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
 
       {/* הזכוכית: לפני הכותרת, בגבול בין הבלגן לסדר. אין טקסט מתחתיה שצריך לקרוא */}
       <div
-        className="glass pointer-events-none absolute z-[3] rounded-[28px] border border-white/80 max-md:right-[10%] max-md:top-[31%] max-md:h-[28%] max-md:w-[34vw] max-md:rounded-[20px] md:max-lg:hidden lg:left-[calc(50%-24vw)] lg:top-[10%] lg:h-[calc(50%-4svh)] lg:w-[clamp(130px,14vw,210px)]"
+        className="glass pointer-events-none absolute z-[3] rounded-[28px] border border-white/80 max-lg:hidden lg:left-[calc(50%-21vw)] lg:top-[46%] lg:h-[24%] lg:w-[clamp(130px,14vw,210px)]"
         style={{
           backdropFilter: "blur(5px) saturate(1.3)",
           WebkitBackdropFilter: "blur(5px) saturate(1.3)",

@@ -55,9 +55,11 @@ export default function Guide() {
         <div className="stage relative mt-10 h-[min(64svh,560px)] overflow-hidden md:mt-0 md:h-[min(78svh,720px)]">
           <p
             aria-hidden
-            className="giant shout absolute inset-x-0 bottom-[2%] z-0 select-none whitespace-nowrap text-center text-[clamp(7rem,34vw,13rem)] md:text-[clamp(10rem,19vw,22rem)] leading-[0.78] [-webkit-text-stroke:2px_var(--tag)]"
+            className="giant shout absolute right-0 top-[4%] z-0 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82] [-webkit-text-stroke:2px_var(--tag)]"
           >
-            {GUIDE.word}
+            {GUIDE.word.split(" ").map((x) => (
+              <span key={x}>{x}</span>
+            ))}
           </p>
           <Image
             src="/img/itzik-cut.webp"
@@ -65,7 +67,7 @@ export default function Guide() {
             width={900}
             height={1200}
             sizes="(min-width: 768px) 40vw, 80vw"
-            className="absolute bottom-0 left-1/2 z-[1] h-[96%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
+            className="absolute bottom-0 left-[30%] z-[1] h-[92%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
           />
         </div>
       </div>
@@ -81,7 +83,11 @@ export default function Guide() {
               <p>{s.text}</p>
             </article>
           ))}
-          <p className="text-[0.875rem] text-ink-soft md:max-w-[16ch] md:pt-2">{GUIDE.sign}</p>
+          <p className="grid text-[0.875rem] text-ink-soft md:pt-2">
+            {GUIDE.sign.split(" · ").map((x) => (
+              <span key={x} className="whitespace-nowrap">{x}</span>
+            ))}
+          </p>
         </div>
       </div>
     </section>
