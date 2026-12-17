@@ -44,21 +44,23 @@ export default function Guide() {
           {GUIDE.kick}
         </p>
         <Staggered as="h2" id="guide-t" lines={GUIDE.lines} className="mt-4 text-start" />
-        <p data-rise className="mt-6 text-[length:var(--t-sub)] font-bold">
-          {GUIDE.quote} <span className="text-tag">״{GUIDE.word}״</span>
-        </p>
       </div>
 
       <div className="wrap mt-[clamp(2rem,5vw,4rem)] md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-12">
         <div className="stage relative h-[min(64svh,560px)] overflow-hidden md:h-[min(78svh,720px)]">
-          <p
-            aria-hidden
-            className="giant shout absolute right-0 top-[4%] z-0 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82]! [-webkit-text-stroke:2px_var(--tag)]"
-          >
-            {GUIDE.word.split(" ").map((x) => (
-              <span key={x}>{x}</span>
-            ))}
-          </p>
+          <div className="absolute right-0 md:right-[16%] top-[4%] z-0 text-start">
+            <p className="text-[length:var(--t-sub)] font-bold">
+              {GUIDE.quote} <span className="sr-only">{GUIDE.word}</span>
+            </p>
+            <p
+              aria-hidden
+              className="giant shout mt-2 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82]! [-webkit-text-stroke:2px_var(--tag)]"
+            >
+              {GUIDE.word.split(" ").map((x) => (
+                <span key={x}>{x}</span>
+              ))}
+            </p>
+          </div>
           {/* האיש עם הכובע קורא את ההצעה מול "עוד לא" (התמונה של איציק עברה לכרטיס בסקשן הבעיה) */}
           <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 22vw, 40vw" className="absolute bottom-0 left-[40%] z-[2] h-[88%] max-md:left-[56%] max-md:h-[80%] w-auto max-w-none -translate-x-1/2 origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
         </div>
