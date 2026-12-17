@@ -56,8 +56,8 @@ export default function Problem() {
 
   return (
     <section ref={ref} id="problem" className="zone overflow-x-clip" aria-labelledby="problem-t">
-      <div className="wrap grid items-center gap-12 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16">
-        <div className="lead">
+      <div className="wrap grid items-center gap-12 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16 lg:grid-cols-[minmax(0,6fr)_auto_minmax(0,5fr)] lg:gap-10">
+        <div className="lead md:col-start-1 md:row-start-1">
           <p className="kick">
             <i>02</i>
             {PROBLEM.kick}
@@ -67,8 +67,6 @@ export default function Problem() {
             <br />
             {PROBLEM.title[1]}
           </h2>
-          {/* איציק בגדול, באמצע, מתחת לכותרת "הבנק בודק" ולפני הטקסט, כך שלא מסתיר אף טקסט */}
-          <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="(min-width: 768px) 360px, 300px" className="mx-auto mt-8 h-[clamp(20rem,16rem+12vw,27rem)] w-auto drop-shadow-[0_10px_18px_rgba(37,28,89,.2)]" />
           <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{PROBLEM.p1}</p>
           <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight text-tag md:text-[2rem]">
             {PROBLEM.quote[0]}
@@ -83,8 +81,11 @@ export default function Problem() {
           <CtaLink className="mt-8" cta="problem" />
         </div>
 
+        {/* איציק בגדול, באמצע: בין הכותרת לבין הדף, בעמודה משלו (במסך רחב). בטאבלט מתחת לטקסט, בטלפון בין הטקסט לדף */}
+        <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="(min-width: 768px) 300px, 260px" className="mx-auto h-[clamp(20rem,10rem+14vw,26rem)] w-auto drop-shadow-[0_10px_18px_rgba(37,28,89,.2)] md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1" />
+
         {/* הדף על השולחן */}
-        <div className="hover">
+        <div className="hover md:col-start-2 md:row-span-2 md:row-start-1 lg:col-start-3 lg:row-span-1">
         <p className="sr-only">{PROBLEM.p2}</p>
         <figure className="sheet relative mx-auto w-full max-w-[460px] rotate-[2.5deg] rounded-[6px] bg-paper p-7 shadow-[0_2px_4px_rgba(37,28,89,.06),0_40px_70px_-30px_rgba(37,28,89,.45)] md:p-9">
           <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">
