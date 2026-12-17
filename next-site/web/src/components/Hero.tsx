@@ -42,22 +42,22 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
         <div>
           <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem] lg:hidden">{h.kicker}</p>
           {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה */}
-          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)] lg:mt-0" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)] lg:mt-0 lg:text-[min(clamp(3.6rem,0.5rem+8.6svh,8rem),6vw)] lg:text-tag" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
             <span className="block lg:hidden">{HEADLINE[0]}</span>
             <span className="block text-tag lg:hidden">{HEADLINE[1]}</span>
             <span className="hidden lg:block">{h.kicker}</span>
           </h1>
-          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[clamp(1.125rem,0.4rem+1.6svh,1.625rem)] font-bold text-tag lg:block">
+          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[clamp(1.375rem,0.5rem+2.2svh,2.125rem)] font-bold text-ink lg:block">
             {HEADLINE.join(" ")}.
           </p>
         </div>
 
-        {/* שלושה נתונים בשורה אחת, באותו גובה, עם קו דק ביניהם */}
-        <dl className="hidden pt-2 text-start lg:flex lg:items-stretch lg:divide-x lg:divide-hair">
+        {/* שלושה נתונים בשורה אחת, באותו גובה, עם קו דק ביניהם. גדולים, ויורדים חלקם על פס הצילום וחלקם מעליו */}
+        <dl className="hidden pt-2 text-start lg:relative lg:z-[3] lg:flex lg:items-stretch lg:self-end lg:translate-y-[74%] lg:divide-x lg:divide-hair">
           {STATS.map((s) => (
             <div key={s.l} className="px-[clamp(1rem,1.6vw,1.75rem)] first:ps-0 last:pe-0">
               <dt className="sr-only">{s.l}</dt>
-              <dd data-count className="shout text-[clamp(2rem,1rem+3svh,3.25rem)] leading-none text-ink">{s.n}</dd>
+              <dd data-count className="shout text-[clamp(4rem,1rem+9svh,8.5rem)] leading-none text-ink">{s.n}</dd>
               <dd className="mt-2 max-w-[13ch] text-[1rem] text-ink-soft">{s.l}</dd>
             </div>
           ))}
