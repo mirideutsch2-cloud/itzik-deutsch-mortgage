@@ -17,8 +17,8 @@ function HangingKey() {
       raf = 0,
       running = true;
     const tick = () => {
-      vel += -angle * 0.012; // כוח החזרה
-      vel *= 0.985; // חיכוך
+      vel += -angle * 0.004; // כוח החזרה (חלש = נדנוד איטי)
+      vel *= 0.992; // חיכוך
       angle += vel;
       el.style.rotate = `${angle}deg`;
       if (running) raf = requestAnimationFrame(tick);
@@ -27,11 +27,11 @@ function HangingKey() {
       if (lastX !== null) {
         const r = el.getBoundingClientRect();
         const near = Math.abs(e.clientX - (r.left + r.width / 2)) < 320;
-        if (near) vel += Math.max(-1.4, Math.min(1.4, (e.clientX - lastX) * 0.05));
+        if (near) vel += Math.max(-0.8, Math.min(0.8, (e.clientX - lastX) * 0.03));
       }
       lastX = e.clientX;
     };
-    vel = 1.6; // נדנוד קטן כשנכנסים
+    vel = 0.9; // נדנוד קטן כשנכנסים
     const io = new IntersectionObserver(([en]) => {
       running = en.isIntersecting;
       cancelAnimationFrame(raf);
@@ -47,7 +47,7 @@ function HangingKey() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="absolute right-[8%] top-0 z-[4] w-[78px] origin-[29%_0] md:left-[44%] md:right-auto md:w-[clamp(110px,9vw,140px)]">
+    <div ref={ref} aria-hidden className="absolute right-[8%] top-0 z-[4] w-[78px] origin-[29%_0] md:left-[22%] md:right-auto md:w-[clamp(110px,9vw,140px)]">
       {/* המפתח בשפת האיורים: קו שחור, מילוי לבן, והתגית האדומה כפרט הצבע היחיד */}
       <Image src="/img/doodles/key-hang.webp" alt="" width={562} height={1953} sizes="140px" className="h-auto w-full [filter:drop-shadow(0_12px_8px_rgba(37,28,89,.18))]" />
     </div>

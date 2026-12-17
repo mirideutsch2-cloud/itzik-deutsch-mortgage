@@ -43,6 +43,12 @@ export default function Problem() {
         gsap.from(".sheet li", { x: -24, opacity: 0, stagger: 0.12, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: ".sheet", start: "top 65%" } });
         gsap.fromTo(".sheet", { x: 0 }, { keyframes: { x: [0, -5, 4, -2, 0] }, duration: 0.35, delay: 0.32, scrollTrigger: { trigger: ".sheet", start: "top 40%", toggleActions: "play none none none" } });
         gsap.from(".note", { y: 40, opacity: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".note", start: "top 85%" } });
+        // כניסה לטור הטקסט: כל בלוק עולה בתורו (הכותרת והתווית כבר נכנסות ב-DepthFX)
+        gsap.from(".lead > p:not(.kick), .lead > blockquote, .lead > .btn", { y: 36, opacity: 0, duration: 0.9, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".lead", start: "top 80%" } });
+        // הדף מרחף כל הזמן, בעדינות: עולה, יורד, ונוטה קצת
+        gsap.to(".hover", { y: -12, rotate: -1.2, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+        // "לא נבדק" פועם שוב ושוב
+        gsap.to(".beat", { scale: 1.1, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1 });
       });
     },
     { scope: ref }
@@ -51,34 +57,35 @@ export default function Problem() {
   return (
     <section ref={ref} id="problem" className="zone overflow-x-clip" aria-labelledby="problem-t">
       <div className="wrap grid items-center gap-12 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16">
-        <div>
+        <div className="lead">
           <p className="kick">
             <i>02</i>
-            <s />
             {PROBLEM.kick}
           </p>
-          <h2 id="problem-t" className="shout mt-4 text-[length:var(--t-title)]">
+          <h2 id="problem-t" className="shout mt-4 text-[length:var(--t-title)] [text-wrap:balance]">
             {PROBLEM.title[0]}
             <br />
             {PROBLEM.title[1]}
           </h2>
           <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{PROBLEM.p1}</p>
-          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight md:text-[2rem]">
+          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight text-tag md:text-[2rem]">
             {PROBLEM.quote[0]}
             <br />
             {PROBLEM.quote[1]}
           </blockquote>
-          {/* איציק מציג את עצמו: כרטיס נפרד עם התמונה שלו, כדי שהפסקה לא תיבלע בטקסט */}
-          <div className="note mt-10 flex max-w-[54ch] items-start gap-4 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
-            <Image src="/img/itzik-head.webp" alt="איציק דייטש" width={600} height={600} sizes="64px" className="size-16 shrink-0 rounded-full object-cover" />
+          {/* איציק מציג את עצמו: כרטיס נפרד עם תמונת הפרופיל שלו, כדי שהפסקה לא תיבלע בטקסט */}
+          <div className="note mt-10 flex max-w-[54ch] items-center gap-4 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
+            <span className="size-16 shrink-0 overflow-hidden rounded-full bg-wall">
+              <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="160px" className="h-auto w-full origin-[50%_22%] scale-[2.3]" />
+            </span>
             <p className="text-[1rem] leading-[1.5] text-ink-soft">{PROBLEM.p3}</p>
           </div>
           <CtaLink className="mt-8" cta="problem" />
         </div>
 
         {/* הדף על השולחן */}
-        <div>
-        <p className="mx-auto mb-8 max-w-[40ch] text-center text-[1.0625rem] font-bold leading-[1.5]">{PROBLEM.p2}</p>
+        <div className="hover">
+        <p className="sr-only">{PROBLEM.p2}</p>
         <figure className="sheet relative mx-auto w-full max-w-[460px] rotate-[2.5deg] rounded-[6px] bg-paper p-7 shadow-[0_2px_4px_rgba(37,28,89,.06),0_40px_70px_-30px_rgba(37,28,89,.45)] md:p-9">
           <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">
             <span>מה הבנק בודק</span>
@@ -111,7 +118,7 @@ export default function Problem() {
           {/* החותמת: מלבן כפול בדיו אדומה, יושבת בשטח הריק ליד "הבנק לא בודק" ולא מסתירה טקסט */}
           <div className="stamp absolute bottom-[19%] left-[6%] -rotate-[11deg] text-tag mix-blend-multiply" aria-hidden>
             <div className="rounded-[10px] border-[3px] border-current p-[3px]">
-              <div className="rounded-[6px] border border-current px-4 pb-1.5 pt-2 text-center">
+              <div className="beat rounded-[6px] border border-current px-4 pb-1.5 pt-2 text-center">
                 <b className="shout block text-[clamp(1.7rem,1.2rem+1.4vw,2.3rem)] leading-none">לא נבדק</b>
                 <span className="mt-1 block text-[0.6875rem] font-bold">לפני החתימה</span>
               </div>

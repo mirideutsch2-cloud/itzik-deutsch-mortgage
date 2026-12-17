@@ -46,7 +46,6 @@ export default function Steps() {
       <div className="wrap">
         <p className="kick">
           <i>05</i>
-          <s />
           {STEPS.kick}
         </p>
         <h2 id="steps-t" className="shout mt-4 text-[length:var(--t-title)]">
@@ -89,14 +88,10 @@ export default function Steps() {
           })}
         </ol>
 
-        {/* זמנים ומחירים בגלוי: שלושה כרטיסים קצרים, כל שורה עובדה אחת */}
-        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 max-md:gap-y-[214px] md:mt-[340px] md:grid-cols-3">
-          {[STEPS.time, STEPS.cost].map((g) => (
-            <div key={g.t} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-paper p-6">
-              {g === STEPS.cost && (
-                /* הדמות עם הקבלה הארוכה מציצה מעל הכרטיס: המחירים כתובים בגלוי */
-                <Image src="/img/doodles/receipt-woman.webp" alt="" aria-hidden width={542} height={1138} sizes="(min-width: 768px) 170px, 120px" className="pointer-events-none absolute -top-[192px] left-4 h-[236px] w-auto md:-top-[290px] md:left-6 md:h-[340px] origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
-              )}
+        {/* זמנים ומחירים בגלוי: שני כרטיסים, וביניהם הגבר עם הכובע והחשבון הארוך. הרגליים שלו יורדות קצת מתחת לקו הכרטיסים */}
+        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6">
+          {[STEPS.time, STEPS.cost].map((g, gi) => (
+            <div key={g.t} data-rise className={`relative rounded-[var(--r-card)] border border-hair bg-paper p-6 ${gi === 1 ? "md:order-3" : ""}`}>
               <h3 className="shout text-[1.75rem] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">
                 {g.items.map((x) => {
@@ -111,15 +106,19 @@ export default function Steps() {
               </ul>
             </div>
           ))}
-          <div data-rise className="rounded-[var(--r-card)] bg-ink p-6 text-wall">
-            <h3 className="shout text-[1.75rem] leading-none">{STEPS.where.t}</h3>
-            <p className="mt-4 leading-[1.5] text-wall/85">{STEPS.where.d}</p>
+          <div aria-hidden className="flex justify-center md:order-2 md:-mb-10 md:items-end">
+            <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 160px, 110px" className="pointer-events-none h-[220px] w-auto origin-bottom md:h-[clamp(280px,26vw,380px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <CtaLink label={STEPS.cta} cta="steps" />
-          <p className="text-[0.9375rem] text-ink-soft">השיחה הראשונה עליי.</p>
+        {/* איפה: שורה אחת לרוחב מתחת לשני הכרטיסים, והכפתור בסוף השורה */}
+        <div data-rise className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--r-card)] bg-ink p-6 text-wall md:mt-16 md:flex-nowrap md:px-8">
+          <h3 className="shout shrink-0 text-[1.75rem] leading-none">{STEPS.where.t}</h3>
+          <p className="leading-[1.5] text-wall/85 md:flex-1">{STEPS.where.d}</p>
+          <div className="grid shrink-0 justify-items-start gap-2">
+            <CtaLink label={STEPS.cta} cta="steps" />
+            <p className="text-[0.9375rem] text-wall/70">השיחה הראשונה עליי.</p>
+          </div>
         </div>
       </div>
     </section>

@@ -68,7 +68,7 @@ export default function DepthFX() {
     //    ו-[data-para] זז בגלילה לפי העומק שלו
     mm.add(MOTION_OK, () => {
       const q = <T extends Element>(s: string) => Array.from(document.querySelectorAll<T>(s));
-      q<HTMLElement>("main section:not(.hero) h2").forEach((h) =>
+      q<HTMLElement>("main section:not(.hero) h2:not([data-lines])").forEach((h) =>
         gsap.from(h, { yPercent: 35, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.out", clearProps: "clipPath", scrollTrigger: { trigger: h, start: "top 88%" } })
       );
       q<HTMLElement>("main section:not(.hero) .kick").forEach((k) =>

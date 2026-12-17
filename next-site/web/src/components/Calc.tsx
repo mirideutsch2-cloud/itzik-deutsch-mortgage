@@ -1,8 +1,15 @@
 "use client";
 // מחשבון: הגולש עושה משהו. שלושה ערכים עם מחוון ו-+/-, וההחזר מתחלף כמו מונה. ליד: הטופס להחזר המדויק.
+// תנועה: כרטיס המחשבון והטופס נכנסים מהצדדים ונעים בעומק שונה בגלילה (פרלקס), והטופס מרחף כל הזמן בעדינות.
 import { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import LeadForm from "./LeadForm";
 import { CALC } from "@/lib/content";
+import { MOTION_OK } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Knob = { key: "amount" | "years" | "rate"; label: string; min: number; max: number; step: number; fmt: (v: number) => string };
 const KNOBS: Knob[] = [
@@ -53,21 +60,38 @@ export default function Calc() {
     t.current = setTimeout(() => setSaid(Math.round(pay)), 500); // קורא מסך: רק אחרי שהערך נרגע
   }, [pay]);
 
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const st = { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true };
+        gsap.fromTo(".calc-card", { y: 70 }, { y: -40, ease: "none", scrollTrigger: st });
+        gsap.fromTo(".calc-side", { y: 140 }, { y: -90, ease: "none", scrollTrigger: st });
+        gsap.from(".calc-card", { x: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".calc-card", start: "top 85%" } });
+        gsap.from(".calc-form", { x: -60, rotate: -2, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".calc-side", start: "top 85%" } });
+        gsap.from(".calc-card .knob", { y: 24, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".calc-card", start: "top 70%" } });
+        gsap.to(".calc-float", { y: -10, rotate: 0.6, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      });
+    },
+    { scope: ref }
+  );
+
   const set = (k: Knob, val: number) => setV((o) => ({ ...o, [k.key]: Math.min(k.max, Math.max(k.min, Math.round(val / k.step) * k.step)) }));
 
   return (
-    <section id="calc" aria-labelledby="calc-t" className="zone bg-[linear-gradient(180deg,var(--wall),var(--calm))]">
+    <section ref={ref} id="calc" aria-labelledby="calc-t" className="zone overflow-x-clip bg-[linear-gradient(180deg,var(--wall),var(--calm))]">
       <div className="wrap grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14">
         <div>
           <p className="kick">
             <i>06</i>
-            <s />
             {CALC.kick}
           </p>
           <h2 id="calc-t" className="shout mt-4 text-[length:var(--t-title)]">
             {CALC.title}
           </h2>
-          <div data-rise className="mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
+          <p className="mt-4 text-[1.125rem] font-bold md:text-[1.25rem]">{CALC.ask}</p>
+          <div className="calc-card mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
             <p className="text-[0.9375rem] font-bold text-ink-soft">{CALC.result}</p>
             <p className="shout num mt-2 flex items-baseline gap-2 text-[clamp(4.5rem,3rem+5vw,8rem)] leading-none text-ink">
               <Odometer value={pay} />
@@ -78,7 +102,7 @@ export default function Calc() {
             </p>
             <div className="mt-8 grid gap-7">
               {KNOBS.map((k) => (
-                <div key={k.key}>
+                <div key={k.key} className="knob">
                   <div className="flex items-center justify-between gap-3">
                     <label htmlFor={`k-${k.key}`} className="font-bold">
                       {k.label}
@@ -109,18 +133,18 @@ export default function Calc() {
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-[0.8125rem] text-ink-soft">{CALC.note}</p>
+            <p className="mt-6 text-[0.875rem] font-bold text-tag">{CALC.note}</p>
           </div>
         </div>
-        <div className="md:pt-24">
-          <div className="rounded-[var(--r-card)] border-t-[3px] border-tag bg-paper p-6 shadow-[0_30px_60px_-36px_rgba(37,28,89,.4)] md:sticky md:top-8">
+        <div className="calc-side md:pt-24">
+          <div className="calc-float md:sticky md:top-8"><div className="calc-form rounded-[var(--r-card)] border-t-[3px] border-tag bg-paper p-6 shadow-[0_30px_60px_-36px_rgba(37,28,89,.4)]">
             <h3 className="shout text-[2rem] leading-tight">
               {CALC.formTitle[0]}
               <br />
               <span className="text-tag">{CALC.formTitle[1]}</span>
             </h3>
             <LeadForm form="calc" className="mt-5" />
-          </div>
+          </div></div>
         </div>
       </div>
     </section>

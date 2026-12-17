@@ -76,7 +76,6 @@ body {
 .zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
 .kick { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
 .kick i { font-style: normal; color: var(--tag); }
-.kick s { width: 32px; height: 1px; background: currentColor; opacity: 0.45; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* הכפתור הראשי: גלולה אדומה, מילוי כהה שגדל מהסמן, החץ זז */

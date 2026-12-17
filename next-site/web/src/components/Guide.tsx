@@ -1,6 +1,7 @@
 "use client";
-// המדריך: איציק עומד לפני "עוד לא" ענק. המילה עוברת מקו מתאר לאדום מלא וזזה לאט מאחוריו,
-// והפסקה מתבהרת מילה אחרי מילה. איציק נגמר בדיוק על הקו שבו הקיר מתחלף לפס התיקים.
+// המדריך: הכותרת בשורות מדורגות וממורכזות, כמו ההצהרה שאחרי ההירו, ומתחתיה "לפעמים התשובה הנכונה היא עוד לא".
+// אחר כך איציק והזוג לפני "עוד לא" ענק (המילה עוברת מקו מתאר לאדום מלא וזזה לאט מאחוריו), ולידם הפסקה
+// שמתבהרת מילה אחרי מילה. איציק נגמר בדיוק על הקו שבו הקיר מתחלף לפס התיקים.
 import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -9,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import { GUIDE } from "@/lib/content";
 import { MOTION_OK } from "@/lib/motion";
 import { CtaLink } from "./CtaLink";
+import { Staggered } from "./Statement";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -31,31 +33,20 @@ export default function Guide() {
   );
 
   return (
-    <section ref={ref} id="guide" aria-labelledby="guide-t" className="pt-[clamp(64px,4rem+4vw,120px)]">
-      <div className="wrap md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
-        <div className="relative z-[3]">
-          <p className="kick">
-            <i>03</i>
-            <s />
-            {GUIDE.kick}
-          </p>
-          <h2 id="guide-t" className="shout mt-4 text-[clamp(2rem,1.2rem+2.6vw,3.4rem)]">
-            {GUIDE.title}
-          </h2>
-          <p className="mt-5 text-[1.375rem] font-bold md:text-[1.625rem]">
-            {GUIDE.quote} <span className="text-tag">״{GUIDE.word}״</span>
-          </p>
-          <p className="para mt-6 max-w-[46ch] text-[1.125rem] md:text-[1.25rem]">
-            {GUIDE.p.split(" ").map((w, i) => (
-              <span key={i} className="w">
-                {w}{" "}
-              </span>
-            ))}
-          </p>
-          <CtaLink className="mt-8" cta="guide" />
-        </div>
+    <section ref={ref} id="guide" aria-labelledby="guide-t" className="overflow-x-clip pt-[clamp(64px,4rem+4vw,120px)]">
+      <div className="wrap text-center">
+        <p className="kick">
+          <i>03</i>
+          {GUIDE.kick}
+        </p>
+        <Staggered as="h2" id="guide-t" lines={GUIDE.lines} className="mt-4 text-start" />
+        <p data-rise className="mt-6 text-[1.125rem] font-bold md:text-[1.375rem]">
+          {GUIDE.quote} <span className="text-tag">״{GUIDE.word}״</span>
+        </p>
+      </div>
 
-        <div className="stage relative mt-10 h-[min(64svh,560px)] overflow-hidden md:mt-0 md:h-[min(78svh,720px)]">
+      <div className="wrap mt-[clamp(2rem,5vw,4rem)] md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-10">
+        <div className="stage relative h-[min(64svh,560px)] overflow-hidden md:h-[min(78svh,720px)]">
           <p
             aria-hidden
             className="giant shout absolute right-0 top-[4%] z-0 grid select-none whitespace-nowrap text-start text-[clamp(6rem,30vw,11rem)] md:text-[clamp(8rem,15vw,17rem)] leading-[0.82]! [-webkit-text-stroke:2px_var(--tag)]"
@@ -75,43 +66,55 @@ export default function Guide() {
           {/* הזוג המאויר מדבר עם איציק */}
           <Image src="/img/doodles/couple-key.webp" alt="" width={615} height={1142} className="absolute bottom-0 left-0 z-[2] h-[58%] max-md:h-[46%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
         </div>
+
+        <div className="relative z-[3] py-10 md:py-0">
+          <p className="para max-w-[46ch] text-[1.125rem] md:text-[1.25rem]">
+            {GUIDE.p.split(" ").map((w, i) => (
+              <span key={i} className="w">
+                {w}{" "}
+              </span>
+            ))}
+          </p>
+          <CtaLink className="mt-8" cta="guide" />
+        </div>
       </div>
 
       {/* פס התיקים: הקיר מתחלף כאן, ואיציק נגמר בדיוק על הקו */}
       <div className="border-t-[1.5px] border-ink bg-paper">
-        <div className="wrap grid gap-4 py-10 md:grid-cols-[1fr_1fr_auto] md:items-start md:gap-8 md:py-14">
-          {GUIDE.stories.map((s, i) => (
-            <article key={s.tab} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
-              <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[0.8125rem] font-bold text-wall">
-                תיק {i + 1} · {s.tab}
-              </span>
-              <p>{s.text}</p>
-            </article>
-          ))}
-          <p className="grid text-[0.875rem] text-ink-soft md:pt-2">
-            {GUIDE.sign.split(" · ").map((x) => (
-              <span key={x} className="whitespace-nowrap">{x}</span>
+        <div className="wrap py-10 md:py-14">
+          <h3 className="shout text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]">{GUIDE.storiesTitle}</h3>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+            {GUIDE.stories.map((s, i) => (
+              <article key={s.tab} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
+                <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[0.8125rem] font-bold text-wall">
+                  תיק {i + 1} · {s.tab}
+                </span>
+                <p>{s.text}</p>
+              </article>
             ))}
-          </p>
+          </div>
         </div>
       </div>
       {/* המשרד: איציק יושב מאחורי השולחן מול הזוג. המצלמה בגובה עיניים של יושבים,
           לכן איציק נחתך בדיוק בקו העליון של השולחן, והזוג (קרוב יותר) גדול יותר. */}
-      <div className="bg-paper"><div className="wrap pb-[clamp(3rem,6vw,5rem)]">
-        <div data-scene className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
-          <div className="absolute inset-y-0 left-0 w-[133.3%] md:inset-0 md:w-full">
-            <Image src="/img/office-itzik.webp" alt="איציק דייטש יושב במשרד ומדבר עם זוג" fill sizes="(min-width: 1360px) 1280px, 133vw" data-plate className="object-cover" />
-            <Image
-              src="/img/doodles/couple-seated.webp"
-              alt=""
-              aria-hidden
-              width={722}
-              height={850}
-              data-depth="1.4"
-              sizes="(min-width: 768px) 32vw, 60vw"
-              className="absolute -bottom-[12%] -left-[6%] h-[82%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
-            />
+      <div className="bg-paper"><div className="wrap pb-[clamp(4rem,8vw,7rem)]">
+        <div className="relative">
+          <div data-scene className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
+            <div className="absolute inset-y-0 left-0 w-[133.3%] md:inset-0 md:w-full">
+              <Image src="/img/office-itzik.webp" alt="איציק דייטש יושב במשרד ומדבר עם זוג" fill sizes="(min-width: 1360px) 1280px, 133vw" data-plate className="object-cover" />
+            </div>
           </div>
+          {/* הזוג בשכבה מעל הצילום, מחוץ למסכה: הרגליים יוצאות מגבול הכרטיס */}
+          <Image
+            src="/img/doodles/couple-seated.webp"
+            alt=""
+            aria-hidden
+            width={722}
+            height={850}
+            data-para="0.3"
+            sizes="(min-width: 768px) 32vw, 60vw"
+            className="pointer-events-none absolute -bottom-[10%] -left-[3%] z-[2] h-[78%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
+          />
         </div>
       </div>
       </div>

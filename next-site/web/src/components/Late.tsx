@@ -1,7 +1,7 @@
 "use client";
 // מאוחר מדי: שני כרטיסים זה מול זה. בכל אחד ציר קצר: דירה, חתימה, מפתח. ההבדל היחיד הוא איפה יושבת "בדיקת ההחזר":
 // אחרי החתימה (הקטע שאחרי החתימה נצבע אדום, והתוצאה רועדת) או לפניה (הקו כולו כחול, והתוצאה נחתמת בשקט).
-// כך רואים במבט אחד למה הסדר חשוב. מתחת: מי שכבר חתם.
+// כך רואים במבט אחד למה הסדר חשוב. הסיפור של כל כרטיס מתנגן בלופ, שוב ושוב. מתחת: מי שכבר חתם.
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -80,14 +80,18 @@ export default function Late() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".path").forEach((card) => {
           const bad = card.classList.contains("path-after");
-          const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: "top 70%", toggleActions: "play none none reverse" } });
-          tl.from(card, { y: 60, opacity: 0, duration: 0.7, ease: "expo.out" })
-            .from(card.querySelectorAll(".line"), { scaleX: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.35 }, 0.2)
-            .from(card.querySelector(".chip"), { y: -46, opacity: 0, rotate: bad ? -12 : 10, duration: 0.7, ease: "back.out(2.6)" }, bad ? 0.95 : 0.55)
-            .from(card.querySelectorAll("ol li"), { x: 30, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 0.4)
-            .from(card.querySelector(".result"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" }, 1.1);
-          if (bad) tl.to(card.querySelector(".result"), { keyframes: { x: [0, -8, 7, -5, 3, 0] }, duration: 0.45, ease: "none" });
-          else tl.fromTo(card.querySelector(".result"), { scale: 0.96 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, "<0.2");
+          gsap.from(card, { y: 60, opacity: 0, duration: 0.7, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 70%" } });
+          // הסיפור: הקו מתמלא, "בדיקת החזר" נוחתת במקום שלה, הצעדים נכתבים, והתוצאה. עצירה, ומההתחלה
+          const result = card.querySelector(".result");
+          const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.6, defaults: { immediateRender: false } });
+          tl.fromTo(card.querySelectorAll(".line"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut", stagger: 0.35 }, 0.2)
+            .fromTo(card.querySelector(".chip"), { y: -46, opacity: 0, rotate: bad ? -12 : 10 }, { y: 0, opacity: 1, rotate: 0, duration: 0.7, ease: "back.out(2.6)" }, bad ? 0.95 : 0.55)
+            .fromTo(card.querySelectorAll("ol li"), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 0.4)
+            .fromTo(result, { y: 20, opacity: 0, scale: 1 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.1);
+          if (bad) tl.to(result, { keyframes: { x: [0, -8, 7, -5, 3, 0] }, duration: 0.45, ease: "none" });
+          else tl.fromTo(result, { scale: 0.96 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, "<0.2");
+          tl.to({}, { duration: 1.4 }); // התוצאה נשארת על המסך רגע לפני שהלופ מתחיל שוב
+          ScrollTrigger.create({ trigger: card, start: "top 75%", end: "bottom top", onToggle: (st) => (st.isActive ? tl.play() : tl.pause()) });
         });
       });
     },
@@ -97,20 +101,15 @@ export default function Late() {
   return (
     <section ref={ref} id="late" aria-labelledby="late-t" className="zone">
       <div className="wrap">
-        <div className="grid gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] md:gap-14">
-          <div>
-            <p className="kick">
-              <i>07</i>
-              <s />
-              {LATE.kick}
-            </p>
-            <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)]">
-              {LATE.title[0]}
-              <br />
-              <span className="text-tag">{LATE.title[1]}</span>
-            </h2>
-          </div>
-          <p data-rise className="max-w-[56ch] self-end text-[1.125rem] leading-[1.5]">{LATE.p}</p>
+        <div className="text-center">
+          <p className="kick">
+            <i>07</i>
+            {LATE.kick}
+          </p>
+          <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)] lg:text-[min(var(--t-title),4.45vw)]">
+            {LATE.title[0]} <span className="text-tag">{LATE.title[1]}</span>
+          </h2>
+          <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.p}</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -118,16 +117,16 @@ export default function Late() {
           <Path kind="before" t={LATE.before.t} items={LATE.before.items} />
         </div>
 
-        <div data-rise className="mt-14 grid gap-5 border-t border-hair pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-          <h3 className="shout text-[clamp(1.9rem,1.2rem+2vw,2.8rem)]">
-            {LATE.signed.t[0]}
-            <br />
-            <span className="text-tag">{LATE.signed.t[1]}</span>
-          </h3>
-          <div>
-            <p className="max-w-[54ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
-            <CtaLink className="mt-6" cta="late" />
+        <div data-rise className="mt-14 border-t border-hair pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <h3 className="shout text-[length:var(--t-title)]">
+              {LATE.signed.t[0]}
+              <br />
+              <span className="text-tag">{LATE.signed.t[1]}</span>
+            </h3>
+            <CtaLink cta="late" />
           </div>
+          <p className="mt-5 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
         </div>
       </div>
     </section>
