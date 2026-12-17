@@ -72,7 +72,8 @@ body {
 
 .shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: 0; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
-@media (min-width: 768px) { .wrap { width: min(1280px, 100% - 64px); } }
+/* שוליים פנימיים: 50px מכל צד מהטאבלט והלאה. בנייד נשאר 16px, כי 50px היו משאירים לטקסט רק 290px ברוחב 390 */
+@media (min-width: 768px) { .wrap { width: min(1280px, 100% - 100px); } }
 .zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
 .kick { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
 .kick i { font-style: normal; color: var(--tag); }
@@ -148,6 +149,10 @@ body {
 @keyframes stamp-spin { to { rotate: 360deg; } }
 .stamp-spin { animation: stamp-spin 40s linear infinite; transform-origin: 50% 50%; }
 @keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.8deg; } }
+/* החלון של הטופס: עולה קצת ומתבהר כשנפתח */
+@keyframes dlg-in { from { opacity: 0; translate: 0 24px; scale: 0.98; } }
+.lead-dialog[open] { animation: dlg-in 320ms var(--e-breath, ease-out); }
+html:has(.lead-dialog[open]) { overflow: hidden; }
 @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes float { to { transform: translateY(-10px); } }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 163, 107, 0.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(47, 163, 107, 0); } }

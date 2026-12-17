@@ -108,8 +108,10 @@ export default function Late() {
             <i>07</i>
             {LATE.kick}
           </p>
-          <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)] lg:text-[min(var(--t-title),4.45vw)]">
-            {LATE.title[0]} <span className="text-tag">{LATE.title[1]}</span>
+          <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)]">
+            {LATE.title[0]}
+            <br />
+            <span className="text-tag">{LATE.title[1]}</span>
           </h2>
           <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.p}</p>
         </div>

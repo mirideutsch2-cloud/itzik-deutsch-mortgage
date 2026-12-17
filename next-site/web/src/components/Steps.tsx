@@ -26,6 +26,8 @@ export default function Steps() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
+        // "כמה זמן זה לוקח?" ו"כמה זה עולה?": הכותרת עולה מתוך מסכה, אותה כניסה כמו כותרות הסקשנים בדף
+        gsap.from(".ask-t", { yPercent: 70, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1, stagger: 0.15, ease: "expo.out", clearProps: "clipPath", scrollTrigger: { trigger: ".ask", start: "top 85%" } });
         gsap.fromTo(".road-fill", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".road", start: "top 62%", end: "bottom 62%", scrub: 0.4 } });
         gsap.utils.toArray<HTMLElement>(".stop").forEach((li, i) => {
           const side = i % 2 ? 1 : -1;
@@ -91,11 +93,15 @@ export default function Steps() {
           })}
         </ol>
 
-        {/* זמנים ומחירים בגלוי: שני כרטיסים, וביניהם הגבר עם הכובע והחשבון הארוך. הרגליים שלו יורדות קצת מתחת לקו הכרטיסים */}
-        <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6">
+        {/* זמנים ומחירים בגלוי: שני כרטיסים. הגבר עם הכובע והחשבון הארוך עומד על קו המסגרת העליון של "כמה זמן זה לוקח?",
+            בשכבה מעל הכרטיס: הנעליים על הקו, הגוף מעליו */}
+        <div className="mt-[clamp(14rem,22vw,20rem)] grid gap-4 md:grid-cols-2 md:gap-6">
           {[STEPS.time, STEPS.cost].map((g, gi) => (
-            <div key={g.t} data-rise className={`relative rounded-[var(--r-card)] border border-hair bg-paper p-6 ${gi === 1 ? "md:order-3" : ""}`}>
-              <h3 className="shout text-[1.75rem] leading-none">{g.t}</h3>
+            <div key={g.t} data-rise className={`ask relative rounded-[var(--r-card)] border border-hair bg-paper p-6`}>
+              {gi === 0 && (
+                <Image src="/img/doodles/reading.webp" alt="" aria-hidden width={437} height={1132} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none absolute bottom-[calc(100%-6px)] left-[12%] z-[2] h-[200px] w-auto origin-bottom md:h-[clamp(230px,20vw,300px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+              )}
+              <h3 className="ask-t shout text-[1.75rem] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">
                 {g.items.map((x) => {
                   const [k, ...v] = x.split(": ");
@@ -109,14 +115,11 @@ export default function Steps() {
               </ul>
             </div>
           ))}
-          <div aria-hidden className="flex justify-center md:order-2 md:-mb-10 md:items-end">
-            <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 160px, 110px" className="pointer-events-none h-[220px] w-auto origin-bottom md:h-[clamp(280px,26vw,380px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
-          </div>
         </div>
 
         {/* איפה: שורה אחת לרוחב מתחת לשני הכרטיסים, והכפתור בסוף השורה */}
         <div data-rise className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--r-card)] bg-ink p-6 text-wall md:mt-16 md:flex-nowrap md:px-8">
-          <h3 className="shout shrink-0 text-[1.75rem] leading-none">{STEPS.where.t}</h3>
+          <h3 className="shout shrink-0 text-[clamp(2.25rem,1.5rem+2.2vw,3.5rem)] leading-none">{STEPS.where.t}</h3>
           <p className="leading-[1.5] text-wall/85 md:flex-1">{STEPS.where.d}</p>
           <div className="grid shrink-0 justify-items-start gap-2">
             <CtaLink label={STEPS.cta} cta="steps" />

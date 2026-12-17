@@ -21,7 +21,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
   return (
     <section
       id="top"
-      className="hero relative grid h-svh grid-rows-[56px_auto_minmax(0,1fr)] gap-y-3 overflow-hidden px-4 pb-4 md:min-h-[580px] md:grid-rows-[76px_auto_minmax(0,1fr)] md:gap-y-[clamp(1rem,2.5svh,2rem)] md:px-[clamp(1.25rem,3vw,3rem)] md:pb-[clamp(1rem,3svh,2rem)]"
+      className="hero relative grid h-svh grid-rows-[56px_auto_minmax(0,1fr)] gap-y-3 overflow-hidden px-4 pb-4 md:min-h-[580px] md:grid-rows-[76px_auto_minmax(0,1fr)] md:gap-y-[clamp(1rem,2.5svh,2rem)] md:px-[50px] md:pb-[clamp(1rem,3svh,2rem)]"
     >
       <header className="flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5 font-bold text-ink no-underline">

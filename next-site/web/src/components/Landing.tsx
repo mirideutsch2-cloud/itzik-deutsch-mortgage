@@ -12,6 +12,7 @@ import Footer from "./Footer";
 import MobileCtaBar from "./MobileCtaBar";
 import DeskBar from "./DeskBar";
 import DepthFX from "./DepthFX";
+import LeadModal from "./LeadModal";
 import { CTA, PHONE, WA_TEXT, WHATSAPP, type Variant } from "@/lib/content";
 
 export default function Landing({ variant }: { variant: Variant }) {
@@ -34,6 +35,7 @@ export default function Landing({ variant }: { variant: Variant }) {
       </main>
       <Footer />
       <DepthFX />
+      <LeadModal />
       <DeskBar phone={PHONE} label="אשמח שתחזור אליי" />
       <MobileCtaBar phone={PHONE} whatsapp={WHATSAPP} waText={WA_TEXT} primary={{ href: "#final-form", label: CTA }} formId="final-form" />
     </>

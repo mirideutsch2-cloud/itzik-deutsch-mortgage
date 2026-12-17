@@ -4,7 +4,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import LeadForm from "./LeadForm";
-import { FINAL } from "@/lib/content";
+import { FINAL, FORM_TITLE } from "@/lib/content";
 
 function HangingKey() {
   const ref = useRef<HTMLDivElement>(null);
@@ -90,7 +90,7 @@ export default function Final() {
             <p data-rise className="mt-5 max-w-[46ch] text-[1.125rem] leading-[1.5]">{FINAL.p1}</p>
             <p data-rise className="mt-3 max-w-[46ch] font-bold leading-[1.5]">{FINAL.p2}</p>
             <div className="mt-6 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_30px_60px_-36px_rgba(37,28,89,.45)] md:p-6">
-              <LeadForm form="final" id="final-form" title="בואו נבדוק ביחד" />
+              <LeadForm form="final" id="final-form" title={FORM_TITLE} />
             </div>
             <p data-rise className="mt-4 font-bold">{FINAL.refi}</p>
           </div>
