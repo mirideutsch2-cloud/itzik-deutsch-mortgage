@@ -78,12 +78,12 @@ export default function Trust() {
 
       {/* פס הבנקים: נוסע בלולאה (ארבעה עותקים זהים של הרשימה, כדי שגם במסך רחב לא ייפתח חור; רק הראשון נקרא בקורא מסך). שמות בטקסט,
           כי אין עדיין קבצי לוגו רשמיים (ראו למעלה). כשיגיעו הלוגואים, מחליפים את הטקסט בתמונות באותו li. */}
-      <div ref={banks} className="banks overflow-hidden border-y border-white/15 bg-ink">
+      <div ref={banks} className="banks overflow-hidden border-y border-hair bg-paper">
         <div className="marquee flex w-max py-6">
           {[0, 1, 2, 3].map((k) => (
             <ul key={k} aria-label={k ? undefined : "הבנקים שהתיק מוגש אליהם"} aria-hidden={k ? true : undefined} className="flex shrink-0 items-center">
               {TRUST.banks.map((b) => (
-                <li key={b} className="shout whitespace-nowrap pe-[clamp(3rem,5vw,4rem)] text-[length:var(--t-sub)] text-wall/75">
+                <li key={b} className="shout whitespace-nowrap pe-[clamp(3rem,5vw,4rem)] text-[length:var(--t-sub)] text-ink/70">
                   {b}
                 </li>
               ))}
