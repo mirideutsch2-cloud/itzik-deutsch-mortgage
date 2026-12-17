@@ -132,7 +132,7 @@ export default function Late() {
             <p className="mt-5 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
             <CtaLink className="mt-8" cta="late" />
           </div>
-          <Image src="/img/doodles/signing.webp" alt="" aria-hidden width={417} height={1141} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none mx-auto h-[220px] w-auto origin-bottom md:mx-0 md:h-[clamp(260px,24vw,340px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+          <Image src="/img/doodles/signing.webp" alt="" aria-hidden width={417} height={1141} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none mx-auto h-[220px] w-auto origin-bottom md:mx-0 md:h-[clamp(260px,24vw,340px)] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
         </div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function Faq() {
           </p>
           <h2 id="faq-t" className="shout mt-4 text-[length:var(--t-title)]">{FAQ.title}</h2>
           {/* דמות מסדרת האיורים: מישהו עם טלפון, רגע לפני שהוא שואל */}
-          <Image src="/img/doodles/phone.webp" alt="" aria-hidden width={484} height={1151} sizes="(min-width: 768px) 150px, 90px" className="pointer-events-none mt-8 h-[180px] w-auto origin-bottom md:h-[clamp(240px,22vw,320px)] [animation:bob_3.8s_ease-in-out_infinite] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+          <Image src="/img/doodles/phone.webp" alt="" aria-hidden width={484} height={1151} sizes="(min-width: 768px) 150px, 90px" className="pointer-events-none mt-8 h-[180px] w-auto origin-bottom md:h-[clamp(240px,22vw,320px)] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
         </div>
         <div className="faq-list relative">
           <span aria-hidden className="faq-rule absolute inset-x-0 top-0 h-px origin-right bg-ink" />

@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function Trust() {
   const ref = useRef<HTMLElement>(null);
   const num = useRef<HTMLSpanElement>(null);
+  const banks = useRef<HTMLDivElement>(null); // הפס יושב מחוץ ל-section, ולכן הוא מקבל ref משלו
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -33,7 +34,7 @@ export default function Trust() {
         gsap.from(".n25", { scale: 0.35, rotate: -22, opacity: 0, duration: 1.1, ease: "back.out(1.6)", scrollTrigger: { trigger: ref.current, start: "top 65%", once: true } });
         gsap.to(".n25", { rotate: 3, y: -10, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.2 });
         // פס הבנקים: הפס נפתח מהאמצע לצדדים, והשמות נוסעים בלולאה
-        gsap.from(".banks", { clipPath: "inset(0 50% 0 50%)", duration: 1.2, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: ".banks", start: "top 92%", once: true } });
+        gsap.from(banks.current, { clipPath: "inset(0 50% 0 50%)", duration: 1.2, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: banks.current, start: "top 92%", once: true } });
       });
     },
     { scope: ref }
@@ -75,7 +76,7 @@ export default function Trust() {
 
       {/* פס הבנקים: נוסע בלולאה (ארבעה עותקים זהים של הרשימה, כדי שגם במסך רחב לא ייפתח חור; רק הראשון נקרא בקורא מסך). שמות בטקסט,
           כי אין עדיין קבצי לוגו רשמיים (ראו למעלה). כשיגיעו הלוגואים, מחליפים את הטקסט בתמונות באותו li. */}
-      <div className="banks overflow-hidden border-y border-hair bg-paper">
+      <div ref={banks} className="banks overflow-hidden border-y border-hair bg-paper">
         <div className="marquee flex w-max py-6">
           {[0, 1, 2, 3].map((k) => (
             <ul key={k} aria-label={k ? undefined : "הבנקים שהתיק מוגש אליהם"} aria-hidden={k ? true : undefined} className="flex shrink-0 items-center">

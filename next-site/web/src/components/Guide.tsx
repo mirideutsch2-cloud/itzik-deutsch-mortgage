@@ -56,7 +56,7 @@ export default function Guide() {
             ))}
           </p>
           {/* האיש עם הכובע קורא את ההצעה מול "עוד לא" (התמונה של איציק עברה לכרטיס בסקשן הבעיה) */}
-          <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 22vw, 40vw" className="absolute bottom-0 left-[40%] z-[2] h-[88%] max-md:left-[56%] max-md:h-[80%] w-auto max-w-none -translate-x-1/2 origin-bottom [animation:sway_5.4s_ease-in-out_infinite_alternate]" aria-hidden />
+          <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 22vw, 40vw" className="absolute bottom-0 left-[40%] z-[2] h-[88%] max-md:left-[56%] max-md:h-[80%] w-auto max-w-none -translate-x-1/2 origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
         </div>
 
         <div className="relative z-[3] py-10 md:py-0">

@@ -13,9 +13,16 @@ export default function LeadModal() {
       if (!a || !ref.current) return;
       e.preventDefault();
       ref.current.showModal();
+      document.documentElement.classList.add("dlg-lock");
     };
+    const dlg = ref.current;
+    const onClose = () => document.documentElement.classList.remove("dlg-lock");
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    dlg?.addEventListener("close", onClose);
+    return () => {
+      document.removeEventListener("click", onClick);
+      dlg?.removeEventListener("close", onClose);
+    };
   }, []);
   return (
     <dialog
