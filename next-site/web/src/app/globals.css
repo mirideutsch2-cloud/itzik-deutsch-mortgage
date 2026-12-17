@@ -137,6 +137,10 @@ body {
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 163, 107, 0.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(47, 163, 107, 0); } }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes slide-in { from { translate: -60px 0; opacity: 0; } }
+/* פס הבנקים: בעמוד מימין לשמאל העותק השני יושב משמאל, לכן הפס זז ימינה ברבע מרוחבו (עותק אחד) וחוזר בלי קפיצה */
+@keyframes marquee { to { translate: 25% 0; } }
+.marquee { animation: marquee 19s linear infinite; }
+.banks:hover .marquee { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
 }

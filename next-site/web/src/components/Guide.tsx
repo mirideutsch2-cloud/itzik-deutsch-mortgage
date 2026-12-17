@@ -1,7 +1,7 @@
 "use client";
 // המדריך: הכותרת בשורות מדורגות וממורכזות, כמו ההצהרה שאחרי ההירו, ומתחתיה "לפעמים התשובה הנכונה היא עוד לא".
-// אחר כך איציק והזוג לפני "עוד לא" ענק (המילה עוברת מקו מתאר לאדום מלא וזזה לאט מאחוריו), ולידם הפסקה
-// שמתבהרת מילה אחרי מילה. איציק נגמר בדיוק על הקו שבו הקיר מתחלף לפס התיקים.
+// אחר כך האיש עם הכובע (מהסדרה המאוירת) לפני "עוד לא" ענק (המילה עוברת מקו מתאר לאדום מלא וזזה לאט מאחוריו), ולידו הפסקה
+// שמתבהרת מילה אחרי מילה. הדמות נגמרת בדיוק על הקו שבו הקיר מתחלף לפס התיקים.
 import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -55,16 +55,8 @@ export default function Guide() {
               <span key={x}>{x}</span>
             ))}
           </p>
-          <Image
-            src="/img/itzik-cut.webp"
-            alt="איציק דייטש, יועץ משכנתאות"
-            width={900}
-            height={1200}
-            sizes="(min-width: 768px) 40vw, 80vw"
-            className="absolute bottom-0 left-[44%] z-[1] h-[92%] max-md:left-[60%] max-md:h-[84%] w-auto max-w-none -translate-x-1/2 drop-shadow-[-18px_10px_24px_rgba(80,55,20,.22)]"
-          />
-          {/* הזוג המאויר מדבר עם איציק */}
-          <Image src="/img/doodles/couple-key.webp" alt="" width={615} height={1142} className="absolute bottom-0 left-0 z-[2] h-[58%] max-md:h-[46%] w-auto origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
+          {/* האיש עם הכובע קורא את ההצעה מול "עוד לא" (התמונה של איציק עברה לכרטיס בסקשן הבעיה) */}
+          <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 22vw, 40vw" className="absolute bottom-0 left-[40%] z-[2] h-[88%] max-md:left-[56%] max-md:h-[80%] w-auto max-w-none -translate-x-1/2 origin-bottom [animation:sway_5.4s_ease-in-out_infinite_alternate]" aria-hidden />
         </div>
 
         <div className="relative z-[3] py-10 md:py-0">
@@ -79,7 +71,7 @@ export default function Guide() {
         </div>
       </div>
 
-      {/* פס התיקים: הקיר מתחלף כאן, ואיציק נגמר בדיוק על הקו */}
+      {/* פס התיקים: הקיר מתחלף כאן, והדמות נגמרת בדיוק על הקו */}
       <div className="border-t-[1.5px] border-ink bg-paper">
         <div className="wrap py-10 md:py-14">
           <h3 className="shout text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]">{GUIDE.storiesTitle}</h3>
