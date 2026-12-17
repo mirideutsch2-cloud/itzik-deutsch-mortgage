@@ -99,6 +99,22 @@ body {
 .btn .arr { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--tag); display: grid; place-items: center; transition: translate var(--d-hand) var(--e-hand); flex: none; }
 .btn[aria-busy="true"] { opacity: 0.85; cursor: progress; }
 .btn.solo { padding: 0 28px; justify-content: center; }
+/* בכל הכפתורים: החץ זז כל הזמן, ובמעבר עכבר ברק אור רץ מסביב למסגרת.
+   הספרייה של הסקיל (React Bits, StarBorder) חסומה מהרשת כאן, לכן זה מימוש CSS עם אותו רעיון. */
+@property --bolt { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes arr-nudge { 0%, 100% { translate: 0 0; } 50% { translate: -5px 0; } }
+@keyframes bolt-run { to { --bolt: 360deg; } }
+.btn .arr svg { animation: arr-nudge 1.4s ease-in-out infinite; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 2.5px; pointer-events: none;
+  background: conic-gradient(from var(--bolt), transparent 0 62%, rgba(255,255,255,.35) 74%, #fff 84%, #ffe7a3 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::after { opacity: 1; animation: bolt-run 1.2s linear infinite; }
+}
 
 .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 

@@ -31,13 +31,32 @@ function HangingKey() {
       }
       lastX = e.clientX;
     };
-    vel = 0.9; // נדנוד קטן כשנכנסים
+    // הנפילה: המפתח מחכה מעל המסגרת, וכשהסקשן נכנס הוא נופל, נמתח על החוט, קופץ קצת ונעצר,
+    // ומהמכה מתחיל להתנדנד חזק (translate לנפילה, rotate לנדנוד, כך שהשניים לא דורסים זה את זה)
+    el.style.translate = "0 -115%";
+    let dropped = false;
+    const drop = () => {
+      dropped = true;
+      el.animate(
+        [
+          { translate: "0 -115%", easing: "cubic-bezier(.55,0,1,.45)" },
+          { translate: "0 7%", offset: 0.55, easing: "cubic-bezier(.3,0,.4,1)" },
+          { translate: "0 -4%", offset: 0.75, easing: "ease-in-out" },
+          { translate: "0 1.5%", offset: 0.9 },
+          { translate: "0 0" },
+        ],
+        { duration: 1300, fill: "forwards" }
+      );
+      setTimeout(() => (vel += 2.6), 700); // הנחיתה בקצה החוט מעיפה אותו לנדנוד
+    };
     const io = new IntersectionObserver(([en]) => {
       running = en.isIntersecting;
+      if (!dropped && en.isIntersecting) drop();
       cancelAnimationFrame(raf);
       if (running) raf = requestAnimationFrame(tick);
-    });
-    io.observe(el);
+    }, { rootMargin: "0px 0px -35% 0px" }); // נופל כשראש הסקשן עבר שליש מהמסך, כדי שרואים את הנפילה
+    // מסתכלים על הסקשן ולא על המפתח: המפתח מחכה מעל המסגרת, ולכן הוא עצמו לא "נראה" עד שהוא נופל
+    io.observe(el.closest("section") ?? el);
     window.addEventListener("pointermove", move);
     return () => {
       running = false;

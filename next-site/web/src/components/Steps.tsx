@@ -44,15 +44,18 @@ export default function Steps() {
   return (
     <section ref={ref} id="steps" aria-labelledby="steps-t" className="zone overflow-x-clip">
       <div className="wrap">
-        <p className="kick">
-          <i>05</i>
-          {STEPS.kick}
-        </p>
-        <h2 id="steps-t" className="shout mt-4 text-[length:var(--t-title)]">
-          {STEPS.title[0]}
-          <br />
-          {STEPS.title[1]}
-        </h2>
+        {/* כותרת ממורכזת בשתי שורות: "5 שלבים מהשיחה הראשונה" / "ועד שהכסף מועבר למוכר" */}
+        <div className="text-center">
+          <p className="kick">
+            <i>05</i>
+            {STEPS.kick}
+          </p>
+          <h2 id="steps-t" className="shout mt-4 text-[length:var(--t-title)]">
+            {STEPS.title[0]}
+            <br />
+            {STEPS.title[1]}
+          </h2>
+        </div>
 
         <ol className="road relative mt-[clamp(3rem,7vw,6rem)] grid gap-[clamp(3.5rem,9vw,8rem)]">
           <span aria-hidden className="absolute inset-y-0 start-[21px] w-[2px] bg-hair md:start-1/2 md:translate-x-1/2">

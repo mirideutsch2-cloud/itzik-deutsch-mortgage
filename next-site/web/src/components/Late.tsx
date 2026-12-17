@@ -3,6 +3,7 @@
 // אחרי החתימה (הקטע שאחרי החתימה נצבע אדום, והתוצאה רועדת) או לפניה (הקו כולו כחול, והתוצאה נחתמת בשקט).
 // כך רואים במבט אחד למה הסדר חשוב. הסיפור של כל כרטיס מתנגן בלופ, שוב ושוב. מתחת: מי שכבר חתם.
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -80,7 +81,8 @@ export default function Late() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".path").forEach((card) => {
           const bad = card.classList.contains("path-after");
-          gsap.from(card, { y: 60, opacity: 0, duration: 0.7, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 70%" } });
+          // כניסה: כל כרטיס נכנס מהצד שלו, נוטה קצת ומתיישר (אחרי החתימה מימין, לפני החתימה משמאל)
+          gsap.from(card, { x: bad ? 110 : -110, y: 40, rotate: bad ? 3 : -3, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 85%" } });
           // הסיפור: הקו מתמלא, "בדיקת החזר" נוחתת במקום שלה, הצעדים נכתבים, והתוצאה. עצירה, ומההתחלה
           const result = card.querySelector(".result");
           const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.6, defaults: { immediateRender: false } });
@@ -99,7 +101,7 @@ export default function Late() {
   );
 
   return (
-    <section ref={ref} id="late" aria-labelledby="late-t" className="zone">
+    <section ref={ref} id="late" aria-labelledby="late-t" className="zone overflow-x-clip">
       <div className="wrap">
         <div className="text-center">
           <p className="kick">
@@ -117,16 +119,18 @@ export default function Late() {
           <Path kind="before" t={LATE.before.t} items={LATE.before.items} />
         </div>
 
-        <div data-rise className="mt-14 border-t border-hair pt-10">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        {/* כבר חתמתם: הטקסט, הכפתור מתחתיו, ובצד שמאל הדמות שחותמת מסדרת האיורים */}
+        <div data-rise className="mt-14 grid items-end gap-8 border-t border-hair pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+          <div>
             <h3 className="shout text-[length:var(--t-title)]">
               {LATE.signed.t[0]}
               <br />
               <span className="text-tag">{LATE.signed.t[1]}</span>
             </h3>
-            <CtaLink cta="late" />
+            <p className="mt-5 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
+            <CtaLink className="mt-8" cta="late" />
           </div>
-          <p className="mt-5 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
+          <Image src="/img/doodles/signing.webp" alt="" aria-hidden width={417} height={1141} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none mx-auto h-[220px] w-auto origin-bottom md:mx-0 md:h-[clamp(260px,24vw,340px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
         </div>
       </div>
     </section>

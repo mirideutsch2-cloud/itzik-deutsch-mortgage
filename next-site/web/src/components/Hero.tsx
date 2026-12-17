@@ -25,10 +25,11 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
     >
       <header className="flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5 font-bold text-ink no-underline">
-          <Logo className="h-[30px] w-auto" />
+          {/* הלוגו האמיתי (הסמל מ-logo.svg) בגובה שני שורות הטקסט, והטקסט כולו בכחול */}
+          <Logo className="h-[34px] w-auto sm:h-[42px]" />
           <span className="grid leading-tight">
-            <span>איציק דייטש</span>
-            <span className="hidden text-[0.8125rem] font-normal text-ink-soft sm:block">{SLOGAN}</span>
+            <span className="text-[1.125rem]">איציק דייטש</span>
+            <span className="hidden text-[0.8125rem] font-normal text-ink sm:block">{SLOGAN}</span>
           </span>
         </a>
         <a href="#hero-form" className="flex items-center gap-2 rounded-full border border-ink px-4 py-2 font-bold text-ink no-underline">

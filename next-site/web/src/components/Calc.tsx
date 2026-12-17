@@ -90,7 +90,14 @@ export default function Calc() {
           <h2 id="calc-t" className="shout mt-4 text-[length:var(--t-title)]">
             {CALC.title}
           </h2>
-          <p className="mt-4 text-[1.125rem] font-bold md:text-[1.25rem]">{CALC.ask}</p>
+          {/* "בואו לבדוק...": מודגש וגדול, עם חץ בקו של האיורים שמצביע למטה אל המחשבון */}
+          <p className="mt-6 flex items-end gap-3">
+            <span className="shout text-[clamp(1.6rem,1.1rem+1.4vw,2.25rem)] leading-[1.05] text-ink">{CALC.ask}</span>
+            <svg viewBox="0 0 64 76" aria-hidden className="h-[clamp(52px,5vw,72px)] w-auto shrink-0 translate-y-[45%] text-ink [animation:bob_1.6s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M56 6C30 6 12 22 16 66" />
+              <path d="M5 54l11 13 12-11" />
+            </svg>
+          </p>
           <div className="calc-card mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
             <p className="text-[0.9375rem] font-bold text-ink-soft">{CALC.result}</p>
             <p className="shout num mt-2 flex items-baseline gap-2 text-[clamp(4.5rem,3rem+5vw,8rem)] leading-none text-ink">
