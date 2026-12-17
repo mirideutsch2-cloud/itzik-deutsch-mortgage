@@ -44,7 +44,6 @@ export default function Footer() {
         </nav>
         <p>
           {DESIGNER.credit}{" "}
-          {/* אין כתובת עדיין: הלינק מוכן, ויקבל href ברגע שתתווסף כתובת ב-DESIGNER.url */}
           <a href={DESIGNER.url || undefined} className="font-bold text-wall" target={DESIGNER.url ? "_blank" : undefined} rel={DESIGNER.url ? "noopener" : undefined}>
             {DESIGNER.name}
           </a>
