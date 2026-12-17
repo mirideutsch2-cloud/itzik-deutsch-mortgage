@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { Mark, NoBreak } from "./Mark";
 import LeadForm from "./LeadForm";
-import { HEADLINE, HEADLINE_MARK, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
+import { HEADLINE, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
 
 export function Logo({ className = "" }: { className?: string }) {
   return <Image src="/img/logo.svg" alt="" width={50} height={30} className={className} priority />;
@@ -43,16 +43,13 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
       <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
         <div>
-          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[length:var(--t-body)] font-bold lg:hidden">{h.kicker}</p>
-          {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה.
+          {/* בכל המסכים: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה (בנייד כמו במחשב, לבקשת מירי).
               גודל: 90px (כלל דף נחיתה, ~7vw), אבל לא יותר מ-6.6vw, כדי שבמסך 1280 השאלה תישאר בשתי שורות ליד שלושת הנתונים (שם יוצא ~85px) */}
           <h1 className="shout mt-3 max-w-[22ch] text-[length:var(--t-hero)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[min(var(--t-hero),calc(0.5rem+10.5svh))] lg:mt-0 lg:text-[min(var(--t-hero),calc(0.5rem+10.5svh),6.6vw)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
-            <span className="block lg:hidden"><NoBreak text={HEADLINE[0]} /></span>
-            <span className="block lg:hidden"><Mark text={HEADLINE[1]} word={HEADLINE_MARK} /></span>
-            <span className="hidden lg:block"><Mark text={h.kicker} word={h.mark} /></span>
+            <Mark text={h.kicker} word={h.mark} />
           </h1>
-          <p data-sub className="mt-[clamp(0.75rem,2svh,1.5rem)] hidden max-w-[40ch] text-[length:var(--t-sub)] font-bold text-ink lg:block">
-            {HEADLINE.join(" ")}.
+          <p data-sub className="mt-[clamp(0.5rem,2svh,1.5rem)] max-w-[40ch] text-[length:var(--t-sub)] font-bold text-ink [text-wrap:balance]">
+            <NoBreak text={`${HEADLINE.join(" ")}.`} />
           </p>
         </div>
 

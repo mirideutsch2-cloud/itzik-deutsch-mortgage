@@ -18,8 +18,6 @@ export const HEADLINES = {
   b: { kicker: "וכל בנק מציע לכם החזר אחר?", mark: "החזר" },
 } as const;
 export const HEADLINE = ["פגישת ייעוץ תוך יום-יומיים,", "ובה תדעו איזה החזר חודשי באמת מתאים לכם"];
-/** המילה האדומה היחידה בכותרת הנייד */
-export const HEADLINE_MARK = "החזר";
 export type Variant = keyof typeof HEADLINES;
 
 export const LEDE = "לפני שחותמים על החוזה, כדאי לדעת בוודאות איזה החזר חודשי תוכלו לעמוד בו לאורך זמן.";
