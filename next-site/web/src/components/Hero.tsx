@@ -2,8 +2,9 @@
 // הירו לפי המבנה שמירי הביאה: כותרת ענקית בשתי שורות מדורגות, לידה תווית והמשך המשפט, טור מספרים בצד,
 // ומתחת פס צילום רחב ומעוגל. הטופס יושב על הצילום, כי בדף לידים הטופס חייב להיות במסך הראשון.
 import Image from "next/image";
+import { Mark } from "./Mark";
 import LeadForm from "./LeadForm";
-import { HEADLINE, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
+import { HEADLINE, HEADLINE_MARK, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
 
 export function Logo({ className = "" }: { className?: string }) {
   return <Image src="/img/logo.svg" alt="" width={50} height={30} className={className} priority />;
@@ -28,8 +29,8 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
           {/* הלוגו האמיתי (הסמל מ-logo.svg) בגובה שני שורות הטקסט, והטקסט כולו בכחול */}
           <Logo className="h-[34px] w-auto sm:h-[42px]" />
           <span className="grid leading-tight">
-            <span className="text-[1.125rem]">איציק דייטש</span>
-            <span className="hidden text-[0.8125rem] font-normal text-ink sm:block">{SLOGAN}</span>
+            <span className="text-[length:var(--t-body)]">איציק דייטש</span>
+            <span className="hidden text-[length:var(--t-tiny)] font-normal text-ink sm:block">{SLOGAN}</span>
           </span>
         </a>
         <a href="#hero-form" className="flex items-center gap-2 rounded-full border border-ink px-4 py-2 font-bold text-ink no-underline">
@@ -41,14 +42,15 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
       <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
         <div>
-          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem] lg:hidden">{h.kicker}</p>
-          {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה */}
-          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)] lg:mt-0 lg:text-[min(clamp(3.6rem,0.5rem+8.6svh,8rem),6vw)] lg:text-tag" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[length:var(--t-body)] font-bold lg:hidden">{h.kicker}</p>
+          {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה.
+              גודל: 90px (כלל דף נחיתה, ~7vw), אבל לא יותר מ-6.6vw, כדי שבמסך 1280 השאלה תישאר בשתי שורות ליד שלושת הנתונים (שם יוצא ~85px) */}
+          <h1 className="shout mt-3 max-w-[22ch] text-[length:var(--t-hero)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[min(var(--t-hero),calc(0.5rem+10.5svh))] lg:mt-0 lg:text-[min(var(--t-hero),calc(0.5rem+10.5svh),6.6vw)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
             <span className="block lg:hidden">{HEADLINE[0]}</span>
-            <span className="block text-tag lg:hidden">{HEADLINE[1]}</span>
-            <span className="hidden lg:block">{h.kicker}</span>
+            <span className="block lg:hidden"><Mark text={HEADLINE[1]} word={HEADLINE_MARK} /></span>
+            <span className="hidden lg:block"><Mark text={h.kicker} word={h.mark} /></span>
           </h1>
-          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[clamp(1.375rem,0.5rem+2.2svh,2.125rem)] font-bold text-ink lg:block">
+          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[length:var(--t-sub)] font-bold text-ink lg:block">
             {HEADLINE.join(" ")}.
           </p>
         </div>
@@ -59,7 +61,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
             <div key={s.l} className="px-[clamp(1rem,1.6vw,1.75rem)] first:ps-0 last:pe-0">
               <dt className="sr-only">{s.l}</dt>
               <dd data-count className="shout text-[clamp(4rem,1rem+9svh,8.5rem)] leading-none text-ink">{s.n}</dd>
-              <dd className="mt-2 max-w-[13ch] text-[1rem] text-ink-soft">{s.l}</dd>
+              <dd className="mt-2 max-w-[13ch] text-[length:var(--t-body)] text-ink-soft">{s.l}</dd>
             </div>
           ))}
         </dl>

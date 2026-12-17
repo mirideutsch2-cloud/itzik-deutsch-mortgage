@@ -68,15 +68,15 @@ export default function Steps() {
             const flip = i % 2 === 1;
             return (
               <li key={it.t} className="stop group relative grid grid-cols-[minmax(0,1fr)_88px] items-center gap-4 ps-16 md:grid-cols-2 md:gap-[clamp(4rem,10vw,9rem)] md:ps-0">
-                <span className="node shout num absolute start-0 top-0 z-[1] grid size-11 place-items-center rounded-full border-2 border-hair bg-paper text-[1.1rem] text-ink-soft transition-colors duration-300 group-[.on]:border-tag group-[.on]:bg-tag group-[.on]:text-white md:start-1/2 md:top-1/2 md:size-14 md:-translate-y-1/2 md:translate-x-1/2 md:text-[1.4rem]">
+                <span className="node shout num absolute start-0 top-0 z-[1] grid size-11 place-items-center rounded-full border-2 border-hair bg-paper text-[length:var(--t-sub)] text-ink-soft transition-colors duration-300 group-[.on]:border-tag group-[.on]:bg-tag group-[.on]:text-white md:start-1/2 md:top-1/2 md:size-14 md:-translate-y-1/2 md:translate-x-1/2">
                   {i + 1}
                 </span>
                 <div className={`txt relative ${flip ? "md:order-2" : ""}`}>
                   <span aria-hidden className="ghost shout num pointer-events-none absolute -top-[0.45em] start-[-0.06em] -z-[1] select-none text-[clamp(6rem,4rem+8vw,12rem)] leading-none text-ink/[0.06]">
                     0{i + 1}
                   </span>
-                  <h3 className="shout text-[clamp(2rem,1.2rem+2.2vw,3.2rem)]">{it.t}</h3>
-                  <p className="mt-3 max-w-[34ch] text-[1.125rem] leading-[1.5] text-ink-soft md:text-[1.25rem]">{it.d}</p>
+                  <h3 className="shout text-[length:var(--t-head)]">{it.t}</h3>
+                  <p className="mt-3 max-w-[34ch] text-[length:var(--t-body)] leading-[1.5] text-ink-soft">{it.d}</p>
                 </div>
                 <div className={`art flex justify-center ${flip ? "md:order-1 md:justify-end" : "md:justify-start"}`} aria-hidden>
                   <Image
@@ -101,7 +101,7 @@ export default function Steps() {
               {gi === 0 && (
                 <Image src="/img/doodles/reading.webp" alt="" aria-hidden width={437} height={1132} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none absolute bottom-[calc(100%-6px)] left-[12%] z-[2] h-[200px] w-auto origin-bottom md:h-[clamp(230px,20vw,300px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
               )}
-              <h3 className="ask-t shout text-[1.75rem] leading-none">{g.t}</h3>
+              <h3 className="ask-t shout text-[length:var(--t-head)] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">
                 {g.items.map((x) => {
                   const [k, ...v] = x.split(": ");
@@ -119,11 +119,11 @@ export default function Steps() {
 
         {/* איפה: שורה אחת לרוחב מתחת לשני הכרטיסים, והכפתור בסוף השורה */}
         <div data-rise className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--r-card)] bg-ink p-6 text-wall md:mt-16 md:flex-nowrap md:px-8">
-          <h3 className="shout shrink-0 text-[clamp(2.25rem,1.5rem+2.2vw,3.5rem)] leading-none">{STEPS.where.t}</h3>
+          <h3 className="shout shrink-0 text-[length:var(--t-title)] leading-none">{STEPS.where.t}</h3>
           <p className="leading-[1.5] text-wall/85 md:flex-1">{STEPS.where.d}</p>
           <div className="grid shrink-0 justify-items-start gap-2">
             <CtaLink label={STEPS.cta} cta="steps" />
-            <p className="text-[0.9375rem] text-wall/70">השיחה הראשונה עליי.</p>
+            <p className="text-[length:var(--t-tiny)] text-wall/70">השיחה הראשונה עליי.</p>
           </div>
         </div>
       </div>

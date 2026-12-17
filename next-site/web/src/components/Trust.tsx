@@ -3,6 +3,7 @@
 // אחרי הסקשן: פס הבנקים. אין בריפו קבצי לוגו של הבנקים, ואתרי הבנקים חסומים מכאן, לכן הפס מציג
 // את שמות הבנקים בטקסט עד שיתווספו קבצי לוגו רשמיים.
 import { useRef } from "react";
+import { Mark } from "./Mark";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -42,31 +43,32 @@ export default function Trust() {
 
   return (
     <>
-      <section ref={ref} id="trust" aria-labelledby="trust-t" className="zone overflow-x-clip">
+      {/* מעבר רקע אחד באמצע הדף (כלל הסקיל): הסקשן של ה-25 ופס הבנקים על כחול כהה */}
+      <section ref={ref} id="trust" aria-labelledby="trust-t" className="zone overflow-x-clip bg-ink text-wall">
         <div className="wrap grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
           <p
             data-para="0.9"
-            className="shout num -rotate-[4deg] text-[clamp(10rem,6rem+16vw,22rem)] leading-[0.75]! text-paper [-webkit-text-stroke:clamp(3px,0.4vw,5px)_var(--ink)] [filter:drop-shadow(0_14px_10px_rgba(37,28,89,.18))] [paint-order:stroke_fill]"
+            className="shout num -rotate-[4deg] text-[clamp(10rem,6rem+16vw,22rem)] leading-[0.75]! text-ink [-webkit-text-stroke:clamp(3px,0.4vw,5px)_var(--wall)] [filter:drop-shadow(0_14px_10px_rgba(0,0,0,.3))] [paint-order:stroke_fill]"
             aria-hidden
           >
             <span ref={num} className="n25 inline-block">25</span>
           </p>
           <div>
-            <p className="kick">
+            <p className="kick text-wall/75!">
               <i>04</i>
               {TRUST.kick}
             </p>
             {/* הכותרת נכנסת שורה אחרי שורה, מטושטשת ומחליקה מהצדדים, כמו הכותרות המדורגות בדף (data-line ב-DepthFX) */}
             <h2 id="trust-t" data-lines className="shout mt-4 text-[length:var(--t-title)]">
               <span data-line className="block">{TRUST.title[0]}</span>
-              <span data-line className="block text-tag">{TRUST.title[1]}</span>
+              <span data-line className="block"><Mark text={TRUST.title[1]} word={TRUST.titleMark} /></span>
             </h2>
-            <p data-rise className="mt-5 max-w-[52ch] text-[1.125rem] leading-[1.5] text-ink-soft">{TRUST.p}</p>
-            <ul className="mt-8 grid gap-6 border-t border-hair pt-6 sm:grid-cols-2">
+            <p data-rise className="mt-5 max-w-[52ch] text-[length:var(--t-body)] leading-[1.5] text-wall/80">{TRUST.p}</p>
+            <ul className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-2">
               {TRUST.points.map((p) => (
                 <li key={p.t} data-rise>
-                  <b className="shout block text-[2rem]">{p.t}</b>
-                  <span className="text-ink-soft">{p.d}</span>
+                  <b className="shout block text-[length:var(--t-head)]">{p.t}</b>
+                  <span className="text-wall/80">{p.d}</span>
                 </li>
               ))}
             </ul>
@@ -76,12 +78,12 @@ export default function Trust() {
 
       {/* פס הבנקים: נוסע בלולאה (ארבעה עותקים זהים של הרשימה, כדי שגם במסך רחב לא ייפתח חור; רק הראשון נקרא בקורא מסך). שמות בטקסט,
           כי אין עדיין קבצי לוגו רשמיים (ראו למעלה). כשיגיעו הלוגואים, מחליפים את הטקסט בתמונות באותו li. */}
-      <div ref={banks} className="banks overflow-hidden border-y border-hair bg-paper">
+      <div ref={banks} className="banks overflow-hidden border-y border-white/15 bg-ink">
         <div className="marquee flex w-max py-6">
           {[0, 1, 2, 3].map((k) => (
             <ul key={k} aria-label={k ? undefined : "הבנקים שהתיק מוגש אליהם"} aria-hidden={k ? true : undefined} className="flex shrink-0 items-center">
               {TRUST.banks.map((b) => (
-                <li key={b} className="shout whitespace-nowrap pe-[clamp(2.5rem,5vw,4.5rem)] text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] text-ink/70">
+                <li key={b} className="shout whitespace-nowrap pe-[clamp(2.5rem,5vw,4.5rem)] text-[length:var(--t-sub)] text-wall/75">
                   {b}
                 </li>
               ))}

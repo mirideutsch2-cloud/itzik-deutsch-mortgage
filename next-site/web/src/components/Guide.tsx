@@ -40,7 +40,7 @@ export default function Guide() {
           {GUIDE.kick}
         </p>
         <Staggered as="h2" id="guide-t" lines={GUIDE.lines} className="mt-4 text-start" />
-        <p data-rise className="mt-6 text-[1.125rem] font-bold md:text-[1.375rem]">
+        <p data-rise className="mt-6 text-[length:var(--t-sub)] font-bold">
           {GUIDE.quote} <span className="text-tag">״{GUIDE.word}״</span>
         </p>
       </div>
@@ -60,7 +60,7 @@ export default function Guide() {
         </div>
 
         <div className="relative z-[3] py-10 md:py-0">
-          <p className="para max-w-[46ch] text-[1.125rem] md:text-[1.25rem]">
+          <p className="para max-w-[46ch] text-[length:var(--t-body)]">
             {GUIDE.p.split(" ").map((w, i) => (
               <span key={i} className="w">
                 {w}{" "}
@@ -74,16 +74,18 @@ export default function Guide() {
       {/* פס התיקים: הקיר מתחלף כאן, והדמות נגמרת בדיוק על הקו */}
       <div className="border-t-[1.5px] border-ink bg-paper">
         <div className="wrap py-10 md:py-14">
-          <h3 className="shout text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]">{GUIDE.storiesTitle}</h3>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+          <h3 className="shout text-[length:var(--t-head)]">{GUIDE.storiesTitle}</h3>
+          {/* סיפור אחד גדול, אחד קטן, ולצדם הזוג עם המפתח (הסוף הטוב של הסיפור). הטקסט עצמו לא השתנה */}
+          <div className="mt-8 grid items-end gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)_auto] md:gap-8">
             {GUIDE.stories.map((s, i) => (
-              <article key={s.tab} data-rise className="relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8">
-                <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[0.8125rem] font-bold text-wall">
+              <article key={s.tab} data-rise className={`relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8 ${i === 0 ? "md:p-9 md:pt-11" : ""}`}>
+                <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[length:var(--t-tiny)] font-bold text-wall">
                   תיק {i + 1} · {s.tab}
                 </span>
-                <p>{s.text}</p>
+                <p className={i === 0 ? "text-[length:var(--t-sub)] font-bold leading-[1.45]" : ""}>{s.text}</p>
               </article>
             ))}
+            <Image src="/img/doodles/couple-key.webp" alt="" aria-hidden width={615} height={1142} sizes="160px" className="mx-auto h-[13rem] w-auto md:h-[17rem]" />
           </div>
         </div>
       </div>

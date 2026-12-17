@@ -2,6 +2,7 @@
 // הבעיה: החוזה על השולחן. דף נייר עם שני טורים, "מה הבנק בודק" ו"מה הוא לא בודק".
 // הרגע: קו עט אדום נמתח מתחת לטור השני בגלילה, ואז החותמת "לא נבדק" נוחתת עליו.
 import { useRef } from "react";
+import { Mark } from "./Mark";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -67,16 +68,16 @@ export default function Problem() {
             <br />
             {PROBLEM.title[1]}
           </h2>
-          <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{PROBLEM.p1}</p>
-          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight text-tag md:text-[2rem]">
+          <p className="mt-6 max-w-[40ch] text-[length:var(--t-body)] leading-[1.5]">{PROBLEM.p1}</p>
+          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-head)] leading-tight">
             {PROBLEM.quote[0]}
             <br />
-            {PROBLEM.quote[1]}
+            <Mark text={PROBLEM.quote[1]} word={PROBLEM.quoteMark} />
           </blockquote>
           {/* הכרטיס: הטקסט בלבד, ממורכז. התמונה של איציק עברה למעלה, מתחת לכותרת */}
           <div className="note relative mx-auto mt-10 max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper p-6 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
-            <p className="text-[1.125rem] font-bold leading-[1.45] text-ink [text-wrap:balance]">{PROBLEM.must}</p>
-            <p className="mt-3 text-[1rem] leading-[1.5] text-ink-soft [text-wrap:pretty]">{PROBLEM.p3}</p>
+            <p className="text-[length:var(--t-body)] font-bold leading-[1.45] text-ink [text-wrap:balance]">{PROBLEM.must}</p>
+            <p className="mt-3 text-[length:var(--t-body)] leading-[1.5] text-ink-soft [text-wrap:pretty]">{PROBLEM.p3}</p>
           </div>
           <CtaLink className="mt-8" cta="problem" />
         </div>
@@ -88,7 +89,7 @@ export default function Problem() {
         <div className="hover md:col-start-2 md:row-span-2 md:row-start-1 lg:col-start-3 lg:row-span-1">
         <p className="sr-only">{PROBLEM.p2}</p>
         <figure className="sheet relative mx-auto w-full max-w-[460px] rotate-[2.5deg] rounded-[6px] bg-paper p-7 shadow-[0_2px_4px_rgba(37,28,89,.06),0_40px_70px_-30px_rgba(37,28,89,.45)] md:p-9">
-          <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">
+          <figcaption className="flex items-center justify-between border-b border-hair pb-3 text-[length:var(--t-tiny)] font-bold text-ink-soft">
             <span>מה הבנק בודק</span>
             <span className="num">טופס 01</span>
           </figcaption>
@@ -100,7 +101,7 @@ export default function Problem() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 border-b border-hair pb-3 text-[0.8125rem] font-bold text-ink-soft">הבנק לא בודק</p>
+          <p className="mt-8 border-b border-hair pb-3 text-[length:var(--t-tiny)] font-bold text-ink-soft">הבנק לא בודק</p>
           <ul className="relative mt-5 grid gap-3">
             {PROBLEM.misses.map((c) => (
               <li key={c} className="flex max-w-[64%] items-start gap-3 font-bold leading-snug text-tag">
@@ -112,7 +113,7 @@ export default function Problem() {
               <path d="M298 10C220 4 140 18 60 9 40 7 18 12 2 16" fill="none" stroke="var(--tag)" strokeWidth="2.4" strokeLinecap="round" pathLength={1} strokeDasharray="1" />
             </svg>
           </ul>
-          <div className="mt-10 flex items-end justify-between text-[0.75rem] text-ink-soft">
+          <div className="mt-10 flex items-end justify-between text-[length:var(--t-tiny)] text-ink-soft">
             <span>חתימה: ____________</span>
             <span className="num">תאריך: __ / __</span>
           </div>
@@ -120,8 +121,8 @@ export default function Problem() {
           <div className="stamp absolute bottom-[19%] left-[6%] -rotate-[11deg] text-tag mix-blend-multiply" aria-hidden>
             <div className="rounded-[10px] border-[3px] border-current p-[3px]">
               <div className="beat rounded-[6px] border border-current px-4 pb-1.5 pt-2 text-center">
-                <b className="shout block text-[clamp(1.7rem,1.2rem+1.4vw,2.3rem)] leading-none">לא נבדק</b>
-                <span className="mt-1 block text-[0.6875rem] font-bold">לפני החתימה</span>
+                <b className="shout block text-[length:var(--t-head)] leading-none">לא נבדק</b>
+                <span className="mt-1 block text-[length:var(--t-tiny)] font-bold">לפני החתימה</span>
               </div>
             </div>
           </div>

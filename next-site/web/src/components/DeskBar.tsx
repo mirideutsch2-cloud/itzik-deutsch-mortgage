@@ -29,7 +29,7 @@ export default function DeskBar({ phone, label, heroId = "top", formId = "final-
         <span className="font-bold text-ink">איציק דייטש · יועץ משכנתאות</span>
         <div className="flex items-center gap-5">
           <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="num font-bold text-ink">{phone}</a>
-          <a href="#final-form" data-cta="desk-bar" className="btn !min-h-10 !py-2 text-[0.9375rem]">{label}</a>
+          <a href="#final-form" data-cta="desk-bar" className="btn !min-h-10 !py-2 text-[length:var(--t-tiny)]">{label}</a>
         </div>
       </div>
     </div>

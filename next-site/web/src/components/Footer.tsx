@@ -14,14 +14,14 @@ export default function Footer() {
             איציק דייטש
             <span className="mt-2 block text-[0.5em] text-wall/45">{SLOGAN}</span>
           </p>
-          <p className="mt-4 text-[1.0625rem] text-wall/75">יועץ משכנתאות</p>
+          <p className="mt-4 text-[length:var(--t-body)] text-wall/75">יועץ משכנתאות</p>
         </div>
 
         <dl className="grid gap-px overflow-hidden rounded-[var(--r-card)] bg-wall/15 sm:grid-cols-2">
           <div className="bg-night p-5 sm:col-span-2">
-            <dt className="text-[0.875rem] text-wall/60">וואטסאפ וטלפון</dt>
+            <dt className="text-[length:var(--t-tiny)] text-wall/60">וואטסאפ וטלפון</dt>
             <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <a href={`tel:${PHONE.replace(/-/g, "")}`} className="shout text-[1.75rem] text-wall no-underline" data-cta="footer">
+              <a href={`tel:${PHONE.replace(/-/g, "")}`} className="shout text-[length:var(--t-head)] text-wall no-underline" data-cta="footer">
                 <bdi dir="ltr">{PHONE}</bdi>
               </a>
               <a href={waLink(WHATSAPP, WA_TEXT)} target="_blank" rel="noopener" className="rounded-full border border-wall/40 px-4 py-1.5 font-bold text-wall no-underline hover:bg-wall hover:text-night">
@@ -30,13 +30,13 @@ export default function Footer() {
             </dd>
           </div>
           <div className="bg-night p-5 sm:col-span-2">
-            <dt className="text-[0.875rem] text-wall/60">המשרד</dt>
+            <dt className="text-[length:var(--t-tiny)] text-wall/60">המשרד</dt>
             <dd className="mt-1 font-bold">בית שמש</dd>
           </div>
         </dl>
       </div>
 
-      <div className="wrap mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-wall/15 pt-6 text-[0.875rem] text-wall/70">
+      <div className="wrap mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-wall/15 pt-6 text-[length:var(--t-tiny)] text-wall/70">
         <nav aria-label="מידע משפטי" className="flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/accessibility" className="link">הצהרת נגישות</Link>
           <Link href="/privacy" className="link">מדיניות פרטיות</Link>

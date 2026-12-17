@@ -2,6 +2,7 @@
 // סוף טוב: הדירה באור בוקר, והמפתח המאויר עם התגית האדומה תלוי מלמעלה ומתנדנד לפי הסמן (פיזיקה של מטוטלת).
 // זה הרגע שלא קיים בשום ספרייה. הטופס מונח על השולחן.
 import { useEffect, useRef } from "react";
+import { Mark } from "./Mark";
 import Image from "next/image";
 import LeadForm from "./LeadForm";
 import { FINAL, FORM_TITLE } from "@/lib/content";
@@ -85,9 +86,9 @@ export default function Final() {
             <h2 id="final-t" className="shout text-[length:var(--t-title)]">
               {FINAL.title[0]}
               <br />
-              <span className="text-tag">{FINAL.title[1]}</span>
+              <Mark text={FINAL.title[1]} word={FINAL.titleMark} />
             </h2>
-            <p data-rise className="mt-5 max-w-[46ch] text-[1.125rem] leading-[1.5]">{FINAL.p1}</p>
+            <p data-rise className="mt-5 max-w-[46ch] text-[length:var(--t-body)] leading-[1.5]">{FINAL.p1}</p>
             <p data-rise className="mt-3 max-w-[46ch] font-bold leading-[1.5]">{FINAL.p2}</p>
             <div className="mt-6 rounded-[var(--r-card)] border border-hair bg-paper p-5 shadow-[0_30px_60px_-36px_rgba(37,28,89,.45)] md:p-6">
               <LeadForm form="final" id="final-form" title={FORM_TITLE} />

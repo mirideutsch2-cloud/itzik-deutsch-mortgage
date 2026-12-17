@@ -12,14 +12,14 @@ export default function LegalPage({ blocks }: { blocks: Block[] }) {
           <Logo className="h-[30px] w-auto" />
           איציק דייטש · יועץ משכנתאות
         </Link>
-        <Link href="/" className="link text-[0.9375rem]">חזרה לדף</Link>
+        <Link href="/" className="link text-[length:var(--t-tiny)]">חזרה לדף</Link>
       </header>
       <main id="main" className="wrap max-w-[72ch] py-12 md:py-20">
         {blocks.map(([tag, text], i) =>
           tag === "h1" ? (
             <h1 key={i} className="shout text-[length:var(--t-title)]">{text}</h1>
           ) : tag === "h2" || tag === "h3" ? (
-            <h2 key={i} className="mt-10 text-[1.375rem] font-bold">{text}</h2>
+            <h2 key={i} className="mt-10 text-[length:var(--t-sub)] font-bold">{text}</h2>
           ) : tag === "li" ? (
             <p key={i} className="mt-2 ps-5 before:me-2 before:content-['·']">{text}</p>
           ) : (

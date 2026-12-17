@@ -41,11 +41,11 @@ export default function Faq() {
           <span aria-hidden className="faq-rule absolute inset-x-0 top-0 h-px origin-right bg-ink" />
           {FAQ.items.map((f) => (
             <details key={f.q} className="faq group border-b border-hair">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.1875rem] font-bold md:text-[1.3125rem] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[length:var(--t-sub)] font-bold [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-ink text-[1.25rem] leading-none transition-transform duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-wall">+</span>
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-ink text-[length:var(--t-sub)] leading-none transition-transform duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-wall">+</span>
               </summary>
-              <p className="max-w-[60ch] pb-6 text-[1.0625rem] leading-[1.5] text-ink-soft">{f.a}</p>
+              <p className="max-w-[60ch] pb-6 text-[length:var(--t-body)] leading-[1.5] text-ink-soft">{f.a}</p>
             </details>
           ))}
         </div>

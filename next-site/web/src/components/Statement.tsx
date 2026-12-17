@@ -10,7 +10,7 @@ const LINES = ["לפני שחותמים על החוזה,", "כדאי לדעת ב
 const PADS = ["md:ps-0", "md:ps-[3.2em]", "md:ps-[0.9em]", "md:ps-[5em]"];
 export function Staggered({ lines, as: Tag = "p", id, className = "" }: { lines: string[]; as?: "p" | "h2"; id?: string; className?: string }) {
   return (
-    <Tag id={id} aria-hidden={Tag === "p" || undefined} data-lines className={`shout mx-auto grid w-fit gap-1 text-[clamp(2.2rem,1rem+4.6vw,5.5rem)] ${className}`}>
+    <Tag id={id} aria-hidden={Tag === "p" || undefined} data-lines className={`shout mx-auto grid w-fit gap-1 text-[length:var(--t-title)] ${className}`}>
       {lines.map((t, i) => (
         <span key={t} data-line className={`block ${PADS[i % PADS.length]} ${i >= lines.length / 2 ? "text-ink/35" : "text-ink"}`}>
           {t}

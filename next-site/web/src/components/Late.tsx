@@ -3,6 +3,7 @@
 // אחרי החתימה (הקטע שאחרי החתימה נצבע אדום, והתוצאה רועדת) או לפניה (הקו כולו כחול, והתוצאה נחתמת בשקט).
 // כך רואים במבט אחד למה הסדר חשוב. הסיפור של כל כרטיס מתנגן בלופ, שוב ושוב. מתחת: מי שכבר חתם.
 import { useRef } from "react";
+import { Mark } from "./Mark";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,19 +28,19 @@ const V = () => (
 function Path({ kind, t, items }: { kind: "after" | "before"; t: string; items: string[] }) {
   const bad = kind === "after";
   const chip = (
-    <span className={`chip relative z-[2] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.8125rem] font-bold shadow-[0_10px_20px_-10px_rgba(37,28,89,.5)] ${bad ? "bg-tag text-white" : "bg-ink text-wall"}`}>
+    <span className={`chip relative z-[2] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[length:var(--t-tiny)] font-bold shadow-[0_10px_20px_-10px_rgba(37,28,89,.5)] ${bad ? "bg-tag text-white" : "bg-ink text-wall"}`}>
       בדיקת החזר
     </span>
   );
   const node = (label: string, strong = false) => (
     <span className="relative z-[1] grid justify-items-center gap-2 text-center">
       <span className={`size-4 rounded-full border-[3px] bg-paper ${strong ? "border-ink" : "border-ink/40"}`} />
-      <span className={`text-[0.8125rem] leading-tight ${strong ? "font-bold" : "text-ink-soft"}`}>{label}</span>
+      <span className={`text-[length:var(--t-tiny)] leading-tight ${strong ? "font-bold" : "text-ink-soft"}`}>{label}</span>
     </span>
   );
   return (
     <article className={`path path-${kind} relative flex flex-col rounded-[var(--r-card)] border p-6 md:p-8 ${bad ? "border-hair bg-paper/70" : "border-ink bg-paper shadow-[0_40px_80px_-50px_rgba(37,28,89,.55)]"}`}>
-      <p className="flex items-center gap-2 text-[1.0625rem] font-bold">
+      <p className="flex items-center gap-2 text-[length:var(--t-body)] font-bold">
         <span className={`grid size-7 place-items-center rounded-full ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>{bad ? <X /> : <V />}</span>
         {t}
       </p>
@@ -59,13 +60,13 @@ function Path({ kind, t, items }: { kind: "after" | "before"; t: string; items: 
 
       <ol className="mt-8 grid gap-3">
         {items.slice(0, 2).map((it, i) => (
-          <li key={it} className="flex items-center gap-3 text-[1.0625rem]">
-            <span className="shout num grid size-8 shrink-0 place-items-center rounded-full border border-hair text-[1rem]">{i + 1}</span>
+          <li key={it} className="flex items-center gap-3 text-[length:var(--t-body)]">
+            <span className="shout num grid size-8 shrink-0 place-items-center rounded-full border border-hair text-[length:var(--t-body)]">{i + 1}</span>
             {it}
           </li>
         ))}
       </ol>
-      <p className={`result mt-5 flex items-center gap-3 rounded-[14px] p-4 text-[1.125rem] font-bold md:mt-auto md:translate-y-0 ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>
+      <p className={`result mt-5 flex items-center gap-3 rounded-[14px] p-4 text-[length:var(--t-body)] font-bold md:mt-auto md:translate-y-0 ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>
         <span className={`grid size-8 shrink-0 place-items-center rounded-full ${bad ? "bg-tag text-white" : "bg-wall text-ink"}`}>{bad ? <X /> : <V />}</span>
         {items[2]}
       </p>
@@ -111,9 +112,9 @@ export default function Late() {
           <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)]">
             {LATE.title[0]}
             <br />
-            <span className="text-tag">{LATE.title[1]}</span>
+            <Mark text={LATE.title[1]} word={LATE.titleMark} />
           </h2>
-          <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.p}</p>
+          <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.p}</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -127,9 +128,9 @@ export default function Late() {
             <h3 className="shout text-[length:var(--t-title)]">
               {LATE.signed.t[0]}
               <br />
-              <span className="text-tag">{LATE.signed.t[1]}</span>
+              <Mark text={LATE.signed.t[1]} word={LATE.signed.mark} />
             </h3>
-            <p className="mt-5 max-w-[60ch] text-[1.125rem] leading-[1.5]">{LATE.signed.p}</p>
+            <p className="mt-5 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.signed.p}</p>
             <CtaLink className="mt-8" cta="late" />
           </div>
           <Image src="/img/doodles/signing.webp" alt="" aria-hidden width={417} height={1141} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none mx-auto h-[220px] w-auto origin-bottom md:mx-0 md:h-[clamp(260px,24vw,340px)] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />

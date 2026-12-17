@@ -2,6 +2,7 @@
 // מחשבון: הגולש עושה משהו. שלושה ערכים עם מחוון ו-+/-, וההחזר מתחלף כמו מונה. ליד: הטופס להחזר המדויק.
 // תנועה: כרטיס המחשבון והטופס נכנסים מהצדדים ונעים בעומק שונה בגלילה (פרלקס), והטופס מרחף כל הזמן בעדינות.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Mark } from "./Mark";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -92,14 +93,14 @@ export default function Calc() {
           </h2>
           {/* "בואו לבדוק...": מודגש וגדול, עם חץ בקו של האיורים שמצביע למטה אל המחשבון */}
           <p className="mt-6 flex items-end gap-3">
-            <span className="shout text-[clamp(1.6rem,1.1rem+1.4vw,2.25rem)] leading-[1.05] text-ink">{CALC.ask}</span>
+            <span className="shout text-[length:var(--t-head)] leading-[1.05] text-ink">{CALC.ask}</span>
             <svg viewBox="0 0 64 76" aria-hidden className="h-[clamp(52px,5vw,72px)] w-auto shrink-0 translate-y-[45%] text-ink [animation:bob_1.6s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M56 6C30 6 12 22 16 66" />
               <path d="M5 54l11 13 12-11" />
             </svg>
           </p>
           <div className="calc-card mt-8 rounded-[var(--r-card)] border border-hair bg-paper p-6 md:p-8">
-            <p className="text-[0.9375rem] font-bold text-ink-soft">{CALC.result}</p>
+            <p className="text-[length:var(--t-tiny)] font-bold text-ink-soft">{CALC.result}</p>
             <p className="shout num mt-2 flex items-baseline gap-2 text-[clamp(4.5rem,3rem+5vw,8rem)] leading-none text-ink">
               <Odometer value={pay} />
               <span className="text-[0.45em]">₪</span>
@@ -115,13 +116,13 @@ export default function Calc() {
                       {k.label}
                     </label>
                     <div className="flex items-center gap-2">
-                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[1.25rem] hover:border-ink" onClick={() => set(k, v[k.key] - k.step)} aria-label={`פחות ${k.label}`}>
+                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[length:var(--t-sub)] hover:border-ink" onClick={() => set(k, v[k.key] - k.step)} aria-label={`פחות ${k.label}`}>
                         −
                       </button>
                       <output htmlFor={`k-${k.key}`} className="num min-w-[9ch] text-center font-bold" dir="ltr">
                         {k.fmt(v[k.key])}
                       </output>
-                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[1.25rem] hover:border-ink" onClick={() => set(k, v[k.key] + k.step)} aria-label={`יותר ${k.label}`}>
+                      <button type="button" className="grid size-10 place-items-center rounded-full border border-hair text-[length:var(--t-sub)] hover:border-ink" onClick={() => set(k, v[k.key] + k.step)} aria-label={`יותר ${k.label}`}>
                         +
                       </button>
                     </div>
@@ -140,15 +141,15 @@ export default function Calc() {
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-[0.875rem] font-bold text-tag">{CALC.note}</p>
+            <p className="mt-6 text-[length:var(--t-tiny)] font-bold text-tag">{CALC.note}</p>
           </div>
         </div>
         <div className="calc-side md:pt-24">
           <div className="calc-float md:sticky md:top-8"><div className="calc-form rounded-[var(--r-card)] border-t-[3px] border-tag bg-paper p-6 shadow-[0_30px_60px_-36px_rgba(37,28,89,.4)]">
-            <h3 className="shout text-[2rem] leading-tight">
+            <h3 className="shout text-[length:var(--t-head)] leading-tight">
               {CALC.formTitle[0]}
               <br />
-              <span className="text-tag">{CALC.formTitle[1]}</span>
+              <Mark text={CALC.formTitle[1]} word={CALC.formMark} />
             </h3>
             <LeadForm form="calc" className="mt-5" />
           </div></div>

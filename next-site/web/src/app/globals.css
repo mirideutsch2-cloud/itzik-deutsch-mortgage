@@ -26,9 +26,13 @@
   --fg: var(--ink);
 
   --t-giant: clamp(4.5rem, 2rem + 9vw, 9rem);
+  /* סולם הגדלים הקבוע (לפי הסקיל): זעיר · גוף · משנה · כותרת קטנה · כותרת סקשן · כותרת ראשית.
+     מחוץ לסולם נשארים רק מספרים ומילים ענקיים שהם חלק מהעיצוב (25, "עוד לא", 01–05, תוצאת המחשבון, שם בפוטר) */
+  --t-hero: clamp(2.5rem, 1rem + 6vw, 5.625rem);
   --t-title: clamp(2.5rem, 1.4rem + 3.6vw, 4rem);
+  --t-head: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
   --t-sub: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --t-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --t-body: clamp(1rem, 0.9rem + 0.45vw, 1.1875rem);
   --t-tiny: 0.875rem;
 
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px;
@@ -84,7 +88,7 @@ body {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
   min-height: 56px; padding: 0 24px 0 7px; border-radius: var(--r-pill);
-  background: var(--tag); color: #fff; font-weight: 700; font-size: 1.0625rem; text-decoration: none; cursor: pointer; border: 0;
+  background: var(--tag); color: #fff; font-weight: 700; font-size: var(--t-body); text-decoration: none; cursor: pointer; border: 0;
   transition: transform var(--d-hand) var(--e-hand);
 }
 .btn::before {
@@ -138,7 +142,7 @@ body {
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills label { position: relative; cursor: pointer; flex: 1 1 auto; }
 .pills input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
-.pills span { display: block; padding: 9px 16px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: clamp(0.8125rem, 0.6rem + 0.9vw, 0.9375rem); text-align: center; white-space: nowrap; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
+.pills span { display: block; padding: 9px 16px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: var(--t-tiny); text-align: center; white-space: nowrap; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
 .pills input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--wall); }
 .pills input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
 .pills [aria-invalid="true"] span, .pills[aria-invalid="true"] span { border-color: var(--tag); }
@@ -171,7 +175,7 @@ html.dlg-lock { overflow: hidden; }
 .meta { font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
 .t1 { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 1.1; font-size: var(--t-title); }
 .t3 { font-size: var(--t-sub); font-weight: 700; }
-.t4 { font-size: 1.125rem; font-weight: 700; }
+.t4 { font-size: var(--t-body); font-weight: 700; }
 
 /* ריחוף לכל מה שלוחצים עליו */
 @media (hover: hover) and (pointer: fine) {

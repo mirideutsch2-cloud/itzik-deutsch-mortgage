@@ -66,9 +66,9 @@ export default function LeadForm({ form, title, id, className = "" }: Props) {
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className={`grid gap-3 ${className}`} aria-label={title ?? "בדיקת החזר לפני החתימה"}>
-      {title && <p className="text-[1.1875rem] font-bold leading-tight">{title}</p>}
+      {title && <p className="text-[length:var(--t-body)] font-bold leading-tight">{title}</p>}
       <fieldset className="grid gap-2">
-        <legend className="mb-2 text-[0.9375rem] font-bold">באיזה שלב אתם?</legend>
+        <legend className="mb-2 text-[length:var(--t-tiny)] font-bold">באיזה שלב אתם?</legend>
         <span className="pills" role="radiogroup" aria-invalid={!!errors.stage} aria-describedby={errors.stage ? `${uid}-ei` : undefined}>
           {STAGES.map((st, i) => (
             <label key={st}>
@@ -103,7 +103,7 @@ export default function LeadForm({ form, title, id, className = "" }: Props) {
           {errors.send}
         </p>
       )}
-      <p className="text-[0.8125rem] leading-snug text-ink-soft">
+      <p className="text-[length:var(--t-tiny)] leading-snug text-ink-soft">
         {REPLY}. {CONSENT}
       </p>
     </form>
