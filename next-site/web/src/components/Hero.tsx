@@ -40,19 +40,25 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
       <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
         <div>
-          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem]">{h.kicker}</p>
-          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
-            <span className="block">{HEADLINE[0]}</span>
-            <span className="block text-tag">{HEADLINE[1]}</span>
+          <p className="inline-block rounded-full border border-ink px-3 py-1 text-[0.875rem] font-bold md:text-[1rem] lg:hidden">{h.kicker}</p>
+          {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה */}
+          <h1 className="shout mt-3 max-w-[22ch] text-[clamp(2.4rem,1rem+5vw,3.4rem)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[clamp(3rem,0.5rem+6.4svh,6.2rem)] lg:mt-0" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
+            <span className="block lg:hidden">{HEADLINE[0]}</span>
+            <span className="block text-tag lg:hidden">{HEADLINE[1]}</span>
+            <span className="hidden lg:block">{h.kicker}</span>
           </h1>
+          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[clamp(1.125rem,0.4rem+1.6svh,1.625rem)] font-bold text-tag lg:block">
+            {HEADLINE.join(" ")}.
+          </p>
         </div>
 
-        <dl className="hidden gap-[clamp(0.75rem,2svh,1.5rem)] pt-2 text-start lg:grid">
+        {/* שלושה נתונים בשורה אחת, באותו גובה, עם קו דק ביניהם */}
+        <dl className="hidden pt-2 text-start lg:flex lg:items-stretch lg:divide-x lg:divide-hair">
           {STATS.map((s) => (
-            <div key={s.l}>
+            <div key={s.l} className="px-[clamp(1rem,1.6vw,1.75rem)] first:ps-0 last:pe-0">
               <dt className="sr-only">{s.l}</dt>
               <dd data-count className="shout text-[clamp(2rem,1rem+3svh,3.25rem)] leading-none text-ink">{s.n}</dd>
-              <dd className="mt-1 max-w-[16ch] text-[0.75rem] font-bold text-ink-soft">{s.l}</dd>
+              <dd className="mt-2 max-w-[13ch] text-[1rem] text-ink-soft">{s.l}</dd>
             </div>
           ))}
         </dl>
@@ -67,8 +73,8 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
         </div>
         {/* אנשי הקו: מאוירים בשחור-לבן עם פריט אחד בצבע המותג, עומדים ליד איציק. כל אחד זז בקצב משלו */}
         <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} data-pop data-depth="1.3" className="pointer-events-none absolute bottom-[5%] left-[3%] z-[1] h-[68%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] max-md:hidden" aria-hidden />
-        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} data-pop data-depth="0.9" className="pointer-events-none absolute bottom-[14%] left-[30%] z-[1] hidden h-[60%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block" aria-hidden />
-        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} data-pop data-depth="0.6" className="pointer-events-none absolute bottom-[22%] left-[44%] z-[1] hidden h-[52%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block" aria-hidden />
+        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} data-pop data-depth="0.9" className="pointer-events-none absolute bottom-[14%] left-[30%] z-[1] hidden h-[60%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block lg:hidden" aria-hidden />
+        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} data-pop data-depth="0.6" className="pointer-events-none absolute bottom-[22%] left-[44%] z-[1] hidden h-[52%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block lg:hidden" aria-hidden />
         <div data-card className="relative z-[2] rounded-[var(--r-card)] border border-hair bg-paper p-4 shadow-[0_40px_80px_-40px_rgba(37,28,89,.45)] md:absolute md:right-[clamp(1rem,2.5vw,2.5rem)] md:top-1/2 md:w-[440px] md:-translate-y-1/2 md:p-5">
           <LeadForm form="hero" id="hero-form" />
         </div>
