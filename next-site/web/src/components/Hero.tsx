@@ -2,7 +2,7 @@
 // הירו לפי המבנה שמירי הביאה: כותרת ענקית בשתי שורות מדורגות, לידה תווית והמשך המשפט, טור מספרים בצד,
 // ומתחת פס צילום רחב ומעוגל. הטופס יושב על הצילום, כי בדף לידים הטופס חייב להיות במסך הראשון.
 import Image from "next/image";
-import { Mark } from "./Mark";
+import { Mark, NoBreak } from "./Mark";
 import LeadForm from "./LeadForm";
 import { HEADLINE, HEADLINE_MARK, HEADLINES, SLOGAN, type Variant } from "@/lib/content";
 
@@ -46,7 +46,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
           {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה.
               גודל: 90px (כלל דף נחיתה, ~7vw), אבל לא יותר מ-6.6vw, כדי שבמסך 1280 השאלה תישאר בשתי שורות ליד שלושת הנתונים (שם יוצא ~85px) */}
           <h1 className="shout mt-3 max-w-[22ch] text-[length:var(--t-hero)] [@media(max-height:700px)]:max-md:text-[1.9rem] [@media(max-height:640px)]:md:text-[2.5rem] md:mt-4 md:text-[min(var(--t-hero),calc(0.5rem+10.5svh))] lg:mt-0 lg:text-[min(var(--t-hero),calc(0.5rem+10.5svh),6.6vw)]" data-layout-ok="Atletico line box is taller than its glyphs; lines do not touch visually">
-            <span className="block lg:hidden">{HEADLINE[0]}</span>
+            <span className="block lg:hidden"><NoBreak text={HEADLINE[0]} /></span>
             <span className="block lg:hidden"><Mark text={HEADLINE[1]} word={HEADLINE_MARK} /></span>
             <span className="hidden lg:block"><Mark text={h.kicker} word={h.mark} /></span>
           </h1>

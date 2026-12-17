@@ -147,9 +147,8 @@ export default function Calc() {
         <div className="calc-side md:pt-24">
           <div className="calc-float md:sticky md:top-8"><div className="calc-form rounded-[var(--r-card)] border-t-[3px] border-tag bg-paper p-6 shadow-[0_30px_60px_-36px_rgba(37,28,89,.4)]">
             <h3 className="shout text-[length:var(--t-head)] leading-tight">
-              {CALC.formTitle[0]}
-              <br />
-              <Mark text={CALC.formTitle[1]} word={CALC.formMark} />
+              <span className="block">{CALC.formTitle[0]}</span>
+              <span className="block"><Mark text={CALC.formTitle[1]} word={CALC.formMark} /></span>
             </h3>
             <LeadForm form="calc" className="mt-5" />
           </div></div>

@@ -84,9 +84,8 @@ export default function Final() {
         <div className="wrap relative z-[3] grid min-h-[100svh] items-center py-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] max-md:pt-[34svh]">
           <div>
             <h2 id="final-t" className="shout text-[length:var(--t-title)]">
-              {FINAL.title[0]}
-              <br />
-              <Mark text={FINAL.title[1]} word={FINAL.titleMark} />
+              <span className="block">{FINAL.title[0]}</span>
+              <span className="block"><Mark text={FINAL.title[1]} word={FINAL.titleMark} /></span>
             </h2>
             <p data-rise className="mt-5 max-w-[46ch] text-[length:var(--t-body)] leading-[1.5]">{FINAL.p1}</p>
             <p data-rise className="mt-3 max-w-[46ch] font-bold leading-[1.5]">{FINAL.p2}</p>

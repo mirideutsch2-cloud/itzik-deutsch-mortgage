@@ -14,3 +14,12 @@ export function Mark({ text, word }: { text: string; word: string }) {
     </>
   );
 }
+
+// מילה עם מקף ("יום-יומיים") לא נשברת באמצע בין שתי שורות
+export function NoBreak({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+    </>
+  );
+}

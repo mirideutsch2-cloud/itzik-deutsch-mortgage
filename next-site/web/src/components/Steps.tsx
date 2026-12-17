@@ -53,9 +53,8 @@ export default function Steps() {
             {STEPS.kick}
           </p>
           <h2 id="steps-t" className="shout mt-4 text-[length:var(--t-title)]">
-            {STEPS.title[0]}
-            <br />
-            {STEPS.title[1]}
+            <span className="block">{STEPS.title[0]}</span>
+            <span className="block">{STEPS.title[1]}</span>
           </h2>
         </div>
 

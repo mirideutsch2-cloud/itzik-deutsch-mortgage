@@ -74,6 +74,8 @@ body {
 ::selection { background: var(--ink); color: var(--wall); }
 :focus-visible { outline: 2.5px solid var(--bank); outline-offset: 3px; border-radius: 4px; }
 
+/* כותרות: שורות מאוזנות, בלי מילה בודדת בסוף (כל שורה ידנית היא span.block נפרד) */
+main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 .shout { font-family: var(--f-shout), Arial, sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: 0; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
 /* שוליים פנימיים: 50px מכל צד מהטאבלט והלאה. בנייד נשאר 16px, כי 50px היו משאירים לטקסט רק 290px ברוחב 390 */

@@ -110,9 +110,8 @@ export default function Late() {
             {LATE.kick}
           </p>
           <h2 id="late-t" className="shout mt-4 text-[length:var(--t-title)]">
-            {LATE.title[0]}
-            <br />
-            <Mark text={LATE.title[1]} word={LATE.titleMark} />
+            <span className="block">{LATE.title[0]}</span>
+            <span className="block"><Mark text={LATE.title[1]} word={LATE.titleMark} /></span>
           </h2>
           <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.p}</p>
         </div>
@@ -126,9 +125,8 @@ export default function Late() {
         <div data-rise className="mt-14 grid items-end gap-8 border-t border-hair pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
           <div>
             <h3 className="shout text-[length:var(--t-title)]">
-              {LATE.signed.t[0]}
-              <br />
-              <Mark text={LATE.signed.t[1]} word={LATE.signed.mark} />
+              <span className="block">{LATE.signed.t[0]}</span>
+              <span className="block"><Mark text={LATE.signed.t[1]} word={LATE.signed.mark} /></span>
             </h3>
             <p className="mt-5 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.signed.p}</p>
             <CtaLink className="mt-8" cta="late" />

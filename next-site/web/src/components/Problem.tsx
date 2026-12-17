@@ -64,15 +64,13 @@ export default function Problem() {
             {PROBLEM.kick}
           </p>
           <h2 id="problem-t" className="shout mt-4 text-[length:var(--t-title)] [text-wrap:balance]">
-            {PROBLEM.title[0]}
-            <br />
-            {PROBLEM.title[1]}
+            <span className="block">{PROBLEM.title[0]}</span>
+            <span className="block">{PROBLEM.title[1]}</span>
           </h2>
           <p className="mt-6 max-w-[40ch] text-[length:var(--t-body)] leading-[1.5]">{PROBLEM.p1}</p>
-          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-head)] leading-tight">
-            {PROBLEM.quote[0]}
-            <br />
-            <Mark text={PROBLEM.quote[1]} word={PROBLEM.quoteMark} />
+          <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight md:text-[length:var(--t-head)]">
+            <span className="block">{PROBLEM.quote[0]}</span>
+            <span className="block"><Mark text={PROBLEM.quote[1]} word={PROBLEM.quoteMark} /></span>
           </blockquote>
           {/* הכרטיס: הטקסט בלבד, ממורכז. התמונה של איציק עברה למעלה, מתחת לכותרת */}
           <div className="note relative mx-auto mt-10 max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper p-6 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
