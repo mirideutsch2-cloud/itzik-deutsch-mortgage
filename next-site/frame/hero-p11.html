@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פוסטר שם עם איציק בתוכו</title>
+<style>
+@font-face{font-family:"Karantina";font-weight:700;src:url(../design-system/fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:700;src:url(../design-system/fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";font-weight:400;src:url(../design-system/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:400;src:url(../design-system/fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";font-weight:700;src:url(../design-system/fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:700;src:url(../design-system/fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+:root{--wall:#F7F4EE;--ink:#251C59;--tag:#E52120;--paper:#fff;--ink-soft:#5A5677;--night:#150F3A;
+  --f-shout:"Karantina","Plex",sans-serif;--f-talk:"Plex",sans-serif;--r-pill:999px;--r-field:4px;--mx:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font:400 1.0625rem/1.55 var(--f-talk)}
+img{display:block;max-width:100%}
+
+.hero{height:100svh;min-height:640px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+/* הפוסטר */
+.poster{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 70% at 50% 100%,#FFFDF8,var(--wall) 70%)}
+.hd{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700}
+.brand img{height:30px;width:auto}
+.call{font-weight:700;color:inherit;text-decoration:none;display:flex;gap:8px;align-items:center}
+.call i{width:8px;height:8px;border-radius:50%;background:#2FA36B}
+/* השם הענקי: מאחורי איציק */
+.name{position:absolute;z-index:0;inset-inline:0;bottom:-.06em;text-align:center;white-space:nowrap;
+  font:700 min(66svh,40vw)/.78 var(--f-shout);color:var(--ink);letter-spacing:-.005em;
+  transform:translateX(calc(var(--mx)*18px));animation:nm 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nm{from{transform:translateY(30%);opacity:0}}
+.first{position:absolute;z-index:2;top:15%;inset-inline-start:calc(50% + 13vw);font:700 clamp(2.4rem,1rem + 4svh,4.2rem)/1 var(--f-shout);color:var(--tag)}
+/* איציק בתוך השם, נגמר בדיוק על הקו של הפס */
+.me{position:absolute;z-index:1;bottom:0;left:50%;height:84%;translate:-50% 0;transform:translateX(calc(var(--mx)*-8px));animation:me 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.me img{height:100%;width:auto}
+@keyframes me{from{transform:translateY(12%);opacity:0}}
+/* מטא בפינות */
+.meta{position:absolute;z-index:2;top:30%;width:15ch;font-size:.9375rem;line-height:1.45}
+.meta b{display:block;font:700 3.25rem/.9 var(--f-shout)}
+.meta.r{inset-inline-start:32px}.meta.l{inset-inline-end:32px;text-align:end}
+.meta span{color:var(--ink-soft)}
+
+/* הפס: ההצעה והטופס */
+.band{background:var(--ink);color:var(--wall);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:24px 32px 26px}
+.band h1{font:700 clamp(2.4rem,1rem + 3.6svh,3.6rem)/.9 var(--f-shout)}
+.band h1 em{font-style:normal;color:#FF5B4F}
+.band p{font-size:.9375rem;opacity:.8;margin-top:8px;max-width:42ch}
+.form{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:center}
+.form .q{grid-column:1/-1;font-size:.875rem;font-weight:700;display:flex;gap:14px;align-items:center}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.12);border-radius:var(--r-pill);padding:3px}
+.seg span{padding:4px 18px;border-radius:var(--r-pill);text-align:center}
+.seg .on{background:var(--wall);color:var(--ink)}
+.f{height:52px;border-radius:var(--r-field);background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;padding:0 14px;color:rgba(247,244,238,.6)}
+.form .f:first-of-type{grid-column:1/2;min-width:120px}
+.btn{height:52px;border-radius:var(--r-pill);background:var(--tag);color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;padding:0 24px;white-space:nowrap}
+.note{grid-column:1/-1;font-size:.8125rem;opacity:.7}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.name,.me{transform:none}}
+
+@media (max-width:820px){
+  .hero{min-height:0}
+  .hd{height:56px;padding:0 16px}.brand span{display:none}
+  .name{font-size:50vw;bottom:-.05em}
+  .first{top:auto;bottom:60%;inset-inline-start:auto;inset-inline-end:14px;font-size:2.2rem}
+  .me{height:76%}
+  .meta{display:none}
+  .band{grid-template-columns:1fr;gap:14px;padding:18px 16px 16px}
+  .band h1{font-size:2.35rem}
+  .band p{display:none}
+  .form{grid-template-columns:1fr 1fr;gap:8px}
+  .form .f:first-of-type{grid-column:auto;min-width:0}
+  .f{height:46px}
+  .btn{grid-column:1/-1;justify-content:center;height:52px}
+  .note{text-align:center}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="poster">
+    <header class="hd">
+      <a class="brand" href="#"><img src="../design-system/img/logo.svg" alt="" width="50" height="30"><span>יועץ משכנתאות</span></a>
+      <a class="call" href="#"><i></i><span dir="ltr">053-638-0004</span></a>
+    </header>
+    <p class="name" aria-hidden="true">דייטש</p>
+    <p class="first" aria-hidden="true">איציק</p>
+    <figure class="me"><img src="../design-system/img/itzik-cut.webp" alt="איציק דייטש, יועץ משכנתאות"></figure>
+    <p class="meta r"><b>25</b><span>שנות ניסיון בתיקי משכנתא</span></p>
+    <p class="meta l"><b>כל</b><span>הבנקים, מול מקום אחד</span></p>
+  </div>
+  <div class="band">
+    <div>
+      <h1>מצאתם דירה ולא בטוחים שתעמדו <em>בהחזר?</em></h1>
+      <p>לפני שחותמים על החוזה, כדאי לדעת בוודאות איזה החזר חודשי תוכלו לעמוד בו לאורך זמן.</p>
+    </div>
+    <div class="form">
+      <p class="q">יש לכם הכנסה קבועה? <span class="seg"><span class="on">כן</span><span>לא</span></span></p>
+      <span class="f">שם</span><span class="f">טלפון</span>
+      <span class="btn">איציק, אשמח שתחזור אליי ←</span>
+      <p class="note">אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים)</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var h=document.getElementById('hero');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+h.addEventListener('pointermove',function(e){h.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3))})})();
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מערכת העיצוב · איציק דייטש</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Karantina";font-weight:700;font-display:swap;src:url(fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:700;font-display:swap;src:url(fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20AA}
+@font-face{font-family:"Plex";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Plex";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20AA}
+
+:root{
+  /* 3 הצבעים הראשיים: 60 / 30 / 10 */
+  --wall:#F7F4EE;      /* קיר לבן · רקע · 60% */
+  --ink:#251C59;       /* דיו חוזה · טקסט וכותרות · 30% */
+  --tag:#E52120;       /* התגית האדומה · כפתור ראשי והדגשה · 10% */
+  /* פלטה מורחבת */
+  --paper:#FFFFFF;     /* דף · כרטיסים ושדות */
+  --ink-soft:#5A5677;  /* עיפרון · טקסט משני */
+  --bank:#2453A6;      /* כחול בנק · אייקונים, קישורים, פוקוס */
+  --oak:#E9DFCF;       /* פרקט · אזורי מנוחה, קווים */
+  --brass:#9A7B2E;     /* פליז · פרטים קטנים בלבד */
+  --night:#150F3A;     /* לילה · פוטר ואזור אחד כהה לכל היותר */
+  --tag-d:#C4161A;     /* התגית בלחיצה */
+  /* פונטים (זמניים עד שיגיעו הקבצים מפונטשוק) */
+  --f-shout:"Karantina","Plex",system-ui,sans-serif;
+  --f-talk:"Plex",system-ui,sans-serif;
+  /* 5 גדלים */
+  --t-giant:clamp(4.5rem,2rem + 9vw,9rem);
+  --t-title:clamp(2.5rem,1.4rem + 3.6vw,4rem);
+  --t-sub:clamp(1.25rem,1.1rem + .5vw,1.5rem);
+  --t-body:clamp(1.0625rem,1rem + .2vw,1.1875rem);
+  --t-tiny:.875rem;
+  /* רווחים קבועים: אין בערך */
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+  /* פינות לפי תפקיד */
+  --r-pill:999px;--r-card:16px;--r-img:12px;--r-field:4px;
+  /* קו וצל */
+  --line:1px solid #E3DCCF;
+  --shadow:0 1px 2px rgba(37,28,89,.06),0 12px 32px -12px rgba(37,28,89,.18);
+  /* תנועה */
+  --e-breath:cubic-bezier(.2,.7,.2,1);  --d-breath:640ms;
+  --e-hand:cubic-bezier(.3,0,.2,1);     --d-hand:220ms;
+}
+@media (prefers-reduced-motion:reduce){:root{--d-breath:0ms;--d-hand:0ms}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:400 var(--t-body)/1.6 var(--f-talk);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--bank)}
+:focus-visible{outline:2px solid var(--bank);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-shout);font-weight:700;line-height:.95;letter-spacing:0}
+.giant{font:700 var(--t-giant)/.85 var(--f-shout)}
+.title{font-size:var(--t-title)}
+.sub{font:700 var(--t-sub)/1.35 var(--f-talk)}
+.tiny{font-size:var(--t-tiny);line-height:1.5;color:var(--ink-soft)}
+.red,.post.b em{color:var(--tag);white-space:nowrap}
+
+/* ניווט */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:blur(10px);border-bottom:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:var(--s3);height:64px}
+.nav img{height:34px;width:auto}
+.nav ol{display:flex;gap:var(--s2);list-style:none;overflow-x:auto;scrollbar-width:none;font-size:var(--t-tiny);font-weight:700}
+.nav ol::-webkit-scrollbar{display:none}
+.nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0}
+.nav a span{color:var(--tag);margin-left:4px}
+
+/* פתיחה */
+.open{padding:var(--s6) 0 var(--s5);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s4);align-items:end}
+.open p{max-width:34ch;margin-top:var(--s3)}
+.open .note{margin-top:var(--s3);display:inline-flex;gap:8px;align-items:center;background:var(--paper);border:var(--line);border-radius:var(--r-pill);padding:6px 14px;font-size:var(--t-tiny)}
+.open figure{border-radius:var(--r-img);overflow:hidden;aspect-ratio:4/5;max-height:520px}
+.open figure img{width:100%;height:100%;object-fit:cover}
+
+/* שכבה */
+.layer{padding:var(--s6) 0;border-top:var(--line)}
+.layer__head{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:baseline;margin-bottom:var(--s5)}
+.layer__n{font:700 var(--t-title)/1 var(--f-shout);color:var(--tag)}
+.layer__head h2{font-size:var(--t-title)}
+.layer__head p{grid-column:2;max-width:56ch;color:var(--ink-soft);margin-top:var(--s1)}
+.rest{background:var(--oak)}
+
+/* 1 הסמל */
+.mark{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s4)}
+.mark__stage{background:var(--paper);border-radius:var(--r-card);display:grid;place-items:center;padding:var(--s5);position:relative;min-height:340px}
+.mark__stage img{width:min(320px,70%)}
+.mark__stage .air{position:absolute;inset:var(--s4);border:1px dashed rgba(36,83,166,.45);border-radius:8px;pointer-events:none}
+.mark__stage .air b{position:absolute;top:-10px;right:12px;background:var(--paper);padding:0 6px;font-size:12px;color:var(--bank)}
+.mark__vars{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.mark__vars div{border-radius:var(--r-card);display:grid;place-items:center;aspect-ratio:1.4;padding:var(--s3)}
+.mark__vars img{width:80%}
+.donts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
+.donts figure{background:var(--paper);border-radius:var(--r-card);padding:var(--s3);text-align:center}
+.donts .box{height:90px;display:grid;place-items:center;overflow:hidden;position:relative}
+.donts img{width:120px}
+.donts figcaption{margin-top:var(--s2);font-size:var(--t-tiny);font-weight:700}
+.donts figcaption::before{content:"✕ ";color:var(--tag)}
+
+/* 2 צבעים */
+.sw-main{display:grid;grid-template-columns:6fr 3fr 1.4fr;gap:var(--s2);min-height:300px}
+.sw{border-radius:var(--r-card);padding:var(--s3);display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:0;text-align:right;font:inherit;transition:transform var(--d-hand) var(--e-hand)}
+.sw:hover{transform:translateY(-3px)}
+.sw b{font:700 var(--t-sub)/1.2 var(--f-talk)}
+.sw code{font-size:var(--t-tiny);opacity:.85;margin-top:4px;direction:ltr;text-align:right}
+.sw small{font-size:var(--t-tiny);margin-top:var(--s1);opacity:.9}
+.sw-more{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2);margin-top:var(--s2)}
+.sw-more .sw{min-height:150px;padding:var(--s2)}
+.sw-more .sw b{font-size:1rem}
+.pairs{margin-top:var(--s5);width:100%;border-collapse:collapse;background:var(--paper);border-radius:var(--r-card);overflow:hidden;font-size:var(--t-tiny)}
+.pairs th,.pairs td{padding:12px 14px;text-align:right;border-bottom:var(--line)}
+.pairs td.s{font-weight:700;font-size:1rem}
+.pairs .ok{color:#1D7A3E;font-weight:700}.pairs .mid{color:#8A5A00;font-weight:700}.pairs .no{color:var(--tag);font-weight:700}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--ink);color:var(--wall);padding:10px 18px;border-radius:var(--r-pill);font-size:var(--t-tiny);opacity:0;transition:opacity var(--d-hand);pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+/* 3 פונטים */
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.font-card{background:var(--paper);border-radius:var(--r-card);padding:var(--s4)}
+.font-card .role{font-size:var(--t-tiny);font-weight:700;color:var(--bank)}
+.font-card .demo{margin:var(--s2) 0}
+.font-card .abc{font-size:1.25rem;letter-spacing:.04em;color:var(--ink-soft);word-break:break-all}
+.scale{margin-top:var(--s5);display:grid;gap:var(--s3)}
+.scale div{display:grid;grid-template-columns:120px 1fr;gap:var(--s3);align-items:baseline;border-bottom:var(--line);padding-bottom:var(--s2)}
+.scale span{font-size:var(--t-tiny);font-weight:700;color:var(--ink-soft)}
+.tmp{display:inline-block;background:#FFF1D6;color:#7A4B00;border-radius:var(--r-pill);padding:4px 12px;font-size:var(--t-tiny);font-weight:700;margin-bottom:var(--s3)}
+
+/* 4 אייקונים */
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s2)}
+.icons figure{background:var(--paper);border-radius:var(--r-card);padding:var(--s3) var(--s2);text-align:center}
+.icons svg{width:40px;height:40px;stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-inline:auto}
+.icons figure:hover svg{stroke:var(--bank)}
+.icons figcaption{font-size:var(--t-tiny);margin-top:var(--s1)}
+
+/* 5 תמונות */
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.pics figure{border-radius:var(--r-img);overflow:hidden;position:relative}
+.pics img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.pics figcaption{position:absolute;bottom:10px;right:10px;background:rgba(247,244,238,.94);border-radius:var(--r-pill);padding:4px 12px;font-size:12px;font-weight:700}
+.pics-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s3)}
+.pics-rules div{background:var(--paper);border-radius:var(--r-card);padding:var(--s3)}
+.pics-rules b{display:block;font:700 var(--t-sub)/1.2 var(--f-talk);margin-bottom:6px}
+.itzik{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s2);margin-top:var(--s4)}
+.itzik figure{border-radius:var(--r-img);overflow:hidden;position:relative;background:var(--oak)}
+.itzik img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.itzik figure.cut{background:linear-gradient(180deg,var(--wall),var(--oak))}
+.itzik figure.cut img{object-fit:contain;object-position:bottom}
+
+/* 6 רכיבים */
+.comps{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.panel{background:var(--paper);border-radius:var(--r-card);padding:var(--s4)}
+.panel h3{font:700 var(--t-sub)/1.2 var(--f-talk);margin-bottom:var(--s3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.btn{--x:50%;--y:50%;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--r-pill);border:0;background:var(--tag);color:#fff;font:700 1.0625rem/1 var(--f-talk);cursor:pointer;text-decoration:none;transition:transform var(--d-hand) var(--e-hand)}
+.btn::before{content:"";position:absolute;z-index:-1;left:var(--x);top:var(--y);width:0;height:0;border-radius:50%;background:var(--tag-d);translate:-50% -50%;transition:width var(--d-breath) var(--e-breath),height var(--d-breath) var(--e-breath)}
+.btn:hover::before{width:520px;height:520px}
+.btn .arr{display:inline-block;transition:translate var(--d-hand) var(--e-hand)}
+.btn:hover .arr{translate:-5px 0}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{background:#D9D4E8;color:#7C7896;cursor:not-allowed}
+.btn[disabled]::before{display:none}
+.btn.is-focus{outline:2px solid var(--bank);outline-offset:3px}
+.btn.is-hover::before{width:520px;height:520px}
+.btn.is-press{transform:scale(.97)}
+.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:var(--r-card);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 1rem/1 var(--f-talk);cursor:pointer;transition:background var(--d-hand) var(--e-hand),color var(--d-hand)}
+.btn2:hover{background:var(--ink);color:var(--wall)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-pill);background:var(--wall);border:var(--line);font-size:var(--t-tiny);font-weight:700}
+.chip svg{width:18px;height:18px;stroke:var(--bank);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.step{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:start;padding:var(--s3);border-radius:var(--r-card);background:var(--wall);border:var(--line);transition:transform var(--d-hand) var(--e-hand),box-shadow var(--d-hand)}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.step b.n{font:700 2.5rem/.8 var(--f-shout);color:var(--tag)}
+.step h4{font:700 var(--t-sub)/1.2 var(--f-talk)}
+.step p{font-size:1rem;color:var(--ink-soft);margin-top:4px}
+.field{display:grid;gap:6px;margin-bottom:var(--s2)}
+.field label{font-size:var(--t-tiny);font-weight:700}
+.field input{width:100%;min-width:0;height:52px;border-radius:var(--r-field);border:1.5px solid #CFC8DE;background:var(--paper);padding:0 14px;font:400 1.0625rem var(--f-talk);color:var(--ink);transition:border-color var(--d-hand)}
+.field input:focus{outline:0;border-color:var(--bank);box-shadow:0 0 0 3px rgba(36,83,166,.15)}
+.field.err input{border-color:var(--tag)}
+.field .msg{font-size:var(--t-tiny);color:var(--tag);font-weight:700}
+.field input:disabled{background:#EFEDF3;color:#8D89A3}
+.radio{display:flex;gap:var(--s1)}
+.radio label{flex:1}
+.radio label{position:relative}
+.field .radio input{position:absolute;opacity:0;width:1px;height:1px;inset:0}
+.radio span{display:grid;place-items:center;height:48px;border-radius:var(--r-field);border:1.5px solid #CFC8DE;font-weight:700;cursor:pointer;background:var(--paper)}
+.radio input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--wall)}
+.radio input:focus-visible+span{outline:2px solid var(--bank);outline-offset:2px}
+.states{display:grid;grid-template-columns:repeat(5,auto);gap:var(--s2);justify-content:start;align-items:center}
+.states small{display:block;font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center}
+
+/* 7 חוקים */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.rules>*,.comps>*,.fonts>*,.mark>*,.open>*{min-width:0}
+.states>div{min-width:0}
+.states .btn{padding:0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--t-tiny)}
+.tbl th,.tbl td{text-align:right;padding:10px 8px;border-bottom:var(--line)}
+.tbl th{color:var(--ink-soft)}
+.radii{display:flex;gap:var(--s2);flex-wrap:wrap}
+.radii div{width:96px;height:72px;background:var(--wall);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700;text-align:center}
+.spaces div{display:flex;align-items:center;gap:var(--s2);margin-bottom:8px;font-size:var(--t-tiny)}
+.spaces i{display:block;height:14px;background:var(--bank);border-radius:2px}
+.curves{display:grid;gap:var(--s2)}
+.curve{display:grid;grid-template-columns:110px 1fr;gap:var(--s2);align-items:center;font-size:var(--t-tiny)}
+.track{height:36px;background:var(--wall);border-radius:var(--r-pill);position:relative;overflow:hidden}
+.track i{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--tag)}
+.curve.play .track i{animation:run 1.6s infinite alternate}
+.c-breath i{animation-timing-function:var(--e-breath)!important}
+.c-hand i{animation-timing-function:var(--e-hand)!important;animation-duration:.5s!important}
+.c-film i{animation-timing-function:linear!important}
+@keyframes run{to{right:calc(100% - 30px)}}
+@media (prefers-reduced-motion:reduce){.curve .track i{animation:none!important}}
+.mobile ol{padding-right:20px;display:grid;gap:8px}
+.code{grid-column:1/-1;position:relative}
+.code pre{background:var(--night);color:#E8E4FF;border-radius:var(--r-card);padding:var(--s4) var(--s3);overflow:auto;direction:ltr;text-align:left;font:13px/1.6 ui-monospace,Menlo,monospace;max-height:520px}
+.code__head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+.code .btn2{background:var(--wall)}
+
+/* 8 קול */
+.voice{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+.pair{background:var(--paper);border-radius:var(--r-card);padding:var(--s3);display:grid;gap:var(--s2)}
+.pair small{font-weight:700;color:var(--ink-soft);font-size:12px}
+.pair .yes{border-right:3px solid #1D7A3E;padding-right:12px}
+.pair .no{border-right:3px solid var(--tag);padding-right:12px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(229,33,32,.5)}
+
+/* 9 סדרה */
+.series-bar{display:flex;gap:var(--s1);flex-wrap:wrap;margin-bottom:var(--s3)}
+.series-bar button{border:var(--line);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;font:700 var(--t-tiny) var(--f-talk);color:var(--ink);cursor:pointer}
+.series-bar button[aria-pressed=true]{background:var(--ink);color:var(--wall);border-color:var(--ink)}
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);align-items:start}
+.post{aspect-ratio:4/5;border-radius:var(--r-card);overflow:hidden;position:relative;background:var(--wall);box-shadow:var(--shadow)}
+.post img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--d-breath) var(--e-breath)}
+.post .txt{position:absolute;inset:auto 0 0 0;padding:var(--s3);background:linear-gradient(0deg,var(--wall) 55%,rgba(247,244,238,0))}
+.post .txt h3{font-size:2.6rem}
+.post .txt p{font-size:.95rem;margin-top:6px}
+.post .logo{position:absolute;top:16px;right:16px;width:64px;background:rgba(247,244,238,.92);border-radius:8px;padding:6px}
+.post.b{background:var(--ink);color:var(--wall)}
+.post.b .txt{inset:0;display:flex;flex-direction:column;justify-content:center;background:none;padding:var(--s4)}
+.post.b .txt h3{font-size:3.6rem}
+.post.b .txt h3 em{color:var(--tag);font-style:normal}
+.post.c .txt{top:0;bottom:auto;background:linear-gradient(180deg,var(--wall) 55%,rgba(247,244,238,0))}
+.ad{grid-column:span 2;aspect-ratio:1.91/1;border-radius:var(--r-card);overflow:hidden;position:relative;box-shadow:var(--shadow);background:var(--wall)}
+.ad img.ph{position:absolute;inset:0;width:62%;height:100%;object-fit:cover;left:0;right:auto}
+.ad .txt{position:absolute;inset:0 0 0 auto;width:42%;padding:var(--s4) var(--s3);display:flex;flex-direction:column;justify-content:center;gap:var(--s2);background:var(--wall)}
+.ad .txt h3{font-size:2.8rem}
+.card{aspect-ratio:1.75;border-radius:10px;background:var(--paper);box-shadow:var(--shadow);padding:var(--s3);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--tag)}
+.card img{width:90px}
+.card b{font-size:1.1rem}
+.card span{font-size:var(--t-tiny);color:var(--ink-soft);direction:ltr;text-align:right}
+.series-cap{font-size:var(--t-tiny);color:var(--ink-soft);margin-top:var(--s1);text-align:center}
+
+footer{background:var(--night);color:#C9C6E6;padding:var(--s5) 0;font-size:var(--t-tiny)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+/* טלפון */
+@media (max-width:820px){
+  .open,.mark,.fonts,.comps,.rules,.voice{grid-template-columns:1fr}
+  .open{padding-top:var(--s5)}
+  .open figure{aspect-ratio:16/10}
+  .layer{padding:var(--s5) 0}
+  .layer__head{grid-template-columns:1fr;gap:var(--s1);margin-bottom:var(--s4)}
+  .layer__head p{grid-column:1}
+  .sw-main{grid-template-columns:1fr;min-height:0}
+  .sw-main .sw{min-height:120px}
+  .sw-more{grid-template-columns:repeat(2,1fr)}
+  .donts{grid-template-columns:1fr}
+  .icons{grid-template-columns:repeat(3,1fr)}
+  .pics,.itzik{grid-template-columns:1fr 1fr}
+  .pics-rules{grid-template-columns:1fr 1fr}
+  .series{grid-template-columns:1fr}
+  .ad{grid-column:auto;aspect-ratio:auto;min-height:420px}
+  .ad img.ph{width:100%;height:55%}
+  .ad .txt{inset:auto 0 0 0;width:100%;height:auto}
+  .states{grid-template-columns:repeat(2,auto)}
+  .scale div{grid-template-columns:1fr;gap:4px}
+  .pairs th:nth-child(3),.pairs td:nth-child(3){display:none}
+  .panel{padding:var(--s3)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="שכבות">
+  <div class="wrap">
+    <img src="img/logo.svg" alt="איציק דייטש" width="56" height="34">
+    <ol>
+      <li><a href="#l1"><span>1</span>סמל</a></li>
+      <li><a href="#l2"><span>2</span>צבעים</a></li>
+      <li><a href="#l3"><span>3</span>פונטים</a></li>
+      <li><a href="#l4"><span>4</span>אייקונים</a></li>
+      <li><a href="#l5"><span>5</span>תמונות</a></li>
+      <li><a href="#l6"><span>6</span>רכיבים</a></li>
+      <li><a href="#l7"><span>7</span>חוקים</a></li>
+      <li><a href="#l8"><span>8</span>קול</a></li>
+      <li><a href="#l9"><span>9</span>סדרה</a></li>
+    </ol>
+  </div>
+</nav>
+
+<header class="wrap open">
+  <div>
+    <h1 class="giant">דירה בהירה,<br>מפתח <span class="red">אחד</span> אדום.</h1>
+    <p class="sub">מערכת העיצוב של איציק דייטש, יועץ משכנתאות. כל מה שנבנה מעכשיו נבנה מהעמוד הזה.</p>
+    <span class="note">דף נחיתה לממומן · רמת טירוף 2 · גרסה 1 · 15.12.2026</span>
+  </div>
+  <figure><img src="img/f6.webp" alt="יד מחזיקה מפתח עם תגית אדומה מול דלת פתוחה לדירה מוארת" width="1200" height="672"></figure>
+</header>
+
+<!-- 1 -->
+<section class="layer" id="l1">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">01</span><h2>הסמל</h2><p>שני מעוינים כחולים ונקודה אדומה אחת. המעוין הוא הבית, והאדום הוא הרגע שבו מקבלים את המפתח. נותנים לו מקום לנשום.</p></div>
+    <div class="mark">
+      <div class="mark__stage"><span class="air"><b>מרווח נשימה: גובה המעוין הקטן מכל צד</b></span><img src="img/logo.svg" alt="הלוגו של איציק דייטש" width="307" height="186"></div>
+      <div class="mark__vars">
+        <div style="background:var(--wall)"><img src="img/logo.svg" alt="" width="307" height="186"></div>
+        <div style="background:var(--paper)"><img src="img/logo.svg" alt="" width="307" height="186"></div>
+        <div style="background:var(--oak)"><img src="img/logo.svg" alt="" width="307" height="186"></div>
+        <div style="background:var(--night)"><img src="img/logo.svg" alt="" width="307" height="186" style="filter:brightness(0) invert(1)"></div>
+      </div>
+    </div>
+    <div class="donts">
+      <figure><div class="box"><img src="img/logo.svg" alt="" style="transform:scaleX(1.6)"></div><figcaption>לא מותחים</figcaption></figure>
+      <figure><div class="box"><img src="img/logo.svg" alt="" style="filter:hue-rotate(140deg)"></div><figcaption>לא מחליפים צבע</figcaption></figure>
+      <figure><div class="box"><img src="img/logo.svg" alt="" style="clip-path:inset(0 0 0 45%)"></div><figcaption>לא מורידים חלק</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="layer rest" id="l2">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">02</span><h2>הצבעים</h2><p>כל צבע כאן לקוח מהיום שבו מקבלים מפתח: הקיר של הדירה, הדיו על החוזה והתגית על המפתח. האדום רק לכפתור הראשי ולמילה אחת שחייבים לראות. לחיצה על צבע מעתיקה את הקוד.</p></div>
+    <div class="sw-main">
+      <button class="sw" data-c="#F7F4EE" style="background:var(--wall);color:var(--ink);border:var(--line)"><b>קיר לבן</b><code>#F7F4EE</code><small>60% · הרקע של כל הדף</small></button>
+      <button class="sw" data-c="#251C59" style="background:var(--ink);color:var(--wall)"><b>דיו חוזה</b><code>#251C59</code><small>30% · כותרות, טקסט, אזור כהה אחד</small></button>
+      <button class="sw" data-c="#E52120" style="background:var(--tag);color:#fff"><b>התגית</b><code>#E52120</code><small>10% · כפתור ראשי</small></button>
+    </div>
+    <div class="sw-more">
+      <button class="sw" data-c="#FFFFFF" style="background:#fff;color:var(--ink)"><b>דף</b><code>#FFFFFF</code><small>כרטיסים ושדות</small></button>
+      <button class="sw" data-c="#5A5677" style="background:#5A5677;color:#fff"><b>עיפרון</b><code>#5A5677</code><small>טקסט משני</small></button>
+      <button class="sw" data-c="#2453A6" style="background:#2453A6;color:#fff"><b>כחול בנק</b><code>#2453A6</code><small>אייקונים, פוקוס</small></button>
+      <button class="sw" data-c="#E9DFCF" style="background:#E9DFCF;color:var(--ink)"><b>פרקט</b><code>#E9DFCF</code><small>אזורי מנוחה</small></button>
+      <button class="sw" data-c="#9A7B2E" style="background:#9A7B2E;color:#fff"><b>פליז</b><code>#9A7B2E</code><small>פרט קטן בלבד</small></button>
+      <button class="sw" data-c="#150F3A" style="background:#150F3A;color:#fff"><b>לילה</b><code>#150F3A</code><small>פוטר בלבד</small></button>
+    </div>
+    <table class="pairs" id="pairs"><thead><tr><th>טקסט על רקע</th><th>דוגמה</th><th>ניגודיות</th><th>AA</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="layer" id="l3">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">03</span><h2>הפונטים</h2><p>אחד צועק ואחד מדבר. אין שלישי: כתב יד וטוש לא נכנסים לדף של איציק.</p></div>
+    <span class="tmp">זמני: הפונטים יוחלפו בפונטים מפונטשוק ברגע שיגיעו הקבצים</span>
+    <div class="fonts">
+      <div class="font-card"><span class="role">צועק · כותרות ומספרים גדולים · Karantina 700</span><p class="demo giant" style="font-size:clamp(3.5rem,2rem + 4vw,5.5rem)">לפעמים התשובה הנכונה היא <span class="red">עוד לא</span></p><p class="abc" style="font-family:var(--f-shout);font-size:2rem">אבגדהוזחטיכלמנסעפצקרשת 0123456789</p></div>
+      <div class="font-card"><span class="role">מדבר · כל הטקסט, כפתורים ושדות · IBM Plex Sans Hebrew 400/700</span><p class="demo sub">אני מגיש את התיק לכל הבנקים, עד שמתקבל אישור עקרוני עם ההצעה הטובה ביותר.</p><p class="abc">אבגדהוזחטיכלמנסעפצקרשת<br>0123456789 ₪ %</p></div>
+    </div>
+    <div class="scale">
+      <div><span>ענק · 72-144</span><p class="giant" style="font-size:var(--t-giant)">25</p></div>
+      <div><span>כותרת · 40-64</span><p class="title" style="font-family:var(--f-shout)">החתימה מתקרבת</p></div>
+      <div><span>משנה · 20-24</span><p class="sub">מצאתם דירה ולא בטוחים שתעמדו בהחזר?</p></div>
+      <div><span>טקסט · 17-19</span><p>שיחה קצרה בטלפון, שבה אני מבין מה אתם צריכים ובאיזה שלב אתם נמצאים.</p></div>
+      <div><span>פצפון · 14</span><p class="tiny">אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="layer rest" id="l4">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">04</span><h2>האייקונים</h2><p>קו אחד של 1.5 פיקסל, פינות מעוגלות כמו המעוין בלוגו, בלי מילוי. כחול דיו כברירת מחדל, כחול בנק כשעוברים עליהם.</p></div>
+    <div class="icons">
+      <figure><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><figcaption>שיחה</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><figcaption>מסמכים</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg><figcaption>מחשבון</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg><figcaption>בנק</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg><figcaption>מפתח</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M12 3 3 11.5h2.5V20a1 1 0 0 0 1 1H10v-5h4v5h3.5a1 1 0 0 0 1-1v-8.5H21z"/></svg><figcaption>בית</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><figcaption>24 שעות</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><figcaption>וואטסאפ</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><figcaption>אישור עקרוני</figcaption></figure>
+      <figure><svg viewBox="0 0 24 24"><path d="M3 12h4l3-3 3 2 4-4h4"/><path d="M3 20h18M7 20v-5M12 20v-7M17 20v-9"/></svg><figcaption>החזר חודשי</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="layer" id="l5">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">05</span><h2>התמונות</h2><p>אותה דירה, אותו שולחן, אותו אור בוקר מימין. רק ידיים, בלי פנים. התגית האדומה היא האדום היחיד בפריים, והיא עוברת מתמונה לתמונה.</p></div>
+    <div class="pics">
+      <figure><img src="img/f1.webp" alt="יד מרימה טלפון ליד המפתחות" width="1200" height="672"><figcaption>1 · שיחת היכרות</figcaption></figure>
+      <figure><img src="img/f2.webp" alt="תיקייה פתוחה עם מסמכים" width="1200" height="672"><figcaption>2 · מסמכים</figcaption></figure>
+      <figure><img src="img/f3.webp" alt="ידיים, מחשבון וגרף" width="1200" height="672"><figcaption>3 · פגישת ייעוץ</figcaption></figure>
+      <figure><img src="img/f4.webp" alt="תיק סגור ומסודר" width="1200" height="672"><figcaption>4 · מול הבנקים</figcaption></figure>
+      <figure><img src="img/f5.webp" alt="המפתח עובר מיד ליד" width="1200" height="672"><figcaption>5 · עד הסוף</figcaption></figure>
+      <figure><img src="img/f6.webp" alt="מפתח מול דלת פתוחה" width="1200" height="672"><figcaption>6 · הבית</figcaption></figure>
+    </div>
+    <div class="pics-rules">
+      <div><b>זווית</b>גובה השולחן, עומק שדה רדוד.</div>
+      <div><b>אור</b>בוקר רך מימין, צללים ארוכים על העץ.</div>
+      <div><b>חיתוך</b>16:9 לסרט, 4:5 לפוסט. הפוקוס לא מאחורי הטקסט.</div>
+      <div><b>במסגרת</b>פינה 12px, בלי מסגרת ובלי צל.</div>
+    </div>
+    <div class="itzik">
+      <figure class="cut"><img src="img/itzik-cut.webp" alt="איציק דייטש, ידיים שלובות" width="900" height="1200"></figure>
+      <figure><img src="img/itzik-side.webp" alt="איציק דייטש עומד בדירה בהירה" width="900" height="1200"></figure>
+      <figure><img src="img/itzik-head.webp" alt="איציק דייטש מחייך" width="600" height="600" style="aspect-ratio:3/4"></figure>
+    </div>
+    <p class="tiny" style="margin-top:var(--s2)">איציק תמיד מהתמונה האמיתית שלו, אף פעם לא מיוצר. חתוך מהרקע בהירו, באור הדירה בסקשן "עוד לא", ותמונת פנים ליד הטופס ובדף התודה.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="layer rest" id="l6">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">06</span><h2>הרכיבים</h2><p>הכל כאן עובד: עוברים, לוחצים, מקלידים. גלולה אדומה יש רק אחת בכל מסך.</p></div>
+    <div class="comps">
+      <div class="panel">
+        <h3>כפתורים וצ'יפים</h3>
+        <div class="row"><a class="btn" href="#l6" data-follow>איציק, אשמח שתחזור אליי <span class="arr">←</span></a><button class="btn2">איך זה עובד</button></div>
+        <div class="row" style="margin-top:var(--s3)">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg>מול כל הבנקים</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>גב של 25 שנות ניסיון</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>השיחה הראשונה עליי</span>
+        </div>
+        <h3 style="margin-top:var(--s4)">כרטיס שלב</h3>
+        <div class="step"><b class="n">4</b><div><h4>מול הבנקים</h4><p>אני מגיש את התיק לכל הבנקים, עד שמתקבל אישור עקרוני עם ההצעה הטובה ביותר.</p></div></div>
+      </div>
+      <form class="panel" novalidate id="demoForm">
+        <h3>הטופס</h3>
+        <div class="field"><label for="n">שם</label><input id="n" autocomplete="name" placeholder="ישראל ישראלי"></div>
+        <div class="field" id="pf"><label for="p">טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-000-0000"><span class="msg" hidden>חסר מספר טלפון, כדי שאוכל לחזור אליכם</span></div>
+        <div class="field"><span style="font-size:var(--t-tiny);font-weight:700">יש לכם הכנסה קבועה?</span>
+          <div class="radio"><label><input type="radio" name="inc" checked><span>כן</span></label><label><input type="radio" name="inc"><span>לא</span></label></div></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center" data-follow>איציק, אשמח שתחזור אליי <span class="arr">←</span></button>
+        <p class="tiny" style="margin-top:var(--s1);text-align:center">אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים)</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="layer" id="l7">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">07</span><h2>החוקים</h2><p>מספרים קבועים, בלי "בערך". מה שלא כתוב כאן לא נכנס לאתר.</p></div>
+    <div class="rules">
+      <div class="panel">
+        <h3>סולם הטקסט</h3>
+        <table class="tbl"><thead><tr><th>שם</th><th>דסקטופ</th><th>טלפון</th><th>משקל</th><th>שורה</th></tr></thead><tbody>
+          <tr><td>ענק</td><td>144</td><td>72</td><td>700 צועק</td><td>0.85</td></tr>
+          <tr><td>כותרת</td><td>64</td><td>40</td><td>700 צועק</td><td>0.95</td></tr>
+          <tr><td>משנה</td><td>24</td><td>20</td><td>700 מדבר</td><td>1.35</td></tr>
+          <tr><td>טקסט</td><td>19</td><td>17</td><td>400 מדבר</td><td>1.6</td></tr>
+          <tr><td>פצפון</td><td>14</td><td>14</td><td>400/700</td><td>1.5</td></tr>
+        </tbody></table>
+      </div>
+      <div class="panel">
+        <h3>פינות לפי תפקיד</h3>
+        <div class="radii"><div style="border-radius:999px">כפתור ראשי, צ'יפ<br>גלולה</div><div style="border-radius:16px">כרטיס<br>16</div><div style="border-radius:12px">תמונה<br>12</div><div style="border-radius:4px">שדה<br>4</div></div>
+        <h3 style="margin-top:var(--s4)">רווחים קבועים</h3>
+        <div class="spaces"><div><i style="width:8px"></i>8 · בתוך רכיב</div><div><i style="width:16px"></i>16 · בין פריטים</div><div><i style="width:24px"></i>24 · ריפוד כרטיס</div><div><i style="width:40px"></i>40 · בין בלוקים</div><div><i style="width:64px"></i>64 · בין אזורים בטלפון</div><div><i style="width:104px"></i>104 · בין אזורים בדסקטופ</div></div>
+      </div>
+      <div class="panel">
+        <h3>מצבים</h3>
+        <div class="states">
+          <div><span class="btn">שליחה <span class="arr">←</span></span><small>רגיל</small></div>
+          <div><span class="btn is-hover">שליחה <span class="arr">←</span></span><small>ריחוף</small></div>
+          <div><span class="btn is-press">שליחה <span class="arr">←</span></span><small>לחיצה</small></div>
+          <div><span class="btn is-focus">שליחה <span class="arr">←</span></span><small>פוקוס מקלדת</small></div>
+          <div><button class="btn" disabled>שליחה</button><small>לא זמין</small></div>
+        </div>
+        <div class="states" style="grid-template-columns:repeat(2,1fr);margin-top:var(--s3)">
+          <div class="field"><input value="" placeholder="רגיל"><small>רגיל</small></div>
+          <div class="field"><input value="053-638" style="border-color:var(--bank);box-shadow:0 0 0 3px rgba(36,83,166,.15)"><small>בהקלדה</small></div>
+          <div class="field err"><input value=""><span class="msg">חסר מספר טלפון, כדי שאוכל לחזור אליכם</span><small>שגיאה</small></div>
+          <div class="field"><input disabled value="שולח לאיציק..."><small>לא זמין</small></div>
+        </div>
+        <h3 style="margin-top:var(--s4)">קווים וצללים</h3>
+        <p class="tiny">קו של פיקסל בצבע פרקט כהה מפריד בין אזורים. צל רק לכרטיס שמרימים בריחוף ולפריטי הסדרה. אין זוהר על שום דבר.</p>
+      </div>
+      <div class="panel">
+        <h3>תנועה</h3>
+        <div class="curves" id="curves">
+          <div class="curve c-breath"><span><b>נשימה</b><br>640ms · כניסה ומילוי</span><div class="track"><i></i></div></div>
+          <div class="curve c-hand"><span><b>יד</b><br>220ms · ריחוף ולחיצה</span><div class="track"><i></i></div></div>
+          <div class="curve c-film"><span><b>סרט</b><br>לינארי · צמוד לגלילה</span><div class="track"><i></i></div></div>
+        </div>
+        <p class="tiny" style="margin-top:var(--s2)">מי שביקש פחות תנועה מקבל אפס: בלי סרט (תמונת השלב במקומו), בלי מילוי ובלי הזזה. הטופס וההוכחה אף פעם לא מופיעים בגלילה, הם כבר שם.</p>
+        <h3 style="margin-top:var(--s4)">5 כללים לטלפון</h3>
+        <div class="mobile"><ol class="tiny" style="color:var(--ink)">
+          <li>ההירו מסך אחד: כותרת, משפט, טופס. איציק מעל, לא לצד.</li>
+          <li>פס כפתור קבוע למטה מהמסך השני, ווטסאפ צף מעליו.</li>
+          <li>אזור לחיצה 48px לפחות, שדה 52px.</li>
+          <li>טקסט 17px לפחות, שורה עד 34 תווים.</li>
+          <li>הסרט בגרסה קלה (720px), ונטען רק כשמתקרבים אליו.</li>
+        </ol></div>
+      </div>
+      <div class="code">
+        <div class="code__head"><h3 class="sub">הכל בקוד אחד</h3><button class="btn2" id="copyCode">העתקה</button></div>
+        <pre id="tokens"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="layer rest" id="l8">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">08</span><h2>הקול</h2><p>איציק מדבר בגוף ראשון, כמו בשיחה ראשונה בטלפון: חם, ישר ובלי מילים של בנק.</p></div>
+    <div class="voice">
+      <div class="pair"><small>כותרת</small><p class="yes">מצאתם דירה ולא בטוחים שתעמדו בהחזר?</p><p class="no">פתרונות מימון מתקדמים ללקוחות פרטיים</p></div>
+      <div class="pair"><small>כפתור</small><p class="yes">איציק, אשמח שתחזור אליי</p><p class="no">שלח</p></div>
+      <div class="pair"><small>שגיאה</small><p class="yes">חסר מספר טלפון, כדי שאוכל לחזור אליכם</p><p class="no">שדה חובה</p></div>
+      <div class="pair"><small>משהו שנגמר</small><p class="yes">תודה, הפרטים אצלי. אחזור אליכם תוך 24 שעות (לא כולל שבתות וחגים)</p><p class="no">הטופס נשלח בהצלחה!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="layer" id="l9">
+  <div class="wrap">
+    <div class="layer__head"><span class="layer__n">09</span><h2>הסדרה</h2><p>אותם 3 צבעים, אותם 2 פונטים ואותו קול על פוסטים, מודעה וכרטיס ביקור. תחליפו שלב, והכל מתחלף.</p></div>
+    <div class="series-bar" role="group" aria-label="בחירת שלב">
+      <button aria-pressed="true" data-f="6" data-h="היום שבו מקבלים מפתח">הבית</button>
+      <button aria-pressed="false" data-f="1" data-h="מתחילים בשיחה קצרה">שיחה</button>
+      <button aria-pressed="false" data-f="3" data-h="יושבים ובודקים יחד">ייעוץ</button>
+      <button aria-pressed="false" data-f="5" data-h="מלווה אתכם עד הסוף">עד הסוף</button>
+    </div>
+    <div class="series">
+      <div><div class="post"><img class="ph" src="img/f6.webp" alt="" width="1200" height="672"><img class="logo" src="img/logo.svg" alt=""><div class="txt"><h3 data-h>היום שבו מקבלים מפתח</h3><p>בודקים את ההחזר לפני שחותמים.</p></div></div><p class="series-cap">פוסט · תמונה</p></div>
+      <div><div class="post b"><div class="txt"><h3>לפעמים התשובה הנכונה היא <em>עוד לא</em></h3><p style="margin-top:var(--s2)">איציק דייטש · יועץ משכנתאות</p></div></div><p class="series-cap">פוסט · משפט</p></div>
+      <div><div class="post c"><img class="ph" src="img/f6.webp" alt="" width="1200" height="672"><div class="txt"><p class="tiny">5 שלבים</p><h3 data-h>היום שבו מקבלים מפתח</h3></div></div><p class="series-cap">פוסט · שלב</p></div>
+      <div class="ad"><img class="ph" src="img/f6.webp" alt="" width="1200" height="672"><div class="txt"><img src="img/logo.svg" alt="" style="width:72px"><h3>מצאתם דירה ולא בטוחים שתעמדו בהחזר?</h3><span class="btn" style="align-self:flex-start">בדיקת החזר <span class="arr">←</span></span></div></div>
+      <div><div class="card"><img src="img/logo.svg" alt=""><div><b>איציק דייטש</b><br><span class="tiny">יועץ משכנתאות · 053-638-0004</span></div></div><p class="series-cap">כרטיס ביקור</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>מערכת העיצוב של איציק דייטש · next-site</span><span>הטוקנים משכבה 7 נכנסים כמו שהם ל-globals.css</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},1400)}
+  document.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){say('הועתק '+c)},function(){say(c)})})});
+
+  // ניגודיות
+  function lum(h){h=h.replace('#','');return[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  var C={'קיר לבן':'#F7F4EE','דף':'#FFFFFF','פרקט':'#E9DFCF','דיו חוזה':'#251C59','עיפרון':'#5A5677','כחול בנק':'#2453A6','התגית':'#E52120','לילה':'#150F3A','פליז':'#9A7B2E'};
+  var P=[['דיו חוזה','קיר לבן'],['עיפרון','קיר לבן'],['כחול בנק','קיר לבן'],['התגית','קיר לבן'],['דיו חוזה','פרקט'],['עיפרון','פרקט'],['קיר לבן','דיו חוזה'],['דף','התגית'],['קיר לבן','לילה'],['פליז','קיר לבן'],['התגית','דיו חוזה']];
+  var tb=document.querySelector('#pairs tbody');
+  P.forEach(function(p){var r=ratio(C[p[0]],C[p[1]]),big=r>=3,ok=r>=4.5;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+p[0]+' על '+p[1]+'</td><td class="s" style="background:'+C[p[1]]+';color:'+C[p[0]]+'">אשמח לבדוק</td><td>'+r.toFixed(2)+'</td><td class="'+(ok?'ok':(big?'mid':'no'))+'">'+(ok?'✓ כל טקסט':(big?'✓ רק טקסט גדול':'✗ לא'))+'</td>';
+    tb.appendChild(tr)});
+
+  // כפתור: המילוי גדל מהסמן
+  document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerenter',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+
+  // טופס הדגמה
+  var f=document.getElementById('demoForm'),pf=document.getElementById('pf');
+  f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('p').value.replace(/\D/g,'');var bad=v.length<9;pf.classList.toggle('err',bad);pf.querySelector('.msg').hidden=!bad;if(!bad)say('שולח לאיציק...')});
+
+  // עקומות מתנגנות כשרואים אותן
+  var cv=document.getElementById('curves');
+  new IntersectionObserver(function(es){es.forEach(function(x){cv.querySelectorAll('.curve').forEach(function(c){c.classList.toggle('play',x.isIntersecting)})})}).observe(cv);
+
+  // טוקנים
+  var keys=['--wall','--ink','--tag','--paper','--ink-soft','--bank','--oak','--brass','--night','--tag-d','--f-shout','--f-talk','--t-giant','--t-title','--t-sub','--t-body','--t-tiny','--s1','--s2','--s3','--s4','--s5','--s6','--r-pill','--r-card','--r-img','--r-field','--line','--shadow','--e-breath','--d-breath','--e-hand','--d-hand'];
+  var cs=getComputedStyle(document.documentElement);
+  var out='/* Itzik Deutsch · design tokens\n   60 wall / 30 ink / 10 tag. Red = main button + one word only.\n   Pill = main button + chips only. No glow, ever.\n   Reduced motion = 0ms and no scroll film. */\n:root{\n'+keys.map(function(k){return '  '+k+': '+cs.getPropertyValue(k).trim()+';'}).join('\n')+'\n}\n@media (prefers-reduced-motion:reduce){:root{--d-breath:0ms;--d-hand:0ms}}';
+  document.getElementById('tokens').textContent=out;
+  document.getElementById('copyCode').addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(function(){say('הקוד הועתק')},function(){say('לא הצלחתי להעתיק')})});
+
+  // סדרה: תחליפו שלב, הכל מתחלף
+  var bar=document.querySelectorAll('.series-bar button');
+  bar.forEach(function(b){b.addEventListener('click',function(){bar.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.querySelectorAll('#l9 img.ph').forEach(function(i){i.style.opacity=0;setTimeout(function(){i.src='img/f'+b.dataset.f+'.webp';i.style.opacity=1},200)});
+    document.querySelectorAll('#l9 [data-h]').forEach(function(h){h.textContent=b.dataset.h})})});
+})();
+</script>
+</body>
+</html>

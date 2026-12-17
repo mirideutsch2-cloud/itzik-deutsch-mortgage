@@ -1,0 +1,163 @@
+/* v15 · level 2 "alive" — layered on top of the live v14 system (site.css, unchanged).
+   Same tokens, fonts and palette; this file only adds the level-2 moments and the closing elements. */
+
+/* ---------- buttons: a fill that grows from the pointer (hover devices only) ---------- */
+.btn.fill{position:relative;overflow:hidden;isolation:isolate}
+.btn.fill::before{content:"";position:absolute;z-index:-1;left:var(--fx,50%);top:var(--fy,50%);width:var(--fs,240%);aspect-ratio:1;border-radius:50%;background:var(--indigo);transform:translate(-50%,-50%) scale(0);transition:transform .32s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn.fill:hover::before{transform:translate(-50%,-50%) scale(1)}.btn.fill:hover{background:var(--red)}}
+.sec--grad .btn.fill::before,.hero .btn.fill::before{background:var(--blue-2)}
+
+/* ---------- hero: one screen, the headline as big as the screen allows ---------- */
+.hero{min-height:100svh}
+.hero__shade{position:absolute;inset:0;z-index:-1;background:var(--indigo-dd);opacity:0;pointer-events:none}
+@media (min-width:861px){
+  .hero{height:100svh;min-height:600px}
+  .hero__in{padding-block:clamp(84px,11svh,112px) clamp(56px,8svh,84px)}
+  .hero .display{font-size:clamp(3.6rem,min(10.5vw,13svh),10.5rem);line-height:.86;margin-bottom:clamp(8px,1.6svh,16px)}
+  .hero .lede{margin-bottom:clamp(10px,2svh,22px)}
+}
+.corner{position:absolute;z-index:3;bottom:clamp(18px,3svh,30px);inset-inline-start:var(--margin);font-size:var(--fs-small);font-weight:700;color:var(--on-dark-dim);margin:0;display:flex;gap:10px;align-items:center}
+.corner::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* round rubber stamp: closing element + brand, turns slowly */
+.stamp{position:absolute;z-index:3;width:clamp(96px,9vw,132px);aspect-ratio:1;pointer-events:none}
+.stamp svg{width:100%;height:100%;overflow:visible;animation:stampSpin 28s linear infinite}
+.stamp__ring{fill:none;stroke:currentColor;stroke-width:2}
+.stamp__ring--in{stroke-width:1.2;opacity:.7}
+.stamp__txt{fill:currentColor;font:700 15.5px var(--font-body)}
+.stamp__dia{fill:var(--red)}
+.hero__stamp{color:rgba(255,255,255,.82);bottom:clamp(18px,4svh,40px);inset-inline-end:var(--margin);transform:rotate(-8deg)}
+.final__stamp{color:rgba(255,255,255,.7);top:clamp(24px,4vw,48px);inset-inline-start:var(--margin);transform:rotate(10deg)}
+@keyframes stampSpin{to{transform:rotate(360deg)}}
+
+/* ---------- 2 · problem: the bank's form, red pen and a "not checked" stamp ---------- */
+.pdoc__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.pdoc__copy{grid-column:1 / span 6}
+.pdoc__copy .h2{max-width:15ch}
+.problem .problem__copy{margin-top:clamp(18px,2.4vw,26px);color:var(--ink-dim)}
+.problem .problem__copy p+p{margin-top:1em}
+.pdoc{grid-column:8 / span 5;position:relative;margin:0;padding:clamp(22px,2.6vw,34px);border-radius:var(--r-md);background:#fff;box-shadow:0 30px 60px -30px rgba(27,20,70,.35),0 0 0 1px var(--line);rotate:-2deg}
+.pdoc__head{display:flex;justify-content:space-between;align-items:center;font:700 var(--fs-lead)/1.2 var(--font-display);color:var(--ink);padding-bottom:14px;margin-bottom:6px;border-bottom:2px solid var(--ink)}
+.pdoc__row{position:relative;display:flex;align-items:center;gap:12px;padding-block:16px;border-bottom:1px dashed var(--line);font-weight:700}
+.pdoc__v{margin-inline-start:auto;font-size:var(--fs-small);font-weight:700;color:var(--blue)}
+.pdoc__row--no s{position:relative;display:inline-block;text-decoration:none;color:var(--ink-dim)}
+.pdoc__pen{position:absolute;left:-8px;width:calc(100% + 16px);top:50%;height:22px;translate:0 -50%;overflow:visible}
+.pdoc__pen path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:0}
+.pdoc__stamp{position:absolute;inset-inline-end:clamp(14px,3vw,34px);bottom:clamp(-18px,-1.4vw,-10px);padding:8px 16px;border:3px double var(--red);border-radius:10px;color:var(--red);font:700 var(--fs-lead)/1 var(--font-display);background:rgba(255,255,255,.9);rotate:-12deg}
+/* the quiet line after the peak: words light up as you scroll */
+.pull--scrub{margin-top:clamp(56px,7vw,96px)}
+.pull--scrub .w{color:#C9C7DC;transition:color .2s}
+.pull--scrub .w.on{color:var(--ink)}
+.pull--scrub em .w.on{color:var(--blue)}
+
+/* ---------- 3 · guide: layers — a giant outline "עוד לא" behind Itzik ---------- */
+.guide{isolation:isolate}
+.guide__ghost{position:absolute;z-index:0;inset-inline-end:-2vw;top:50%;translate:0 -50%;margin:0;font:700 clamp(10rem,26vw,26rem)/.8 var(--font-display);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);white-space:nowrap;pointer-events:none;user-select:none}
+.guide .wrap{position:relative;z-index:1}
+/* client stories as file folders; the page slides up on hover */
+.folder{position:relative;padding:28px 0 0;background:none;border:0}
+.folder::before{content:"";position:absolute;inset:18px 0 0;border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.folder__tab{position:absolute;top:0;inset-inline-start:0;padding:5px 14px 10px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.22);font-size:var(--fs-small);font-weight:700}
+.folder__paper{position:relative;margin:10px 12px 0;padding:18px 18px 20px;border-radius:12px 12px 0 0;background:#fff;color:var(--ink);transform:translateY(-6px);transition:transform .35s var(--ease-out);box-shadow:0 -6px 18px -10px rgba(14,10,42,.4)}
+.folder__paper .case__tag{color:var(--blue)}
+.folder__paper p{color:var(--ink-dim)}
+@media (hover:hover) and (pointer:fine){.folder:hover .folder__paper{transform:translateY(-20px)}}
+
+/* ---------- 4 · trust: a band of banks that bends with scroll speed ---------- */
+.banks{overflow:hidden;margin-top:clamp(48px,6vw,80px);padding-block:18px;border-block:1px solid var(--line);direction:ltr}
+.banks__track{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);width:max-content;will-change:transform}
+.banks__track span{font:700 clamp(2.4rem,1.4rem + 3vw,4.6rem)/1 var(--font-display);color:var(--ink);white-space:nowrap}
+.banks__track i{flex:none;width:14px;height:14px;border-radius:3px;background:var(--grad);transform:rotate(45deg)}
+
+/* ---------- 5 · how it works: THE big moment — a road you travel sideways ---------- */
+.hsteps{padding-block:0}
+.hsteps__pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3svh,36px);padding-block:clamp(72px,10svh,110px) clamp(40px,6svh,70px)}
+.hsteps__head{position:relative}
+.hsteps__count{position:absolute;inset-inline-end:0;bottom:0;margin:0;font:700 var(--fs-lead)/1 var(--font-body);color:var(--ink-dim)}
+.hsteps__count b{font:700 var(--fs-h2)/.8 var(--font-display);color:var(--blue)}
+.hsteps__view{position:relative;overflow:hidden;padding-bottom:64px}
+.hsteps__track{display:flex;gap:clamp(16px,2vw,28px);width:max-content;padding-inline:var(--margin);margin:0}
+.hstep{position:relative;flex:none;width:min(34vw,480px);min-height:clamp(240px,34svh,330px);padding:clamp(22px,2.4vw,34px);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-soft);border:1px solid var(--line);display:flex;flex-direction:column}
+.hstep__n{position:absolute;inset-inline-end:clamp(18px,2vw,28px);top:clamp(6px,1vw,14px);font:700 clamp(4.5rem,7vw,7.5rem)/1 var(--font-display);color:#ECEDF6;pointer-events:none}
+.hstep .road__dia{position:relative;margin-bottom:auto}
+.hstep h3{position:relative;font-size:var(--fs-lead);line-height:1.3;margin:28px 0 8px}
+.hstep p{position:relative;color:var(--ink-dim)}
+.hstep--end{background:var(--grad);color:#fff;border-color:transparent}
+.hstep--end .hstep__n{color:rgba(255,255,255,.14)}
+.hstep--end p{color:#E4E6FA}
+.hstep--end .road__dia{background:var(--red);border-color:transparent}
+.hsteps__road{position:absolute;inset-inline:var(--margin);bottom:22px;height:24px}
+.hsteps__line{position:absolute;inset-inline:0;top:50%;height:2px;background:var(--line)}
+.hsteps__line::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--prog,0) * 100%);background:var(--grad)}
+.hsteps__car{position:absolute;top:50%;inset-inline-start:calc(var(--prog,0) * (100% - 40px));width:40px;height:40px;translate:0 -50%;display:grid;place-items:center;border-radius:12px;background:var(--grad)}
+.hsteps__car svg{width:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round}
+.hsteps .road__cta{margin-top:clamp(8px,2svh,20px)}
+
+/* ---------- calculator: the payment rolls like an odometer ---------- */
+.calc__num .odo__src{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.calc__num{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--blue)}
+.calc__num>span:last-child{color:var(--ink)}
+.odo{display:inline-flex;direction:ltr;line-height:1}
+.odo__d{display:inline-block;height:1em;overflow:hidden}
+.odo__col{display:flex;flex-direction:column}
+.odo__col span{height:1em;display:block}
+.odo__sep{display:inline-block}
+
+/* ---------- final: the call as huge type ---------- */
+.final{position:relative}
+@media (min-width:861px){.final__title{font-size:clamp(4rem,1rem + 6.4vw,8.6rem);line-height:.88}}
+
+/* ---------- footer: giant cropped wordmark ---------- */
+.ft{position:relative;overflow:hidden;padding-bottom:0}
+.ft__mega{margin:24px 0 -.2em;text-align:center;font:700 clamp(6rem,19vw,20rem)/.8 var(--font-display);color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
+
+/* ---------- mobile: one-screen hero, sticky call bar ---------- */
+.ctabar{display:none}
+@media (max-width:860px){
+  .hero{display:flex;align-items:stretch;min-height:100svh}
+  .hero__bg{position:absolute;inset:0;height:auto;min-height:0;margin:0}
+  .hero__bg img{height:100%;object-position:74% 20%}
+  .hero::before{background:linear-gradient(to top,var(--indigo-d) 0%,rgba(21,15,58,.9) 48%,rgba(21,15,58,.55) 100%)}
+  .hero__in{padding-block:78px 18px;align-content:end;width:calc(100% - var(--margin)*2)}
+  .hero .display{font-size:clamp(3rem,min(15vw,9svh),5.4rem);line-height:.9;margin-bottom:8px}
+  .hero .lede{font-size:1.125rem;margin-bottom:12px}
+  .hero__p{display:none}
+  .problem .problem__me{display:block}
+  .hero .lead{padding:14px 14px 10px}
+  .hero .lead .card__title{display:none}
+  .hero .lead .card__step{margin-bottom:10px}
+  .hero .lead .yn legend{margin-bottom:6px}
+  .hero .lead .chips span{min-height:48px}
+  .hero .lead .card__fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .hero .lead .field input{min-height:52px}
+  .hero .lead .btn{min-height:56px}
+  .hero .lead .card__label{display:none}
+  .hero .lead__note{margin-top:6px;font-size:.9375rem}
+  .hero__stamp{display:none}
+  .corner{display:none}
+  .pdoc__grid{grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .pdoc__copy,.pdoc{grid-column:1}
+  .pdoc__copy .h2{max-width:none}
+  .pdoc{rotate:-1deg;text-align:start;margin-inline:4px}
+  .guide__ghost{top:120px;translate:0 0;inset-inline-end:-6vw;font-size:44vw}
+  .folder__paper{text-align:start}
+  .hsteps__pin{min-height:0;padding-block:var(--section)}
+  .hsteps__count,.hsteps__road{display:none}
+  .hsteps__view{overflow:visible;padding-bottom:0}
+  .hsteps__track{flex-direction:column;width:auto;padding-inline:var(--margin);gap:14px}
+  .hstep{width:auto;min-height:0;text-align:start}
+  .hstep__n{font-size:4.5rem}
+  .hstep h3{margin-top:18px}
+  .final__stamp{width:84px;top:14px;inset-inline-start:12px}
+  .ctabar{position:fixed;z-index:46;inset-inline:10px;bottom:10px;display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(21,15,58,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(130%);transition:transform .4s var(--ease-out)}
+  .ctabar.is-on{transform:none}
+  .ctabar .btn{flex:1;min-height:54px}
+  .ctabar__wa{flex:none;width:54px;border-radius:12px;display:grid;place-items:center;background:#1E9E50;color:#fff}
+  .ctabar__wa svg{width:28px}
+  body:has(.ctabar) .wa{display:none}
+  .ft{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stamp svg{animation:none}
+  .folder__paper,.btn.fill::before,.ctabar{transition:none}
+}
