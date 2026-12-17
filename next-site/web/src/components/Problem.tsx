@@ -67,22 +67,18 @@ export default function Problem() {
             <br />
             {PROBLEM.title[1]}
           </h2>
+          {/* איציק בגדול, באמצע, מתחת לכותרת "הבנק בודק" ולפני הטקסט, כך שלא מסתיר אף טקסט */}
+          <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="(min-width: 768px) 360px, 300px" className="mx-auto mt-8 h-[clamp(20rem,16rem+12vw,27rem)] w-auto drop-shadow-[0_10px_18px_rgba(37,28,89,.2)]" />
           <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{PROBLEM.p1}</p>
           <blockquote className="shout mt-8 border-s-[3px] border-tag ps-5 text-[length:var(--t-sub)] leading-tight text-tag md:text-[2rem]">
             {PROBLEM.quote[0]}
             <br />
             {PROBLEM.quote[1]}
           </blockquote>
-          {/* איציק מציג את עצמו: כרטיס ממורכז, ואיציק מציץ מתוכו החוצה. הראש והכתפיים מעל קצה הכרטיס,
-              והגוף נחתך בקו שמעל הטקסט (clip-path פתוח למעלה ולצדדים, סגור רק למטה) */}
-          <div className="note relative mx-auto mt-[9.5rem] max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper px-6 pb-6 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
-            <div className="relative mx-auto -mt-[7.5rem] h-[13.5rem] w-[14.5rem] [clip-path:inset(-60%_-60%_0_-60%)]">
-              <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="240px" className="absolute left-1/2 top-0 h-[19.5rem] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_10px_18px_rgba(37,28,89,.2)]" />
-            </div>
-            <div className="border-t border-hair pt-5">
-              <p className="text-[1.125rem] font-bold leading-[1.45] text-ink [text-wrap:balance]">{PROBLEM.must}</p>
-              <p className="mt-3 text-[1rem] leading-[1.5] text-ink-soft [text-wrap:pretty]">{PROBLEM.p3}</p>
-            </div>
+          {/* הכרטיס: הטקסט בלבד, ממורכז. התמונה של איציק עברה למעלה, מתחת לכותרת */}
+          <div className="note relative mx-auto mt-10 max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper p-6 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)]">
+            <p className="text-[1.125rem] font-bold leading-[1.45] text-ink [text-wrap:balance]">{PROBLEM.must}</p>
+            <p className="mt-3 text-[1rem] leading-[1.5] text-ink-soft [text-wrap:pretty]">{PROBLEM.p3}</p>
           </div>
           <CtaLink className="mt-8" cta="problem" />
         </div>
