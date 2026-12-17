@@ -94,11 +94,16 @@ export default function Steps() {
 
         {/* זמנים ומחירים בגלוי: שני כרטיסים. הגבר עם הכובע והחשבון הארוך עומד על קו המסגרת העליון של "כמה זמן זה לוקח?",
             בשכבה מעל הכרטיס: הנעליים על הקו, הגוף מעליו */}
-        <div className="mt-[clamp(14rem,22vw,20rem)] grid gap-4 md:grid-cols-2 md:gap-6">
+        <div className="mt-16 grid gap-4 md:mt-[clamp(14rem,22vw,20rem)] md:grid-cols-2 md:gap-6">
           {[STEPS.time, STEPS.cost].map((g, gi) => (
             <div key={g.t} data-rise className={`ask relative rounded-[var(--r-card)] border border-hair bg-paper p-6`}>
               {gi === 0 && (
-                <Image src="/img/doodles/reading.webp" alt="" aria-hidden width={437} height={1132} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none absolute bottom-[calc(100%-6px)] left-[12%] z-[2] h-[200px] w-auto origin-bottom md:h-[clamp(230px,20vw,300px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+                <Image src="/img/doodles/reading.webp" alt="" aria-hidden width={437} height={1132} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none absolute bottom-[calc(100%-6px)] left-[12%] z-[2] h-[200px] w-auto max-md:hidden origin-bottom md:h-[clamp(230px,20vw,300px)] [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
+              )}
+              {/* בטלפון בלבד: אותו גבר עם הכובע עובר לכרטיס "כמה זה עולה?", בחלק הלבן הריק משמאל לכותרת ולשורה הראשונה.
+                  הראש יוצא קצת מעל הכרטיס (בין הכרטיסים), והרגליים על הקו שמעל "פגישת ייעוץ". לא מסתיר טקסט */}
+              {gi === 1 && (
+                <Image src="/img/doodles/reading.webp" alt="" aria-hidden width={437} height={1132} sizes="70px" className="pointer-events-none absolute -top-4 left-6 z-[2] h-[160px] w-auto origin-bottom md:hidden [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />
               )}
               <h3 className="ask-t shout text-[length:var(--t-head)] leading-none">{g.t}</h3>
               <ul className="mt-4 grid gap-3">

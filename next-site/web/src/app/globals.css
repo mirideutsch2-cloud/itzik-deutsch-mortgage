@@ -109,18 +109,19 @@ main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 /* בכל הכפתורים: החץ זז כל הזמן, ובמעבר עכבר ברק אור רץ מסביב למסגרת.
    הספרייה של הסקיל (React Bits, StarBorder) חסומה מהרשת כאן, לכן זה מימוש CSS עם אותו רעיון. */
 @property --bolt { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes arr-nudge { 0%, 100% { translate: 0 0; } 50% { translate: -5px 0; } }
+@keyframes arr-nudge { 0%, 100% { translate: 0 0; } 50% { translate: -3px 0; } }
 @keyframes bolt-run { to { --bolt: 360deg; } }
-.btn .arr svg { animation: arr-nudge 1.4s ease-in-out infinite; }
+/* מירי: "זז אבל בעדינות... שיותר לאט" — מרחק קטן ואיטי יותר, וגם ברק האור במעבר עכבר איטי ורך יותר */
+.btn .arr svg { animation: arr-nudge 2.4s ease-in-out infinite; }
 .btn::after {
   content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 2.5px; pointer-events: none;
-  background: conic-gradient(from var(--bolt), transparent 0 62%, rgba(255,255,255,.35) 74%, #fff 84%, #ffe7a3 88%, transparent 92%);
+  background: conic-gradient(from var(--bolt), transparent 0 62%, rgba(255,255,255,.2) 74%, rgba(255,255,255,.75) 84%, rgba(255,231,163,.6) 88%, transparent 92%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0; transition: opacity 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover::after { opacity: 1; animation: bolt-run 1.2s linear infinite; }
+  .btn:hover::after { opacity: 1; animation: bolt-run 2.4s linear infinite; }
 }
 
 .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
