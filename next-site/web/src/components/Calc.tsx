@@ -82,7 +82,7 @@ export default function Calc() {
 
   return (
     <section ref={ref} id="calc" aria-labelledby="calc-t" className="zone overflow-x-clip bg-[linear-gradient(180deg,var(--wall),var(--calm))]">
-      <div className="wrap grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14">
+      <div className="wrap grid gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
         <div>
           <p className="kick">
             <i>06</i>
@@ -108,7 +108,7 @@ export default function Calc() {
             <p className="sr-only" aria-live="polite">
               ההחזר החודשי המשוער: {said.toLocaleString("he-IL")} שקלים
             </p>
-            <div className="mt-8 grid gap-7">
+            <div className="mt-8 grid gap-8">
               {KNOBS.map((k) => (
                 <div key={k.key} className="knob">
                   <div className="flex items-center justify-between gap-3">
@@ -150,7 +150,7 @@ export default function Calc() {
               <span className="block">{CALC.formTitle[0]}</span>
               <span className="block"><Mark text={CALC.formTitle[1]} word={CALC.formMark} /></span>
             </h3>
-            <LeadForm form="calc" className="mt-5" />
+            <LeadForm form="calc" className="mt-6" />
           </div></div>
         </div>
       </div>

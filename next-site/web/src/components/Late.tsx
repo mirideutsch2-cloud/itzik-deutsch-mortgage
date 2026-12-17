@@ -3,7 +3,7 @@
 // אחרי החתימה (הקטע שאחרי החתימה נצבע אדום, והתוצאה רועדת) או לפניה (הקו כולו כחול, והתוצאה נחתמת בשקט).
 // כך רואים במבט אחד למה הסדר חשוב. הסיפור של כל כרטיס מתנגן בלופ, שוב ושוב. מתחת: מי שכבר חתם.
 import { useRef } from "react";
-import { Mark } from "./Mark";
+import { Mark, Strong } from "./Mark";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -28,7 +28,7 @@ const V = () => (
 function Path({ kind, t, items }: { kind: "after" | "before"; t: string; items: string[] }) {
   const bad = kind === "after";
   const chip = (
-    <span className={`chip relative z-[2] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[length:var(--t-tiny)] font-bold shadow-[0_10px_20px_-10px_rgba(37,28,89,.5)] ${bad ? "bg-tag text-white" : "bg-ink text-wall"}`}>
+    <span className={`chip relative z-[2] inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[length:var(--t-tiny)] font-bold shadow-[0_10px_20px_-10px_rgba(37,28,89,.5)] ${bad ? "bg-tag text-white" : "bg-ink text-wall"}`}>
       בדיקת החזר
     </span>
   );
@@ -66,7 +66,7 @@ function Path({ kind, t, items }: { kind: "after" | "before"; t: string; items: 
           </li>
         ))}
       </ol>
-      <p className={`result mt-5 flex items-center gap-3 rounded-[14px] p-4 text-[length:var(--t-body)] font-bold md:mt-auto md:translate-y-0 ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>
+      <p className={`result mt-6 flex items-center gap-3 rounded-[14px] p-4 text-[length:var(--t-body)] font-bold md:mt-auto md:translate-y-0 ${bad ? "bg-tag/10 text-tag" : "bg-ink text-wall"}`}>
         <span className={`grid size-8 shrink-0 place-items-center rounded-full ${bad ? "bg-tag text-white" : "bg-wall text-ink"}`}>{bad ? <X /> : <V />}</span>
         {items[2]}
       </p>
@@ -113,7 +113,7 @@ export default function Late() {
             <span className="block">{LATE.title[0]}</span>
             <span className="block"><Mark text={LATE.title[1]} word={LATE.titleMark} /></span>
           </h2>
-          <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.p}</p>
+          <p data-rise className="mx-auto mt-6 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]"><Strong text={LATE.p} phrase={LATE.pBold} /></p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -122,13 +122,13 @@ export default function Late() {
         </div>
 
         {/* כבר חתמתם: הטקסט, הכפתור מתחתיו, ובצד שמאל הדמות שחותמת מסדרת האיורים */}
-        <div data-rise className="mt-14 grid items-end gap-8 border-t border-hair pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+        <div data-rise className="mt-16 grid items-end gap-8 border-t border-hair pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
           <div>
             <h3 className="shout text-[length:var(--t-title)]">
               <span className="block">{LATE.signed.t[0]}</span>
               <span className="block"><Mark text={LATE.signed.t[1]} word={LATE.signed.mark} /></span>
             </h3>
-            <p className="mt-5 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]">{LATE.signed.p}</p>
+            <p className="mt-6 max-w-[60ch] text-[length:var(--t-body)] leading-[1.5]"><Strong text={LATE.signed.p} phrase={LATE.signed.pBold} /></p>
             <CtaLink className="mt-8" cta="late" />
           </div>
           <Image src="/img/doodles/signing.webp" alt="" aria-hidden width={417} height={1141} sizes="(min-width: 768px) 140px, 100px" className="pointer-events-none mx-auto h-[220px] w-auto origin-bottom md:mx-0 md:h-[clamp(260px,24vw,340px)] [filter:drop-shadow(0_10px_6px_rgba(37,28,89,.14))]" />

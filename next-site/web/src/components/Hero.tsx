@@ -20,12 +20,13 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
   const h = HEADLINES[variant];
 
   return (
+    <>
     <section
       id="top"
       className="hero relative grid h-svh grid-rows-[56px_auto_minmax(0,1fr)] gap-y-3 overflow-hidden px-4 pb-4 md:min-h-[580px] md:grid-rows-[76px_auto_minmax(0,1fr)] md:gap-y-[clamp(1rem,2.5svh,2rem)] md:px-[50px] md:pb-[clamp(1rem,3svh,2rem)]"
     >
       <header className="flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5 font-bold text-ink no-underline">
+        <a href="#top" className="flex items-center gap-3 font-bold text-ink no-underline">
           {/* הלוגו האמיתי (הסמל מ-logo.svg) בגובה שני שורות הטקסט, והטקסט כולו בכחול */}
           <Logo className="h-[34px] w-auto sm:h-[42px]" />
           <span className="grid leading-tight">
@@ -40,7 +41,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
       </header>
 
       {/* הכותרת: שורה ראשונה בקצה, השנייה מוזזת פנימה, וביניהן התווית והמשך המשפט */}
-      <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
+      <div className="grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
         <div>
           <p className="inline-block rounded-full border border-ink px-3 py-1 text-[length:var(--t-body)] font-bold lg:hidden">{h.kicker}</p>
           {/* במחשב: השאלה היא הכותרת, ומשפט ההבטחה יורד לכותרת משנה. בנייד נשאר כמו שהיה.
@@ -50,7 +51,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
             <span className="block lg:hidden"><Mark text={HEADLINE[1]} word={HEADLINE_MARK} /></span>
             <span className="hidden lg:block"><Mark text={h.kicker} word={h.mark} /></span>
           </h1>
-          <p data-sub className="mt-[clamp(0.75rem,2svh,1.25rem)] hidden max-w-[40ch] text-[length:var(--t-sub)] font-bold text-ink lg:block">
+          <p data-sub className="mt-[clamp(0.75rem,2svh,1.5rem)] hidden max-w-[40ch] text-[length:var(--t-sub)] font-bold text-ink lg:block">
             {HEADLINE.join(" ")}.
           </p>
         </div>
@@ -58,7 +59,7 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
         {/* שלושה נתונים בשורה אחת, באותו גובה, עם קו דק ביניהם. גדולים, ויורדים חלקם על פס הצילום וחלקם מעליו */}
         <dl className="hidden pt-2 text-start lg:relative lg:z-[3] lg:flex lg:items-stretch lg:self-end lg:translate-y-[74%] lg:divide-x lg:divide-hair">
           {STATS.map((s) => (
-            <div key={s.l} className="px-[clamp(1rem,1.6vw,1.75rem)] first:ps-0 last:pe-0">
+            <div key={s.l} className="px-[clamp(1rem,1.6vw,2rem)] first:ps-0 last:pe-0">
               <dt className="sr-only">{s.l}</dt>
               <dd data-count className="shout text-[clamp(4rem,1rem+9svh,8.5rem)] leading-none text-ink">{s.n}</dd>
               <dd className="mt-2 max-w-[13ch] text-[length:var(--t-body)] text-ink-soft">{s.l}</dd>
@@ -76,12 +77,24 @@ export default function Hero({ variant = "a" }: { variant?: Variant }) {
         </div>
         {/* אנשי הקו: מאוירים בשחור-לבן עם פריט אחד בצבע המותג, עומדים ליד איציק. כל אחד זז בקצב משלו */}
         <Image src="/img/doodles/moving-box.webp" alt="" width={881} height={873} data-pop data-depth="1.3" className="pointer-events-none absolute bottom-[5%] left-[3%] z-[1] h-[68%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate] max-md:hidden" aria-hidden />
-        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} data-pop data-depth="0.9" className="pointer-events-none absolute bottom-[14%] left-[30%] z-[1] hidden h-[60%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:bob_3.8s_ease-in-out_infinite] md:block lg:hidden" aria-hidden />
-        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} data-pop data-depth="0.6" className="pointer-events-none absolute bottom-[22%] left-[44%] z-[1] hidden h-[52%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom [animation:sway_5.4s_ease-in-out_-1.3s_infinite_alternate] md:block lg:hidden" aria-hidden />
-        <div data-card className="relative z-[2] rounded-[var(--r-card)] border border-hair bg-paper p-4 shadow-[0_40px_80px_-40px_rgba(37,28,89,.45)] md:absolute md:right-[clamp(1rem,2.5vw,2.5rem)] md:top-1/2 md:w-[440px] md:-translate-y-1/2 md:p-5">
+        <Image src="/img/doodles/phone.webp" alt="" width={484} height={1151} data-pop data-depth="0.9" className="pointer-events-none absolute bottom-[14%] left-[30%] z-[1] hidden h-[60%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom md:block lg:hidden" aria-hidden />
+        <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} data-pop data-depth="0.6" className="pointer-events-none absolute bottom-[22%] left-[44%] z-[1] hidden h-[52%] w-auto [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))] origin-bottom md:block lg:hidden" aria-hidden />
+        <div data-card className="relative z-[2] rounded-[var(--r-card)] border border-hair bg-paper p-4 shadow-[0_40px_80px_-40px_rgba(37,28,89,.45)] md:absolute md:right-[clamp(1rem,2.5vw,2.5rem)] md:top-1/2 md:w-[440px] md:-translate-y-1/2 md:p-6">
           <LeadForm form="hero" id="hero-form" />
         </div>
       </div>
     </section>
+
+    {/* בטלפון: שלושת הנתונים בשורה קטנה מיד מתחת לטופס של ההירו (במחשב הם בתוך ההירו). מחוץ להירו, כדי שההירו ימשיך להיכנס במסך אחד */}
+    <dl className="wrap grid grid-cols-3 divide-x divide-hair pt-6 text-center md:hidden" aria-label="בקצרה">
+      {STATS.map((s) => (
+        <div key={s.l} className="px-2">
+          <dt className="sr-only">{s.l}</dt>
+          <dd className="shout text-[length:var(--t-title)] leading-none text-ink">{s.n}</dd>
+          <dd className="mt-1 text-[length:var(--t-tiny)] leading-snug text-ink-soft">{s.l}</dd>
+        </div>
+      ))}
+    </dl>
+    </>
   );
 }

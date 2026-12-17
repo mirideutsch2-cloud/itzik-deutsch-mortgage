@@ -3,7 +3,7 @@
 // אחרי הסקשן: פס הבנקים. אין בריפו קבצי לוגו של הבנקים, ואתרי הבנקים חסומים מכאן, לכן הפס מציג
 // את שמות הבנקים בטקסט עד שיתווספו קבצי לוגו רשמיים.
 import { useRef } from "react";
-import { Mark } from "./Mark";
+import { Mark, Strong } from "./Mark";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -63,7 +63,7 @@ export default function Trust() {
               <span data-line className="block">{TRUST.title[0]}</span>
               <span data-line className="block"><Mark text={TRUST.title[1]} word={TRUST.titleMark} /></span>
             </h2>
-            <p data-rise className="mt-5 max-w-[52ch] text-[length:var(--t-body)] leading-[1.5] text-wall/80">{TRUST.p}</p>
+            <p data-rise className="mt-6 max-w-[52ch] text-[length:var(--t-body)] leading-[1.5] text-wall/80"><Strong text={TRUST.p} phrase={TRUST.pBold} className="text-wall" /></p>
             <ul className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-2">
               {TRUST.points.map((p) => (
                 <li key={p.t} data-rise>
@@ -83,7 +83,7 @@ export default function Trust() {
           {[0, 1, 2, 3].map((k) => (
             <ul key={k} aria-label={k ? undefined : "הבנקים שהתיק מוגש אליהם"} aria-hidden={k ? true : undefined} className="flex shrink-0 items-center">
               {TRUST.banks.map((b) => (
-                <li key={b} className="shout whitespace-nowrap pe-[clamp(2.5rem,5vw,4.5rem)] text-[length:var(--t-sub)] text-wall/75">
+                <li key={b} className="shout whitespace-nowrap pe-[clamp(3rem,5vw,4rem)] text-[length:var(--t-sub)] text-wall/75">
                   {b}
                 </li>
               ))}

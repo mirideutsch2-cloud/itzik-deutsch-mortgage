@@ -80,7 +80,7 @@ main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
 /* שוליים פנימיים: 50px מכל צד מהטאבלט והלאה. בנייד נשאר 16px, כי 50px היו משאירים לטקסט רק 290px ברוחב 390 */
 @media (min-width: 768px) { .wrap { width: min(1280px, 100% - 100px); } }
-.zone { padding-block: clamp(64px, 4rem + 4vw, 120px); }
+.zone { padding-block: clamp(64px, 4rem + 4vw, 144px); }
 .kick { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-tiny); font-weight: 700; color: var(--ink-soft); }
 .kick i { font-style: normal; color: var(--tag); }
 .num { font-variant-numeric: tabular-nums; }
@@ -88,7 +88,7 @@ main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 /* הכפתור הראשי: גלולה אדומה, מילוי כהה שגדל מהסמן, החץ זז */
 .btn {
   position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 56px; padding: 0 24px 0 7px; border-radius: var(--r-pill);
   background: var(--tag); color: #fff; font-weight: 700; font-size: var(--t-body); text-decoration: none; cursor: pointer; border: 0;
   transition: transform var(--d-hand) var(--e-hand);
@@ -105,7 +105,7 @@ main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 .btn:active { transform: scale(0.98); }
 .btn .arr { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--tag); display: grid; place-items: center; transition: translate var(--d-hand) var(--e-hand); flex: none; }
 .btn[aria-busy="true"] { opacity: 0.85; cursor: progress; }
-.btn.solo { padding: 0 28px; justify-content: center; }
+.btn.solo { padding: 0 32px; justify-content: center; }
 /* בכל הכפתורים: החץ זז כל הזמן, ובמעבר עכבר ברק אור רץ מסביב למסגרת.
    הספרייה של הסקיל (React Bits, StarBorder) חסומה מהרשת כאן, לכן זה מימוש CSS עם אותו רעיון. */
 @property --bolt { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -126,25 +126,25 @@ main :is(h1, h2, h3, blockquote) { text-wrap: balance; }
 .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* שדות */
-.field label { display: block; font-size: var(--t-tiny); font-weight: 700; margin-bottom: 6px; }
+.field label { display: block; font-size: var(--t-tiny); font-weight: 700; margin-bottom: 8px; }
 .field input {
   width: 100%; min-width: 0; min-height: 50px; border: 1.5px solid var(--field-line); border-radius: var(--r-field);
-  background: var(--paper); padding: 0 14px; font: inherit; color: var(--ink);
+  background: var(--paper); padding: 0 16px; font: inherit; color: var(--ink);
   transition: border-color var(--d-hand) var(--e-hand);
 }
 .field input::placeholder { color: #8d89a3; }
 .field input:focus { outline: none; border-color: var(--bank); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bank) 18%, transparent); }
 .field input[aria-invalid="true"] { border-color: var(--tag); }
-.err { color: var(--tag-d); font-size: var(--t-tiny); margin-top: 6px; font-weight: 700; }
+.err { color: var(--tag-d); font-size: var(--t-tiny); margin-top: 8px; font-weight: 700; }
 .seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: #efefec; border-radius: var(--r-pill); padding: 3px; }
 .seg label { position: relative; cursor: pointer; }
 .seg input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
-.seg span { display: block; padding: 7px 22px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }
+.seg span { display: block; padding: 8px 24px; border-radius: var(--r-pill); font-weight: 700; text-align: center; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand); }
 /* באיזה שלב אתם: שלוש קפסולות נפרדות, בוחרים אחת */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills label { position: relative; cursor: pointer; flex: 1 1 auto; }
 .pills input { position: absolute; opacity: 0; inset: 0; width: 1px; height: 1px; }
-.pills span { display: block; padding: 9px 16px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: var(--t-tiny); text-align: center; white-space: nowrap; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
+.pills span { display: block; padding: 8px 16px; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: var(--t-tiny); text-align: center; white-space: nowrap; line-height: 1.2; transition: background var(--d-hand) var(--e-hand), color var(--d-hand) var(--e-hand), border-color var(--d-hand) var(--e-hand); }
 .pills input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--wall); }
 .pills input:focus-visible + span { outline: 2.5px solid var(--bank); outline-offset: 2px; }
 .pills [aria-invalid="true"] span, .pills[aria-invalid="true"] span { border-color: var(--tag); }
@@ -170,7 +170,7 @@ html.dlg-lock { overflow: hidden; }
   *, *::before, *::after { animation: none !important; }
 }
 
-.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--wall); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--wall); padding: 12px 16px; border-radius: 8px; font-weight: 700; }
 .skip:focus { top: 12px; }
 
 /* דף התודה (port) */

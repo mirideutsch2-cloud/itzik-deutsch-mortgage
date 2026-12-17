@@ -54,12 +54,13 @@ export default function DepthFX() {
         });
       });
 
-      // 3. שורות הצהרה: כל שורה נכנסת מהצד שלה ומתבהרת עם הגלילה
+      // 3. שורות הצהרה: כל שורה נכנסת מהצד שלה ומתבהרת עם הגלילה.
+      //    מסתיימת כשהשורה ברבע התחתון של המסך (78%), כדי שלא קוראים טקסט מטושטש (כלל הסקיל)
       q<HTMLElement>("[data-line]").forEach((el, i) => {
         gsap.fromTo(
           el,
           { xPercent: i % 2 ? -10 : 10, opacity: 0.08, filter: "blur(6px)" },
-          { xPercent: 0, opacity: 1, filter: "blur(0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 55%", scrub: true } }
+          { xPercent: 0, opacity: 1, filter: "blur(0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 98%", end: "top 78%", scrub: true } }
         );
       });
     });

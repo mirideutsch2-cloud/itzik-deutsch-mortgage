@@ -14,6 +14,10 @@ import { Staggered } from "./Statement";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+// ביטוי המפתח המודגש בפסקה (המילים מפוצלות לאנימציה, אז מסמנים לפי אינדקס מילים)
+const BOLD_FROM = GUIDE.p.slice(0, GUIDE.p.indexOf(GUIDE.pBold)).split(" ").length - 1;
+const BOLD_TO = BOLD_FROM + GUIDE.pBold.split(" ").length;
+
 export default function Guide() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(
@@ -24,8 +28,8 @@ export default function Guide() {
         gsap.fromTo(".giant", { color: "rgba(229,33,32,0)" }, { color: "rgba(229,33,32,1)", ease: "none", scrollTrigger: { trigger: ".stage", start: "top 70%", end: "center 55%", scrub: true } });
         gsap.fromTo(
           ".w",
-          { opacity: 0.18, filter: "blur(3px)" },
-          { opacity: 1, filter: "blur(0px)", stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".para", start: "top 85%", end: "bottom 50%", scrub: true } }
+          { opacity: 0.18, filter: "blur(3px)" }, // נחשף מילה אחר מילה, ונגמר כשהפסקה ברבע התחתון של המסך
+          { opacity: 1, filter: "blur(0px)", stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".para", start: "top 92%", end: "bottom 78%", scrub: true } }
         );
       });
     },
@@ -33,7 +37,7 @@ export default function Guide() {
   );
 
   return (
-    <section ref={ref} id="guide" aria-labelledby="guide-t" className="overflow-x-clip pt-[clamp(64px,4rem+4vw,120px)]">
+    <section ref={ref} id="guide" aria-labelledby="guide-t" className="overflow-x-clip pt-[clamp(64px,4rem+4vw,144px)]">
       <div className="wrap text-center">
         <p className="kick">
           <i>03</i>
@@ -45,7 +49,7 @@ export default function Guide() {
         </p>
       </div>
 
-      <div className="wrap mt-[clamp(2rem,5vw,4rem)] md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-10">
+      <div className="wrap mt-[clamp(2rem,5vw,4rem)] md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-12">
         <div className="stage relative h-[min(64svh,560px)] overflow-hidden md:h-[min(78svh,720px)]">
           <p
             aria-hidden
@@ -59,10 +63,10 @@ export default function Guide() {
           <Image src="/img/doodles/reading.webp" alt="" width={437} height={1132} sizes="(min-width: 768px) 22vw, 40vw" className="absolute bottom-0 left-[40%] z-[2] h-[88%] max-md:left-[56%] max-md:h-[80%] w-auto max-w-none -translate-x-1/2 origin-bottom [animation:sway_4.6s_ease-in-out_infinite_alternate]" aria-hidden />
         </div>
 
-        <div className="relative z-[3] py-10 md:py-0">
+        <div className="relative z-[3] py-12 md:py-0">
           <p className="para max-w-[46ch] text-[length:var(--t-body)]">
             {GUIDE.p.split(" ").map((w, i) => (
-              <span key={i} className="w">
+              <span key={i} className={i >= BOLD_FROM && i < BOLD_TO ? "w font-bold text-ink" : "w"}>
                 {w}{" "}
               </span>
             ))}
@@ -73,12 +77,12 @@ export default function Guide() {
 
       {/* פס התיקים: הקיר מתחלף כאן, והדמות נגמרת בדיוק על הקו */}
       <div className="border-t-[1.5px] border-ink bg-paper">
-        <div className="wrap py-10 md:py-14">
+        <div className="wrap py-12 md:py-16">
           <h3 className="shout text-[length:var(--t-head)]">{GUIDE.storiesTitle}</h3>
           {/* סיפור אחד גדול, אחד קטן, ולצדם הזוג עם המפתח (הסוף הטוב של הסיפור). הטקסט עצמו לא השתנה */}
           <div className="mt-8 grid items-end gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)_auto] md:gap-8">
             {GUIDE.stories.map((s, i) => (
-              <article key={s.tab} data-rise className={`relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8 ${i === 0 ? "md:p-9 md:pt-11" : ""}`}>
+              <article key={s.tab} data-rise className={`relative rounded-[var(--r-card)] border border-hair bg-wall p-6 pt-8 ${i === 0 ? "md:p-8 md:pt-12" : ""}`}>
                 <span className="absolute -top-3 right-6 rounded-[6px] bg-ink px-3 py-1 text-[length:var(--t-tiny)] font-bold text-wall">
                   תיק {i + 1} · {s.tab}
                 </span>
@@ -91,7 +95,7 @@ export default function Guide() {
       </div>
       {/* המשרד: איציק יושב מאחורי השולחן מול הזוג. המצלמה בגובה עיניים של יושבים,
           לכן איציק נחתך בדיוק בקו העליון של השולחן, והזוג (קרוב יותר) גדול יותר. */}
-      <div className="bg-paper"><div className="wrap pb-[clamp(4rem,8vw,7rem)]">
+      <div className="bg-paper"><div className="wrap pb-[clamp(4rem,8vw,6rem)]">
         <div className="relative">
           <div data-scene className="office relative aspect-[4/3] overflow-hidden rounded-[28px] md:aspect-[16/9]">
             <div className="absolute inset-y-0 left-0 w-[133.3%] md:inset-0 md:w-full">
@@ -107,7 +111,7 @@ export default function Guide() {
             height={850}
             data-para="0.3"
             sizes="(min-width: 768px) 32vw, 60vw"
-            className="pointer-events-none absolute -bottom-[10%] -left-[3%] z-[2] h-[78%] w-auto origin-bottom [animation:sway_5s_ease-in-out_infinite_alternate] [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
+            className="pointer-events-none absolute -bottom-[10%] -left-[3%] z-[2] h-[78%] w-auto origin-bottom [filter:drop-shadow(0_10px_6px_rgba(0,0,0,.22))]"
           />
         </div>
       </div>

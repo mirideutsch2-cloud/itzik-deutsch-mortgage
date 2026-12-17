@@ -13,11 +13,11 @@ import { MOTION_OK } from "@/lib/motion";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const ART = [
-  { src: "/img/doodles/phone.webp", w: 484, h: 1151, anim: "[animation:bob_3.8s_ease-in-out_infinite]" },
-  { src: "/img/doodles/reading.webp", w: 437, h: 1132, anim: "[animation:sway_5.4s_ease-in-out_infinite_alternate]" },
-  { src: "/img/doodles/couple-seated.webp", w: 722, h: 850, anim: "[animation:sway_5s_ease-in-out_infinite_alternate]" },
-  { src: "/img/doodles/calculator.webp", w: 432, h: 1139, anim: "[animation:bob_4.2s_ease-in-out_infinite]" },
-  { src: "/img/doodles/couple-key.webp", w: 615, h: 1142, anim: "[animation:sway_4.6s_ease-in-out_infinite_alternate]" },
+  { src: "/img/doodles/phone.webp", w: 484, h: 1151 },
+  { src: "/img/doodles/reading.webp", w: 437, h: 1132 },
+  { src: "/img/doodles/couple-seated.webp", w: 722, h: 850 },
+  { src: "/img/doodles/calculator.webp", w: 432, h: 1139 },
+  { src: "/img/doodles/couple-key.webp", w: 615, h: 1142 },
 ];
 
 export default function Steps() {
@@ -58,7 +58,7 @@ export default function Steps() {
           </h2>
         </div>
 
-        <ol className="road relative mt-[clamp(3rem,7vw,6rem)] grid gap-[clamp(3.5rem,9vw,8rem)]">
+        <ol className="road relative mt-[clamp(3rem,7vw,6rem)] grid gap-[clamp(4rem,9vw,9rem)]">
           <span aria-hidden className="absolute inset-y-0 start-[21px] w-[2px] bg-hair md:start-1/2 md:translate-x-1/2">
             <span className="road-fill absolute inset-0 origin-top bg-tag" />
           </span>
@@ -84,7 +84,7 @@ export default function Steps() {
                     width={a.w}
                     height={a.h}
                     sizes="240px"
-                    className={`h-[150px] w-auto max-w-none md:h-[clamp(200px,22vw,290px)] origin-bottom [filter:drop-shadow(0_14px_10px_rgba(37,28,89,.16))] ${a.anim}`}
+                    className={`h-[150px] w-auto max-w-none md:h-[clamp(200px,22vw,290px)] origin-bottom [filter:drop-shadow(0_14px_10px_rgba(37,28,89,.16))]`}
                   />
                 </div>
               </li>
@@ -117,7 +117,7 @@ export default function Steps() {
         </div>
 
         {/* איפה: שורה אחת לרוחב מתחת לשני הכרטיסים, והכפתור בסוף השורה */}
-        <div data-rise className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--r-card)] bg-ink p-6 text-wall md:mt-16 md:flex-nowrap md:px-8">
+        <div data-rise className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--r-card)] bg-ink p-6 text-wall md:mt-16 md:flex-nowrap md:px-8">
           <h3 className="shout shrink-0 text-[length:var(--t-title)] leading-none">{STEPS.where.t}</h3>
           <p className="leading-[1.5] text-wall/85 md:flex-1">{STEPS.where.d}</p>
           <div className="grid shrink-0 justify-items-start gap-2">

@@ -23,3 +23,10 @@ export function NoBreak({ text }: { text: string }) {
     </>
   );
 }
+
+/** ביטוי מפתח אחד מודגש בתוך פסקה, לסורקים. הטקסט עצמו לא משתנה. */
+export function Strong({ text, phrase, className = "text-ink" }: { text: string; phrase: string; className?: string }) {
+  const i = text.indexOf(phrase);
+  if (i < 0) { if (process.env.NODE_ENV !== "production") console.warn(`Strong: "${phrase}" not found in "${text}"`); return <>{text}</>; }
+  return (<>{text.slice(0, i)}<strong className={`font-bold ${className}`}>{phrase}</strong>{text.slice(i + phrase.length)}</>);
+}

@@ -27,7 +27,7 @@ export default function Faq() {
 
   return (
     <section ref={ref} id="faq" aria-labelledby="faq-t" className="zone bg-paper">
-      <div className="wrap grid gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-14">
+      <div className="wrap grid gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
         <div>
           <p className="kick">
             <i>08</i>
@@ -39,11 +39,12 @@ export default function Faq() {
         </div>
         <div className="faq-list relative">
           <span aria-hidden className="faq-rule absolute inset-x-0 top-0 h-px origin-right bg-ink" />
+          {/* hover: השאלה זזה מעט פנימה וה-+ מתמלא בכחול (תגובה עדינה וחד-פעמית, לפי הסקיל) */}
           {FAQ.items.map((f) => (
             <details key={f.q} className="faq group border-b border-hair">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[length:var(--t-sub)] font-bold [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-[padding] duration-300 hover:ps-2 text-[length:var(--t-sub)] font-bold [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-ink text-[length:var(--t-sub)] leading-none transition-transform duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-wall">+</span>
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-ink text-[length:var(--t-sub)] leading-none transition-[transform,background-color,color] duration-300 group-hover:bg-ink group-hover:text-wall group-open:rotate-45 group-open:bg-ink group-open:text-wall">+</span>
               </summary>
               <p className="max-w-[60ch] pb-6 text-[length:var(--t-body)] leading-[1.5] text-ink-soft">{f.a}</p>
             </details>
