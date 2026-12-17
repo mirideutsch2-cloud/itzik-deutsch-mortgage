@@ -1,6 +1,6 @@
 import Hero from "./Hero";
 import Statement from "./Statement";
-import Problem from "./Problem";
+import Problem, { ProblemMust } from "./Problem";
 import Guide from "./Guide";
 import Trust from "./Trust";
 import Steps from "./Steps";
@@ -25,6 +25,7 @@ export default function Landing({ variant }: { variant: Variant }) {
         <Hero variant={variant} />
         <Statement />
         <Problem />
+        <ProblemMust />
         <Guide />
         <Trust />
         <Steps />

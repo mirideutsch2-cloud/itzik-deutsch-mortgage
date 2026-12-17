@@ -1,7 +1,16 @@
 // מילה אחת באדום בתוך כותרת (כלל הסקיל: מילת הדגשה אחת, בצבע בלבד).
 // המילה נקבעת ב-content.ts ליד הכותרת עצמה. אם היא לא נמצאת בטקסט, הטקסט מוצג בלי הדגשה, ובמצב פיתוח מודפסת אזהרה.
+// מחפש את המילה כמילה שלמה (לא כחלק ממילה אחרת, למשל "לבד" בתוך "לבדוק")
+function findWord(text: string, word: string) {
+  const letter = /\p{L}/u;
+  for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) {
+    if (!letter.test(text[i - 1] ?? "") && !letter.test(text[i + word.length] ?? "")) return i;
+  }
+  return -1;
+}
+
 export function Mark({ text, word }: { text: string; word: string }) {
-  const i = text.indexOf(word);
+  const i = findWord(text, word);
   if (i < 0) {
     if (process.env.NODE_ENV !== "production") console.warn(`Mark: "${word}" not found in "${text}"`);
     return <>{text}</>;
