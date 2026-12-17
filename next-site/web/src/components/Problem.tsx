@@ -124,7 +124,7 @@ export default function Problem() {
 
 // סקשן נפרד אחרי הבעיה: איציק בגדול לאורך, ולידו הכרטיס "חייבים לבדוק עם יועץ משכנתאות" ככותרת. הכל ממורכז.
 // איציק בשכבה מעל הכרטיס: הכתף שלו עולה על הקצה של הכרטיס, ולכרטיס יש ריפוד בצד הזה כדי שהטקסט לא יוסתר.
-// בטלפון: איציק למעלה, והתחתית שלו יושבת על ראש הכרטיס (שמקבל ריפוד עליון).
+// בטלפון: איציק למעלה ויוצא מאחורי הכרטיס: התחתית שלו נכנסת מאחורי החלק העליון של הכרטיס, בלי רווח.
 export function ProblemMust() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(
@@ -140,8 +140,8 @@ export function ProblemMust() {
   return (
     <section ref={ref} id="must" className="overflow-x-clip pb-[clamp(64px,4rem+4vw,144px)]" aria-labelledby="must-t">
       <div className="wrap flex flex-col items-center justify-center md:flex-row">
-        <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="(min-width: 768px) 360px, 280px" className="relative z-[2] -mb-12 h-[clamp(24rem,14rem+16vw,34rem)] w-auto shrink-0 drop-shadow-[0_10px_18px_rgba(37,28,89,.2)] md:-me-24 md:mb-0" />
-        <div className="note relative z-[1] w-full max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper p-6 pt-16 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)] md:p-8 md:ps-24">
+        <Image src="/img/itzik-cut.webp" alt="איציק דייטש" width={900} height={1200} sizes="(min-width: 768px) 360px, 280px" className="relative z-0 -mb-12 h-[clamp(24rem,14rem+16vw,34rem)] w-auto shrink-0 drop-shadow-[0_10px_18px_rgba(37,28,89,.2)] md:z-[2] md:-me-24 md:mb-0" />
+        <div className="note relative z-[1] w-full max-w-[54ch] rounded-[var(--r-card)] border border-hair bg-paper p-6 text-center shadow-[0_24px_50px_-34px_rgba(37,28,89,.35)] md:p-8 md:ps-24">
           <h2 id="must-t" className="shout text-[length:var(--t-head)] leading-tight text-ink [text-wrap:balance]">
             <Mark text={PROBLEM.must} word={PROBLEM.mustMark} />
           </h2>
